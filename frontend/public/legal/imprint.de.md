@@ -3,7 +3,7 @@
 *Angaben gemäß § 5 DDG*
 
 **Rayan Brigui**
-Magdeburg 39124
+Hamburger Straße 23, Magdeburg 39124
 Deutschland
 
 ## Kontakt

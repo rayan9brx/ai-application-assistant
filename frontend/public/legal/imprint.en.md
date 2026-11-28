@@ -3,7 +3,7 @@
 *Information pursuant to § 5 DDG (German Digital Services Act)*
 
 **Rayan Brigui**
-Magdeburg 39124
+Hamburger Straße 23, Magdeburg 39124
 Germany
 
 ## Contact
