@@ -42,6 +42,8 @@ public class Cv {
     private String tailoredJobTitle;
 
     /** The estimated job match (0–100) after tailoring. */
+    // smallint in the database (V8); without this, schema validation expects integer and fails.
+    @JdbcTypeCode(SqlTypes.SMALLINT)
     @Column(name = "match_score")
     private Integer matchScore;
 
