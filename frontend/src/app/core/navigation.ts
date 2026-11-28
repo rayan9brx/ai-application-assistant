@@ -1,6 +1,10 @@
 import { Injectable, Injector, afterNextRender, inject, signal } from '@angular/core';
 import { NavigationEnd, Router } from '@angular/router';
 
+/** Build-time prerendering runs without `location`; it then starts at '/' and follows the router. */
+const hasLocation = typeof location !== 'undefined';
+const origin = () => (hasLocation ? location.origin : 'http://localhost');
+
 /**
  * Lets the app's plain <a href> links navigate through the Angular router without a page
  * reload, and scrolls like a fresh page load (to the top, or to the #anchor).
@@ -9,14 +13,14 @@ import { NavigationEnd, Router } from '@angular/router';
 export class Navigation {
   private readonly injector = inject(Injector);
   private readonly router = inject(Router);
-  readonly path = signal(location.pathname);
+  readonly path = signal(hasLocation ? location.pathname : '/');
   /** The query string ("?focus=job"), or ''. */
-  readonly search = signal(location.search);
+  readonly search = signal(hasLocation ? location.search : '');
 
   constructor() {
     this.router.events.subscribe((event) => {
       if (event instanceof NavigationEnd) {
-        const url = new URL(event.urlAfterRedirects, location.origin);
+        const url = new URL(event.urlAfterRedirects, origin());
         this.path.set(url.pathname);
         this.search.set(url.search);
       }

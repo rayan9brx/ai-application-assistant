@@ -9,6 +9,7 @@ import { Onboarding } from './features/onboarding/onboarding';
 import { OnboardingDialog } from './features/onboarding/onboarding-dialog';
 import { PageViewTracker } from './core/page-view-tracker';
 import { SiteFooter } from './layout/site-footer';
+import { Seo } from './core/seo';
 
 const FULL_SCREEN_PATHS = ['/login', '/signup'];
 /** Pages of the logged-in app, shown in AppShell (sidebar + top bar). */
@@ -45,6 +46,7 @@ export class App {
     // Checks from the start whether the one-time onboarding question is due.
     inject(Onboarding);
     inject(PageViewTracker).start();
+    inject(Seo).start();
   }
 
   @HostListener('document:click', ['$event'])

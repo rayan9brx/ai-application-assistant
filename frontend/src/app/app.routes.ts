@@ -7,6 +7,9 @@ import { itemBySlug } from './core/menu-config';
 
 export const SITE_TITLE = 'Rezumo — Your application workspace';
 
+/** The public guide pages (features/content); prerendered like the other public pages. */
+const contentPage = () => import('./features/content/content-page').then((m) => m.ContentPage);
+
 const comingSoonTitle: ResolveFn<string> = (route) =>
   `${itemBySlug(route.paramMap.get('slug') ?? '')?.title ?? 'Coming soon'} — Rezumo`;
 
@@ -62,6 +65,42 @@ export const routes: Routes = [
     path: 'tools/:slug',
     title: comingSoonTitle,
     loadComponent: () => import('./shared/coming-soon').then((m) => m.ComingSoon),
+  },
+  {
+    path: 'tailor-cv-to-job-description',
+    title: 'Tailor your CV to a job description — Rezumo',
+    data: { contentPage: 'tailor-en' },
+    loadComponent: contentPage,
+  },
+  {
+    path: 'ats-cv-checker',
+    title: 'Free ATS CV checker — Rezumo',
+    data: { contentPage: 'ats-en' },
+    loadComponent: contentPage,
+  },
+  {
+    path: 'compare/rezumo-vs-chatgpt',
+    title: 'Rezumo vs ChatGPT for your CV — Rezumo',
+    data: { contentPage: 'vs-chatgpt' },
+    loadComponent: contentPage,
+  },
+  {
+    path: 'de/lebenslauf-an-stellenanzeige-anpassen',
+    title: 'Lebenslauf an Stellenanzeige anpassen — Rezumo',
+    data: { contentPage: 'tailor-de' },
+    loadComponent: contentPage,
+  },
+  {
+    path: 'de/lebenslauf-ats-check',
+    title: 'Lebenslauf ATS-Check kostenlos — Rezumo',
+    data: { contentPage: 'ats-de' },
+    loadComponent: contentPage,
+  },
+  {
+    path: 'de/lebenslauf-werkstudent',
+    title: 'Lebenslauf für Werkstudenten — Rezumo',
+    data: { contentPage: 'werkstudent-de' },
+    loadComponent: contentPage,
   },
   {
     path: 'login',

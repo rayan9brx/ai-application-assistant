@@ -43,11 +43,12 @@ export class PageViewTracker {
   private readonly auth = inject(AuthService);
   private readonly role = inject(AdminRole);
   private readonly router = inject(Router);
-  private referrer: string | null = document.referrer || null;
+  private referrer: string | null = typeof document === 'undefined' ? null : document.referrer || null;
   private last = '';
 
   start(): void {
-    if (trackingDisabled()) return;
+    // Not during build-time prerendering, where there is no browser.
+    if (typeof window === 'undefined' || trackingDisabled()) return;
     this.router.events.subscribe((event) => {
       if (event instanceof NavigationEnd) void this.send(event.urlAfterRedirects);
     });

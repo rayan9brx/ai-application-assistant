@@ -13,12 +13,15 @@ export function signupUrl(returnUrl?: string | null): string {
  * log-out and password reset; the backend verifies the resulting access token (JWT) itself.
  * The database is never queried from here: all data goes through the Spring Boot API.
  */
+/** False while the public pages are prerendered at build time: no session to keep or refresh there. */
+const IN_BROWSER = typeof window !== 'undefined';
+
 @Injectable({ providedIn: 'root' })
 export class AuthService {
   readonly client: SupabaseClient = createClient(
     environment.supabaseUrl,
     environment.supabasePublishableKey,
-    { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } },
+    { auth: { persistSession: IN_BROWSER, autoRefreshToken: IN_BROWSER, detectSessionInUrl: IN_BROWSER } },
   );
 
   readonly session = signal<Session | null>(null);

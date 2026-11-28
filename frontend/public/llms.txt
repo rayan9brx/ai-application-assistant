@@ -1,0 +1,45 @@
+# Rezumo
+
+> Rezumo is an AI CV builder for job seekers in Germany. It tailors your CV to any job ad, checks it for ATS compatibility and exports an ATS-friendly PDF. Free to start, data stored in the EU.
+
+## What it is
+
+Rezumo is a web app for writing and improving CVs (Lebenslauf) for job applications. It works with German and English CVs, including the tabular German Lebenslauf, Werkstudent jobs and internships.
+
+## Who it is for
+
+Job seekers applying in Germany: students and Werkstudenten, graduates, career changers and experienced professionals.
+
+## Main features
+
+- ATS CV check: upload a CV (PDF or Word) or paste the text and get an AI CV score with a list of fixes.
+- Tailoring: paste a job ad to see a match score and the keywords that matter; the AI suggests changes that only rephrase, reorder and emphasize what is already in the CV, and you accept or reject each one.
+- AI rewrites of weak bullet points.
+- ATS-friendly CV templates, including a tabular Lebenslauf layout.
+- PDF download.
+
+## Pricing
+
+- Free: start without a credit card; one CV, AI CV score, a few AI rewrites, basic templates and PDF download.
+- Pro: unlimited CVs, AI rewrites and CV tailoring, ATS keyword scanner, all templates, PDF and DOCX export. Billed monthly or yearly.
+- Lifetime: a one-time payment for everything in Pro.
+- Current prices: https://rezumo.com/pricing
+
+## Data and privacy
+
+Saved CVs are stored in the EU and only the user can see them. CV text is sent encrypted to an AI provider for the analysis. Users can delete their CVs or account at any time. Rezumo does not sell user data.
+
+## Key pages
+
+- [Home](https://rezumo.com/)
+- [Pricing](https://rezumo.com/pricing)
+- [CV templates](https://rezumo.com/templates)
+- [CV examples](https://rezumo.com/examples)
+- [Tailor your CV to a job description](https://rezumo.com/tailor-cv-to-job-description)
+- [Free ATS CV checker](https://rezumo.com/ats-cv-checker)
+- [Rezumo vs ChatGPT](https://rezumo.com/compare/rezumo-vs-chatgpt)
+- [Lebenslauf an Stellenanzeige anpassen (DE)](https://rezumo.com/de/lebenslauf-an-stellenanzeige-anpassen)
+- [Lebenslauf ATS-Check (DE)](https://rezumo.com/de/lebenslauf-ats-check)
+- [Lebenslauf für Werkstudenten (DE)](https://rezumo.com/de/lebenslauf-werkstudent)
+- [Privacy policy](https://rezumo.com/privacy)
+- [Imprint](https://rezumo.com/imprint)

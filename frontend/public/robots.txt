@@ -1,0 +1,29 @@
+# Rezumo: public pages are open to all crawlers, including AI crawlers.
+# The signed-in app is not meant for search results.
+
+User-agent: *
+Allow: /
+Disallow: /dashboard
+Disallow: /builder
+Disallow: /tailor
+Disallow: /check
+Disallow: /documents
+Disallow: /settings
+Disallow: /admin
+
+# Named explicitly so the rules above clearly apply to them too.
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: PerplexityBot
+User-agent: Google-Extended
+User-agent: Bingbot
+Allow: /
+Disallow: /dashboard
+Disallow: /builder
+Disallow: /tailor
+Disallow: /check
+Disallow: /documents
+Disallow: /settings
+Disallow: /admin
+
+Sitemap: https://rezumo.com/sitemap.xml

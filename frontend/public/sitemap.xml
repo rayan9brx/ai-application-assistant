@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Public pages; keep in sync with src/app/core/seo-pages.ts. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://rezumo.com/</loc>
+  </url>
+  <url>
+    <loc>https://rezumo.com/pricing</loc>
+  </url>
+  <url>
+    <loc>https://rezumo.com/templates</loc>
+  </url>
+  <url>
+    <loc>https://rezumo.com/examples</loc>
+  </url>
+  <url>
+    <loc>https://rezumo.com/tools</loc>
+  </url>
+  <url>
+    <loc>https://rezumo.com/tailor-cv-to-job-description</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rezumo.com/tailor-cv-to-job-description"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://rezumo.com/de/lebenslauf-an-stellenanzeige-anpassen"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rezumo.com/tailor-cv-to-job-description"/>
+  </url>
+  <url>
+    <loc>https://rezumo.com/ats-cv-checker</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rezumo.com/ats-cv-checker"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://rezumo.com/de/lebenslauf-ats-check"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rezumo.com/ats-cv-checker"/>
+  </url>
+  <url>
+    <loc>https://rezumo.com/compare/rezumo-vs-chatgpt</loc>
+  </url>
+  <url>
+    <loc>https://rezumo.com/de/lebenslauf-an-stellenanzeige-anpassen</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rezumo.com/tailor-cv-to-job-description"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://rezumo.com/de/lebenslauf-an-stellenanzeige-anpassen"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rezumo.com/tailor-cv-to-job-description"/>
+  </url>
+  <url>
+    <loc>https://rezumo.com/de/lebenslauf-ats-check</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rezumo.com/ats-cv-checker"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://rezumo.com/de/lebenslauf-ats-check"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rezumo.com/ats-cv-checker"/>
+  </url>
+  <url>
+    <loc>https://rezumo.com/de/lebenslauf-werkstudent</loc>
+  </url>
+  <url>
+    <loc>https://rezumo.com/imprint</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rezumo.com/imprint"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://rezumo.com/imprint?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rezumo.com/imprint"/>
+  </url>
+  <url>
+    <loc>https://rezumo.com/privacy</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rezumo.com/privacy"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://rezumo.com/privacy?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rezumo.com/privacy"/>
+  </url>
+  <url>
+    <loc>https://rezumo.com/terms</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rezumo.com/terms"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://rezumo.com/terms?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rezumo.com/terms"/>
+  </url>
+</urlset>

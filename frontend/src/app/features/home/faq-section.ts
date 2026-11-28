@@ -7,6 +7,11 @@ import { SectionHead } from './section-head';
 
 const HOME_FAQ: readonly FaqItem[] = [
   {
+    question: 'What is Rezumo?',
+    answer:
+      'Rezumo is an AI CV builder for job seekers in Germany. It tailors your CV to any job ad, checks it for ATS compatibility and exports an ATS-friendly PDF. Free to start, data stored in the EU.',
+  },
+  {
     question: 'Is Rezumo free?',
     answer:
       'Yes, you can start for free without a credit card: one CV, an ATS score, a few AI rewrites and PDF download. Paid plans add more AI checks and templates.',
