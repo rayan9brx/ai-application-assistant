@@ -54,13 +54,7 @@ const CATEGORIES: readonly Category[] = [
         <h3>CV examples by role</h3>
         <ul class="pills" role="list">
           @for (c of categories; track c.slug) {
-            <li>
-              @if (c.ready) {
-                <a class="pill" [href]="examplesHref + '?category=' + c.slug">{{ c.label }}</a>
-              } @else {
-                <span class="pill soon-pill">{{ c.label }} <span class="soon">Soon</span></span>
-              }
-            </li>
+            <li><a class="pill" [href]="examplesHref + '?category=' + c.slug">{{ c.label }}</a></li>
           }
         </ul>
         <a class="browse" [href]="examplesHref">Browse all examples <span aria-hidden="true">→</span></a>
@@ -82,8 +76,6 @@ const CATEGORIES: readonly Category[] = [
     .pills { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; max-width: 880px; margin: 0; padding: 0; list-style: none; }
     .pill { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 6px 14px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); color: var(--text); font-size: var(--text-sm); font-weight: 600; text-decoration: none; }
     a.pill:hover { border-color: var(--accent); background: var(--accent-soft); color: var(--text); }
-    .soon-pill { color: var(--text-muted); }
-    .soon { padding: 1px 6px; border-radius: 999px; background: var(--surface-raised); color: var(--text-secondary); font-size: .625rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
     .browse { color: var(--accent); font-weight: 600; text-decoration: none; }
     .browse:hover { text-decoration: underline; }
 
@@ -101,5 +93,6 @@ export class TemplatesSection {
   readonly sample = SAMPLE_CV;
   readonly templatesHref = TEMPLATES_HREF;
   readonly examplesHref = EXAMPLES_HREF;
-  readonly categories = CATEGORIES;
+  /** Only roles with a real example page; the others stay listed above until they're ready. */
+  readonly categories = CATEGORIES.filter((c) => c.ready);
 }
