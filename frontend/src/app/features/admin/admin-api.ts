@@ -123,10 +123,6 @@ export class AdminApi {
   settings(): Promise<AdminSettings> {
     return this.get('/api/admin/settings', {});
   }
-  /** Counting starts again from now; no data is deleted. */
-  resetStats(): Promise<AdminSettings> {
-    return firstValueFrom(this.http.post<AdminSettings>('/api/admin/stats/reset', {}));
-  }
   cvs(q: string, page: number): Promise<AdminPage<AdminCv>> {
     return this.get('/api/admin/cvs', { q, page });
   }

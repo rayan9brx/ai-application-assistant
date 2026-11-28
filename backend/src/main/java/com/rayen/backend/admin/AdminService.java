@@ -256,12 +256,6 @@ public class AdminService {
         return scope.start();
     }
 
-    public Instant resetStats(UUID adminId) {
-        Instant start = scope.reset();
-        logAction(adminId, "Reset admin stats; counting since " + start);
-        return start;
-    }
-
     /** Metadata only: no CV content leaves this method. */
     public Page<CvRow> cvs(String query, int page) {
         String q = clean(query);

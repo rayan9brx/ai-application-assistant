@@ -27,13 +27,4 @@ public class StatsScope {
         Timestamp value = jdbc.queryForObject("select stats_start_at from public.admin_settings where id", Timestamp.class);
         return value == null ? Instant.EPOCH : value.toInstant();
     }
-
-    /** Starts counting again from now; returns the new start. */
-    public Instant reset() {
-        Timestamp value = jdbc.queryForObject("""
-            insert into public.admin_settings (id, stats_start_at, updated_at) values (true, now(), now())
-            on conflict (id) do update set stats_start_at = now(), updated_at = now()
-            returning stats_start_at""", Timestamp.class);
-        return value == null ? Instant.now() : value.toInstant();
-    }
 }

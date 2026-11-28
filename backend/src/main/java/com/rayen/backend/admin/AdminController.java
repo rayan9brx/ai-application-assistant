@@ -59,12 +59,6 @@ public class AdminController {
         return new StatsSettings(admin.statsStart());
     }
 
-    /** "Reset stats": counting starts again from now. Nothing is deleted. */
-    @PostMapping("/stats/reset")
-    public StatsSettings resetStats(@AuthenticationPrincipal Jwt jwt) {
-        return new StatsSettings(admin.resetStats(UUID.fromString(jwt.getSubject())));
-    }
-
     /** `all=true` lists every account (also older and internal ones), so they can be flagged. */
     @GetMapping("/users")
     public AdminService.Page<UserRow> users(@RequestParam(defaultValue = "") String q,
