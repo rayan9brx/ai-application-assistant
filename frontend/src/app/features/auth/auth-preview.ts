@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { SITE_URL } from '../../core/seo-pages';
 import { Logo } from '../../shared/logo';
 
 interface PreviewCv {
@@ -20,7 +21,7 @@ interface PreviewCv {
       <div class="window">
         <div class="titlebar">
           <span class="dot"></span><span class="dot"></span><span class="dot"></span>
-          <span class="address">app.rezumo.com/dashboard</span>
+          <span class="address">{{ siteHost }}/dashboard</span>
         </div>
         <div class="body">
           <aside class="sidebar">
@@ -88,6 +89,7 @@ interface PreviewCv {
   styleUrls: ['./auth-preview.scss', './auth-preview-cards.scss'],
 })
 export class AuthPreview {
+  readonly siteHost = new URL(SITE_URL).host;
   readonly nav = [
     { label: 'Dashboard', icon: 'M3.5 3.5h5v5h-5zM11.5 3.5h5v5h-5zM3.5 11.5h5v5h-5zM11.5 11.5h5v5h-5z' },
     { label: 'CV Checker', icon: 'M5 2.5h7l3 3v12H5zM8 10l1.5 1.5L12.5 8' },

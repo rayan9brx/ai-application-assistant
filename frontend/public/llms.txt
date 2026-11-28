@@ -23,7 +23,7 @@ Job seekers applying in Germany: students and Werkstudenten, graduates, career c
 - Free: start without a credit card; one CV, AI CV score, a few AI rewrites, basic templates and PDF download.
 - Pro: unlimited CVs, AI rewrites and CV tailoring, ATS keyword scanner, all templates, PDF and DOCX export. Billed monthly or yearly.
 - Lifetime: a one-time payment for everything in Pro.
-- Current prices: https://rezumo.com/pricing
+- Current prices: https://rezumo.eu/pricing
 
 ## Data and privacy
 
@@ -31,15 +31,15 @@ Saved CVs are stored in the EU and only the user can see them. CV text is sent e
 
 ## Key pages
 
-- [Home](https://rezumo.com/)
-- [Pricing](https://rezumo.com/pricing)
-- [CV templates](https://rezumo.com/templates)
-- [CV examples](https://rezumo.com/examples)
-- [Tailor your CV to a job description](https://rezumo.com/tailor-cv-to-job-description)
-- [Free ATS CV checker](https://rezumo.com/ats-cv-checker)
-- [Rezumo vs ChatGPT](https://rezumo.com/compare/rezumo-vs-chatgpt)
-- [Lebenslauf an Stellenanzeige anpassen (DE)](https://rezumo.com/de/lebenslauf-an-stellenanzeige-anpassen)
-- [Lebenslauf ATS-Check (DE)](https://rezumo.com/de/lebenslauf-ats-check)
-- [Lebenslauf für Werkstudenten (DE)](https://rezumo.com/de/lebenslauf-werkstudent)
-- [Privacy policy](https://rezumo.com/privacy)
-- [Imprint](https://rezumo.com/imprint)
+- [Home](https://rezumo.eu/)
+- [Pricing](https://rezumo.eu/pricing)
+- [CV templates](https://rezumo.eu/templates)
+- [CV examples](https://rezumo.eu/examples)
+- [Tailor your CV to a job description](https://rezumo.eu/tailor-cv-to-job-description)
+- [Free ATS CV checker](https://rezumo.eu/ats-cv-checker)
+- [Rezumo vs ChatGPT](https://rezumo.eu/compare/rezumo-vs-chatgpt)
+- [Lebenslauf an Stellenanzeige anpassen (DE)](https://rezumo.eu/de/lebenslauf-an-stellenanzeige-anpassen)
+- [Lebenslauf ATS-Check (DE)](https://rezumo.eu/de/lebenslauf-ats-check)
+- [Lebenslauf für Werkstudenten (DE)](https://rezumo.eu/de/lebenslauf-werkstudent)
+- [Privacy policy](https://rezumo.eu/privacy)
+- [Imprint](https://rezumo.eu/imprint)

@@ -5,7 +5,7 @@
  */
 
 /** The site's public origin, for canonical URLs, og:url and JSON-LD. Change it if the domain changes. */
-export const SITE_URL = 'https://rezumo.com';
+export const SITE_URL = 'https://rezumo.eu';
 
 export type PageLang = 'en' | 'de';
 

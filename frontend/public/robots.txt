@@ -26,4 +26,4 @@ Disallow: /documents
 Disallow: /settings
 Disallow: /admin
 
-Sitemap: https://rezumo.com/sitemap.xml
+Sitemap: https://rezumo.eu/sitemap.xml
