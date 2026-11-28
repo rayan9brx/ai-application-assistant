@@ -1,6 +1,7 @@
 package com.rayen.backend.tracking;
 
 import com.rayen.backend.admin.AdminService.Count;
+import com.rayen.backend.admin.StatsScope;
 import java.sql.Timestamp;
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
@@ -23,10 +24,13 @@ public class PromptLogService {
     private static final int RECENT = 20;
 
     private final JdbcTemplate jdbc;
+    private final StatsScope scope;
     private final int retentionDays;
 
-    public PromptLogService(JdbcTemplate jdbc, @Value("${app.prompts.retention-days:90}") int retentionDays) {
+    public PromptLogService(JdbcTemplate jdbc, StatsScope scope,
+                            @Value("${app.prompts.retention-days:90}") int retentionDays) {
         this.jdbc = jdbc;
+        this.scope = scope;
         this.retentionDays = retentionDays;
     }
 
@@ -43,15 +47,18 @@ public class PromptLogService {
     }
 
     public PromptInsights insights() {
+        // Only prompts since the stats start, and none by internal accounts.
+        Timestamp start = Timestamp.from(scope.start());
+        String where = " where created_at >= ? and " + StatsScope.external("user_id") + " ";
         List<Count> routes = jdbc.query(
-            "select route, count(*) as n from public.prompt_logs group by route order by n desc",
-            (rs, i) -> new Count(rs.getString("route"), rs.getLong("n")));
+            "select route, count(*) as n from public.prompt_logs" + where + "group by route order by n desc",
+            (rs, i) -> new Count(rs.getString("route"), rs.getLong("n")), start);
         long total = routes.stream().mapToLong(Count::count).sum();
         List<RecentPrompt> recent = jdbc.query(
-            "select text, route, user_id is not null as signed_in, created_at from public.prompt_logs "
+            "select text, route, user_id is not null as signed_in, created_at from public.prompt_logs" + where
                 + "order by created_at desc limit " + RECENT,
             (rs, i) -> new RecentPrompt(rs.getString("text"), rs.getString("route"),
-                rs.getBoolean("signed_in"), rs.getTimestamp("created_at").toInstant()));
+                rs.getBoolean("signed_in"), rs.getTimestamp("created_at").toInstant()), start);
         return new PromptInsights(total, routes, recent);
     }
 

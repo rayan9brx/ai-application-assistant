@@ -36,12 +36,20 @@ public class AdminService {
     private static final int MAX_SERIES_DAYS = 730;
 
     private final NamedParameterJdbcTemplate db;
+    private final StatsScope scope;
     private final ZoneId zone;
     private final JsonMapper json = JsonMapper.builder().build();
 
-    public AdminService(NamedParameterJdbcTemplate db, @Value("${app.admin.timezone:Europe/Berlin}") String timezone) {
+    public AdminService(NamedParameterJdbcTemplate db, StatsScope scope,
+                        @Value("${app.admin.timezone:Europe/Berlin}") String timezone) {
         this.db = db;
+        this.scope = scope;
         this.zone = ZoneId.of(timezone);
+    }
+
+    /** Shorthand for StatsScope.external(): no internal account owns this row. */
+    private static String ext(String userColumn) {
+        return StatsScope.external(userColumn);
     }
 
     public enum Range {
@@ -69,7 +77,7 @@ public class AdminService {
     public record Stats(String range, Instant from, Kpis kpis, List<DayPoint> series, List<Count> topPages,
                         List<Count> topCountries, List<Count> topReferrers, List<Count> devices, Funnel funnel) {}
     public record UserRow(UUID id, String email, Instant createdAt, Instant lastSignInAt, String country,
-                          String plan, String role, long cvCount) {}
+                          String plan, String role, boolean internal, long cvCount) {}
     public record CvRow(UUID id, String ownerEmail, String title, Instant createdAt, Integer lastScore) {}
     public record CvContent(UUID id, String ownerEmail, String title, JsonNode content, String jobDescription,
                             Instant createdAt) {}
@@ -85,26 +93,31 @@ public class AdminService {
 
     public Stats stats(Range range) {
         LocalDate today = LocalDate.now(zone);
-        Instant from = range == Range.ALL ? Instant.EPOCH
+        Instant start = scope.start();
+        Instant rangeFrom = range == Range.ALL ? Instant.EPOCH
             : today.minusDays(range.days - 1L).atStartOfDay(zone).toInstant();
+        // Nothing before the stats start is ever counted.
+        Instant from = rangeFrom.isAfter(start) ? rangeFrom : start;
         var p = new MapSqlParameterSource("from", Timestamp.from(from)).addValue("tz", zone.getId());
 
+        // Page views hold no user id: internal accounts' views are never recorded (TrackingController).
         Map<String, Object> views = db.queryForMap("""
             select count(distinct visitor_hash) as visitors, count(*) as views
             from public.page_views where created_at >= :from""", p);
-        long signups = count("select count(*) from auth.users where created_at >= :from", p);
+        long signups = count("select count(*) from auth.users u where u.created_at >= :from and " + ext("u.id"), p);
         long active = count("""
             select count(*) from (
                 select id from auth.users where last_sign_in_at >= :from
                 union select user_id from public.analyses where created_at >= :from
                 union select user_id from public.ai_usage where created_at >= :from and user_id is not null
-            ) active""", p);
+            ) active where\s""" + ext("active.id"), p);
         Map<String, Object> scores = db.queryForMap(
-            "select count(*) as n, avg(overall_score) as average from public.analyses where created_at >= :from", p);
+            "select count(*) as n, avg(overall_score) as average from public.analyses where created_at >= :from and "
+                + ext("user_id"), p);
         Map<String, Object> ai = db.queryForMap("""
             select count(*) as calls, coalesce(sum(input_tokens), 0) as input, coalesce(sum(output_tokens), 0) as output,
                    coalesce(sum(cost_usd), 0) as cost
-            from public.ai_usage where created_at >= :from""", p);
+            from public.ai_usage where created_at >= :from and\s""" + ext("user_id"), p);
         Number average = (Number) scores.get("average");
         var kpis = new Kpis(num(views.get("visitors")), num(views.get("views")), signups, active, num(scores.get("n")),
             average == null ? null : Math.round(average.doubleValue() * 10) / 10.0,
@@ -112,10 +125,12 @@ public class AdminService {
             ((BigDecimal) ai.get("cost")).setScale(2, java.math.RoundingMode.HALF_UP));
 
         long firstScored = count("""
-            select count(*) from (select min(created_at) as first from public.analyses group by user_id) f
+            select count(*) from (select min(created_at) as first from public.analyses
+                                  where\s""" + ext("user_id") + """
+                                   group by user_id) f
             where f.first >= :from""", p);
 
-        return new Stats(range.name().toLowerCase(Locale.ROOT), from, kpis, series(range, today, p),
+        return new Stats(range.name().toLowerCase(Locale.ROOT), from, kpis, series(range, today, from, p),
             counts("select path as key, count(*) as n from public.page_views where created_at >= :from group by path", p),
             counts("""
                 select coalesce(country, '') as key, count(distinct visitor_hash) as n
@@ -130,7 +145,10 @@ public class AdminService {
     }
 
     public OnboardingStats onboarding() {
-        var p = new MapSqlParameterSource();
+        var p = new MapSqlParameterSource("from", Timestamp.from(scope.start()));
+        // Answers started since the stats start, by external users only.
+        String answers = "(select * from public.onboarding_answers where created_at >= :from and "
+            + ext("user_id") + ") oa";
         Map<String, Object> totals = db.queryForMap("""
             select count(*) as started, count(*) filter (where completed) as completed,
                    count(*) filter (where skipped_at_step is not null and not completed) as skipped,
@@ -138,52 +156,50 @@ public class AdminService {
                    count(experience_level) as s4, count(*) filter (where cardinality(roles) > 0) as s5,
                    count(*) filter (where cardinality(work_modes) > 0) as s6,
                    count(*) filter (where cardinality(locations) > 0) as s7, count(min_salary) as s8
-            from public.onboarding_answers""", p);
+            from\s""" + answers, p);
         List<Long> answered = new java.util.ArrayList<>();
         for (int step = 1; step <= 8; step++) answered.add(num(totals.get("s" + step)));
         Long[] skippedAt = new Long[8];
         java.util.Arrays.fill(skippedAt, 0L);
-        db.query("""
-            select skipped_at_step as step, count(*) as n from public.onboarding_answers
-            where skipped_at_step is not null group by skipped_at_step""", p,
+        db.query("select skipped_at_step as step, count(*) as n from " + answers
+            + " where skipped_at_step is not null group by skipped_at_step", p,
             rs -> { skippedAt[rs.getInt("step") - 1] = rs.getLong("n"); });
 
-        Map<String, List<Count>> answers = new java.util.LinkedHashMap<>();
+        Map<String, List<Count>> counted = new java.util.LinkedHashMap<>();
         for (String column : List.of("challenge", "found_jobs", "search_status", "experience_level", "min_salary")) {
-            answers.put(column, db.query("select " + column + " as key, count(*) as n from public.onboarding_answers"
+            counted.put(column, db.query("select " + column + " as key, count(*) as n from " + answers
                 + " where " + column + " is not null group by 1 order by n desc", p,
                 (rs, i) -> new Count(rs.getString("key"), rs.getLong("n"))));
         }
         for (String column : List.of("roles", "work_modes")) {
-            answers.put(column, db.query("select v as key, count(*) as n from public.onboarding_answers, unnest("
+            counted.put(column, db.query("select v as key, count(*) as n from " + answers + ", unnest(oa."
                 + column + ") v group by v order by n desc", p,
                 (rs, i) -> new Count(rs.getString("key"), rs.getLong("n"))));
         }
         // Free text: grouped case-insensitively ("berlin" and "Berlin" count together).
-        answers.put("locations", db.query("""
-            select min(v) as key, count(*) as n from public.onboarding_answers, unnest(locations) v
-            group by lower(v) order by n desc limit""" + " " + TOP, p,
+        counted.put("locations", db.query("select min(v) as key, count(*) as n from " + answers
+            + ", unnest(oa.locations) v group by lower(v) order by n desc limit " + TOP, p,
             (rs, i) -> new Count(rs.getString("key"), rs.getLong("n"))));
         return new OnboardingStats(num(totals.get("started")), num(totals.get("completed")),
-            num(totals.get("skipped")), answered, List.of(skippedAt), answers);
+            num(totals.get("skipped")), answered, List.of(skippedAt), counted);
     }
 
     /** Visitors and sign-ups per day in the admin time zone, with zero days filled in. */
-    private List<DayPoint> series(Range range, LocalDate today, MapSqlParameterSource p) {
+    private List<DayPoint> series(Range range, LocalDate today, Instant from, MapSqlParameterSource p) {
         Map<LocalDate, Long> visitors = byDay("""
             select (created_at at time zone cast(:tz as text))::date as day, count(distinct visitor_hash) as n
             from public.page_views where created_at >= :from group by 1""", p);
         Map<LocalDate, Long> signups = byDay("""
-            select (created_at at time zone cast(:tz as text))::date as day, count(*) as n
-            from auth.users where created_at >= :from group by 1""", p);
-        LocalDate start;
-        if (range == Range.ALL) {
-            start = visitors.keySet().stream().min(LocalDate::compareTo).orElse(today);
-            for (LocalDate day : signups.keySet()) if (day.isBefore(start)) start = day;
-            if (ChronoUnit.DAYS.between(start, today) > MAX_SERIES_DAYS) start = today.minusDays(MAX_SERIES_DAYS);
-        } else {
-            start = today.minusDays(range.days - 1L);
+            select (u.created_at at time zone cast(:tz as text))::date as day, count(*) as n
+            from auth.users u where u.created_at >= :from and\s""" + ext("u.id") + " group by 1", p);
+        // From the range's first day, but never before the stats start.
+        LocalDate start = from.atZone(zone).toLocalDate();
+        if (range != Range.ALL) {
+            LocalDate rangeStart = today.minusDays(range.days - 1L);
+            if (rangeStart.isAfter(start)) start = rangeStart;
         }
+        if (start.isAfter(today)) start = today;
+        if (ChronoUnit.DAYS.between(start, today) > MAX_SERIES_DAYS) start = today.minusDays(MAX_SERIES_DAYS);
         List<DayPoint> points = new ArrayList<>();
         for (LocalDate day = start; !day.isAfter(today); day = day.plusDays(1)) {
             points.add(new DayPoint(day, visitors.getOrDefault(day, 0L), signups.getOrDefault(day, 0L)));
@@ -191,28 +207,68 @@ public class AdminService {
         return points;
     }
 
-    public Page<UserRow> users(String query, int page) {
+    /**
+     * Users who signed up since the stats start and aren't internal. With `everyone`, every account
+     * instead, so older or internal accounts can still be found and flagged. cvCount counts CVs
+     * since the stats start.
+     */
+    public Page<UserRow> users(String query, int page, boolean everyone) {
         String q = clean(query);
-        var p = paging(page).addValue("pattern", like(q));
-        String where = q.isEmpty() ? "" : "where u.email ilike :pattern";
+        var p = paging(page).addValue("pattern", like(q)).addValue("from", Timestamp.from(scope.start()));
+        List<String> conditions = new ArrayList<>();
+        if (!q.isEmpty()) conditions.add("u.email ilike :pattern");
+        if (!everyone) {
+            conditions.add("u.created_at >= :from");
+            conditions.add(ext("u.id"));
+        }
+        String where = conditions.isEmpty() ? "" : "where " + String.join(" and ", conditions);
         long total = count("select count(*) from auth.users u " + where, p);
         List<UserRow> rows = db.query("""
             select u.id, u.email, u.created_at, u.last_sign_in_at, pr.country,
                    coalesce(pr.plan, 'free') as plan, coalesce(pr.role, 'user') as role,
-                   (select count(*) from public.cvs c where c.user_id = u.id) as cv_count
+                   coalesce(pr.is_internal or pr.role = 'admin', false) as internal,
+                   (select count(*) from public.cvs c where c.user_id = u.id and c.created_at >= :from) as cv_count
             from auth.users u left join public.profiles pr on pr.id = u.id
             """ + where + " order by u.created_at desc limit :limit offset :offset", p,
             (rs, i) -> new UserRow(rs.getObject("id", UUID.class), rs.getString("email"), instant(rs, "created_at"),
                 instant(rs, "last_sign_in_at"), rs.getString("country"), rs.getString("plan"), rs.getString("role"),
-                rs.getLong("cv_count")));
+                rs.getBoolean("internal"), rs.getLong("cv_count")));
         return new Page<>(rows, total, Math.max(page, 0), PAGE_SIZE);
+    }
+
+    /** Sets "Internal / test account". Admins always count as internal, so their flag can't be changed. */
+    public void setInternal(UUID adminId, UUID userId, boolean internal) {
+        var p = new MapSqlParameterSource("id", userId).addValue("internal", internal);
+        List<String> found = db.query("""
+            select coalesce(pr.role, 'user') as role from auth.users u
+            left join public.profiles pr on pr.id = u.id where u.id = :id""", p, (rs, i) -> rs.getString("role"));
+        if (found.isEmpty()) throw new ResponseStatusException(HttpStatus.NOT_FOUND, "User not found.");
+        if ("admin".equals(found.get(0))) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Admins always count as internal.");
+        }
+        db.update("""
+            insert into public.profiles (id, is_internal) values (:id, :internal)
+            on conflict (id) do update set is_internal = excluded.is_internal""", p);
+        logAction(adminId, (internal ? "Marked " : "Unmarked ") + userId + " as internal / test account");
+    }
+
+    public Instant statsStart() {
+        return scope.start();
+    }
+
+    public Instant resetStats(UUID adminId) {
+        Instant start = scope.reset();
+        logAction(adminId, "Reset admin stats; counting since " + start);
+        return start;
     }
 
     /** Metadata only: no CV content leaves this method. */
     public Page<CvRow> cvs(String query, int page) {
         String q = clean(query);
-        var p = paging(page).addValue("pattern", like(q));
-        String where = q.isEmpty() ? "" : "where u.email ilike :pattern or c.title ilike :pattern";
+        var p = paging(page).addValue("pattern", like(q)).addValue("from", Timestamp.from(scope.start()));
+        // Only CVs created since the stats start, by external users.
+        String where = "where c.created_at >= :from and " + ext("c.user_id")
+            + (q.isEmpty() ? "" : " and (u.email ilike :pattern or c.title ilike :pattern)");
         long total = count("select count(*) from public.cvs c join auth.users u on u.id = c.user_id " + where, p);
         List<CvRow> rows = db.query("""
             select c.id, u.email, c.title, c.created_at,

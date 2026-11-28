@@ -7,6 +7,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
+import java.time.Instant;
 import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
 import java.time.temporal.ChronoUnit;
@@ -50,10 +51,36 @@ public class AdminController {
         return admin.onboarding();
     }
 
+    public record StatsSettings(Instant statsStartAt) {}
+
+    /** The time every admin number is counted from. */
+    @GetMapping("/settings")
+    public StatsSettings settings() {
+        return new StatsSettings(admin.statsStart());
+    }
+
+    /** "Reset stats": counting starts again from now. Nothing is deleted. */
+    @PostMapping("/stats/reset")
+    public StatsSettings resetStats(@AuthenticationPrincipal Jwt jwt) {
+        return new StatsSettings(admin.resetStats(UUID.fromString(jwt.getSubject())));
+    }
+
+    /** `all=true` lists every account (also older and internal ones), so they can be flagged. */
     @GetMapping("/users")
     public AdminService.Page<UserRow> users(@RequestParam(defaultValue = "") String q,
-                                            @RequestParam(defaultValue = "0") int page) {
-        return admin.users(q, page);
+                                            @RequestParam(defaultValue = "0") int page,
+                                            @RequestParam(defaultValue = "false") boolean all) {
+        return admin.users(q, page, all);
+    }
+
+    public record InternalRequest(boolean internal) {}
+
+    /** "Internal / test account": the user's data is left out of every admin stat. */
+    @PutMapping("/users/{id}/internal")
+    public InternalRequest setInternal(@AuthenticationPrincipal Jwt jwt, @PathVariable UUID id,
+                                       @RequestBody InternalRequest request) {
+        admin.setInternal(UUID.fromString(jwt.getSubject()), id, request.internal());
+        return request;
     }
 
     @GetMapping("/cvs")

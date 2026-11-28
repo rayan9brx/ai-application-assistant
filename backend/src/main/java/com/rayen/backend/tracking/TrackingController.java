@@ -40,7 +40,8 @@ public class TrackingController {
     public void track(@Valid @RequestBody PageView view, HttpServletRequest request) {
         try {
             UUID user = userFromToken(jwtDecoder, request.getHeader(HttpHeaders.AUTHORIZATION));
-            if (user != null && admins.isAdmin(user)) return;
+            // Page views store no user id, so internal accounts (admins included) are dropped here.
+            if (user != null && admins.isInternal(user)) return;
             analytics.record(view.path(), view.referrer(), request.getRemoteAddr(),
                 request.getHeader(HttpHeaders.USER_AGENT), request.getServerName(), user);
         } catch (RuntimeException exception) {

@@ -15,7 +15,7 @@ interface Row {
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="toolbar">
-      <span class="muted">All time</span>
+      <span class="muted">Since the stats start</span>
       @if (loading()) { <span class="muted" role="status">Loading…</span> }
     </div>
     @if (error()) { <p class="error" role="alert">{{ error() }}</p> }

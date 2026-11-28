@@ -19,6 +19,14 @@ public class AdminAccess {
         this.jdbc = jdbc;
     }
 
+    /** Admins and accounts flagged "Internal / test account": left out of every admin stat. */
+    public boolean isInternal(UUID userId) {
+        if (userId == null) return false;
+        List<Boolean> found = jdbc.queryForList(
+            "select is_internal or role = 'admin' from public.profiles where id = ?", Boolean.class, userId);
+        return !found.isEmpty() && Boolean.TRUE.equals(found.get(0));
+    }
+
     public boolean isAdmin(UUID userId) {
         if (userId == null) return false;
         List<String> roles = jdbc.queryForList("select role from public.profiles where id = ?", String.class, userId);

@@ -37,7 +37,7 @@ export interface AdminStats {
   devices: KeyCount[];
   funnel: { visitors: number; signups: number; firstScored: number };
 }
-/** All time. answered[i] / skippedAt[i] are for step i + 1; answers is keyed by DB column. */
+/** Since the stats start, external users only. answered[i] / skippedAt[i] are for step i + 1; answers is keyed by DB column. */
 export interface AdminOnboardingStats {
   started: number;
   completed: number;
@@ -60,7 +60,13 @@ export interface AdminUser {
   country: string | null;
   plan: string;
   role: string;
+  /** Internal / test account (always true for admins): left out of every stat. */
+  internal: boolean;
   cvCount: number;
+}
+/** Every admin stat only counts data created after statsStartAt. */
+export interface AdminSettings {
+  statsStartAt: string;
 }
 export interface AdminCv {
   id: string;
@@ -105,8 +111,21 @@ export class AdminApi {
   onboarding(): Promise<AdminOnboardingStats> {
     return this.get('/api/admin/onboarding', {});
   }
-  users(q: string, page: number): Promise<AdminPage<AdminUser>> {
-    return this.get('/api/admin/users', { q, page });
+  /** `all` also lists accounts that aren't counted (older than the stats start, or internal). */
+  users(q: string, page: number, all = false): Promise<AdminPage<AdminUser>> {
+    return this.get('/api/admin/users', { q, page, all: String(all) });
+  }
+  setInternal(id: string, internal: boolean): Promise<{ internal: boolean }> {
+    return firstValueFrom(
+      this.http.put<{ internal: boolean }>(`/api/admin/users/${encodeURIComponent(id)}/internal`, { internal }),
+    );
+  }
+  settings(): Promise<AdminSettings> {
+    return this.get('/api/admin/settings', {});
+  }
+  /** Counting starts again from now; no data is deleted. */
+  resetStats(): Promise<AdminSettings> {
+    return firstValueFrom(this.http.post<AdminSettings>('/api/admin/stats/reset', {}));
   }
   cvs(q: string, page: number): Promise<AdminPage<AdminCv>> {
     return this.get('/api/admin/cvs', { q, page });
