@@ -29,7 +29,7 @@ table td { padding: 8px 4px; }
 .funnel { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
 .funnel li { display: grid; grid-template-columns: 9rem minmax(0, 1fr) 4.5rem 3.5rem; align-items: center; gap: var(--space-3); font-size: var(--text-sm); }
 .step-bar { height: 22px; border-radius: 6px; background: var(--surface-muted); overflow: hidden; }
-.step-bar span { display: block; min-width: 2px; height: 100%; background: linear-gradient(90deg, var(--accent), var(--primary-400)); }
+.step-bar span { display: block; min-width: 2px; height: 100%; background: var(--accent); }
 .step-value { font-weight: 650; text-align: right; font-variant-numeric: tabular-nums; }
 .step-rate { color: var(--text-secondary); text-align: right; }
 .own-visits { display: grid; gap: var(--space-3); }

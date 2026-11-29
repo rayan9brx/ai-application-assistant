@@ -25,7 +25,7 @@ interface PreviewCv {
         </div>
         <div class="body">
           <aside class="sidebar">
-            <p class="side-brand"><app-logo variant="white" [size]="16" /></p>
+            <p class="side-brand"><app-logo [size]="16" /></p>
             @for (item of nav; track item.label; let first = $first) {
               <p class="side-item" [class.active]="first">
                 <svg viewBox="0 0 20 20"><path [attr.d]="item.icon" /></svg>{{ item.label }}

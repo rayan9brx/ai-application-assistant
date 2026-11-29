@@ -9,29 +9,34 @@
  *
  * 1. Palette (fixed values).
  * 2. Theme tokens (--bg, --surface, --text…): light by default (and under .theme-light, for
- *    things that stay light inside a dark layout, like a CV page), dark under .theme-dark.
+ *    things that always stay light, like a CV page), dark under .theme-dark. ThemeService
+ *    (core/theme.ts) puts .theme-dark on <html> for Dark, or System when the OS is dark.
  * 3. Semantic aliases built from 1 and 2 (--accent, --button-*, --pill-*, --score-*…).
  */
 :root {
-  /* 1. Palette */
-  --primary-50: #F1F0FE;
-  --primary-100: #E2DFFD;
-  --primary-200: #C7C1FA;
-  --primary-400: #8577EE;
-  --primary-600: #5B4FD6;
-  --primary-700: #4A3FB8;
-  --primary-900: #282366;
-  --primary-gradient: linear-gradient(135deg, #6D5DF5, #4338CA);
+  /* 1. Palette (blue) */
+  --primary-50: #EFF4FF;
+  --primary-100: #DBE6FE;
+  --primary-200: #BFD3FE;
+  --primary-300: #93C5FD;
+  --primary-400: #3B82F6;
+  --primary-600: #2563EB;
+  --primary-700: #1D4ED8;
+  --primary-800: #1E40AF;
+  --primary-900: #1E3A8A;
   --white: #FFFFFF;
   --black: #000000;
+  /* CV accent swatches (user content, independent of the app theme). */
+  --cv-indigo: #5B4FD6;
+  --cv-navy: #282366;
   /* The Classic CV template's link colour (the usual hyperlink blue, as in the PDF). */
   --cv-link: #0563C1;
   /* The Classic CV template's font: self-hosted Carlito, metric-compatible with Calibri. */
   --font-cv-classic: Carlito, Calibri, Arial, sans-serif;
 
-  --danger: #E5484D;
-  --warning: #E8A13A;
-  --success: #12A594;
+  --danger: #DC2626;
+  --warning: #D97706;
+  --success: #16A34A;
 
   /* Spacing, radius, type */
   --radius-sm: 8px;
@@ -51,38 +56,39 @@
 
 :root, .theme-light {
   color-scheme: light;
-  --danger-bg: #FDECEC;
-  --danger-text: #B4232A;
-  --warning-bg: #FDF3E1;
-  --warning-text: #A15C07;
-  --success-bg: #E6F6F3;
-  --success-text: #0D7A6E;
+  --danger-bg: #FEF2F2;
+  --danger-text: #B91C1C;
+  --warning-bg: #FFFBEB;
+  --warning-text: #B45309;
+  --success-bg: #F0FDF4;
+  --success-text: #15803D;
 
-  /* 2. Light theme (marketing pages) */
-  --bg: #FAFAF8;
+  /* 2. Light theme (default) */
+  --bg: #F8FAFC;
   --surface: #FFFFFF;
-  --border: #E7E6E1;
-  --text: #1C1B29;
-  --text-secondary: #5F5E6E;
-  --text-muted: #7A7987;
+  --border: #E2E8F0;
+  --text: #0F172A;
+  --text-secondary: #64748B;
+  --text-muted: #94A3B8;
 
   /* 3. Semantic aliases */
-  --surface-muted: color-mix(in srgb, var(--text) 4%, var(--surface));
-  --surface-raised: color-mix(in srgb, var(--text) 7%, var(--surface));
-  --border-strong: color-mix(in srgb, var(--text) 22%, var(--surface));
+  --surface-muted: color-mix(in srgb, var(--text) 3%, var(--surface));
+  --surface-raised: color-mix(in srgb, var(--text) 6%, var(--surface));
+  --border-strong: color-mix(in srgb, var(--text) 20%, var(--surface));
   --accent: var(--primary-600);
   --accent-hover: var(--primary-700);
   --accent-soft: var(--primary-50);
+  --accent-soft-text: var(--primary-800);
   --button-bg: var(--primary-600);
   --button-bg-hover: var(--primary-700);
   --button-text: var(--white);
-  --pill-bg: var(--primary-50);
-  --pill-text: var(--primary-900);
+  --pill-bg: var(--accent-soft);
+  --pill-text: var(--accent-soft-text);
   --focus-ring: var(--primary-600);
-  --overlay: color-mix(in srgb, var(--primary-900) 45%, transparent);
+  --overlay: color-mix(in srgb, var(--text) 45%, transparent);
   --shadow-color: color-mix(in srgb, var(--text) 8%, transparent);
   --shadow: 0 3px 16px var(--shadow-color);
-  --shadow-lg: 0 24px 60px color-mix(in srgb, var(--text) 16%, transparent);
+  --shadow-lg: 0 20px 48px color-mix(in srgb, var(--text) 12%, transparent);
   /* Scores: 0–39 low, 40–79 mid, 80–100 high (score-tone.ts decides which). */
   --score-low: var(--danger);
   --score-mid: var(--warning);
@@ -90,33 +96,30 @@
 }
 .theme-light { color: var(--text); }
 
-/*
- * Dark theme: the app shell, log-in / sign-up, the dashboard, onboarding and the dark product
- * mock-ups on the marketing pages. Put .theme-dark on the layout's root element.
- */
+/* Dark theme (optional, picked in the avatar menu): a soft neutral dark, not navy. */
 .theme-dark {
   color-scheme: dark;
-  --bg: #0F1629;
-  --surface: #161F36;
-  --border: #1F2A44;
-  --text: #F5F6FA;
-  --text-secondary: #A9B0C3;
-  --text-muted: #7C849A;
+  --bg: #0E1116;
+  --surface: #161B22;
+  --border: #262C36;
+  --text: #E6EDF3;
+  --text-secondary: #8B949E;
+  --text-muted: #7D8590;
 
   --surface-muted: color-mix(in srgb, var(--text) 4%, var(--surface));
   --surface-raised: color-mix(in srgb, var(--text) 8%, var(--surface));
   --border-strong: color-mix(in srgb, var(--text) 18%, var(--surface));
   --accent: var(--primary-400);
-  --accent-hover: var(--primary-200);
-  --accent-soft: color-mix(in srgb, var(--primary-400) 16%, transparent);
-  /* Buttons in dark mode: --primary-400 with --primary-900 text. */
+  --accent-hover: var(--primary-600);
+  --accent-soft: rgba(59, 130, 246, .15);
+  --accent-soft-text: var(--primary-300);
   --button-bg: var(--primary-400);
-  --button-bg-hover: var(--primary-200);
-  --button-text: var(--primary-900);
-  --pill-bg: color-mix(in srgb, var(--primary-400) 18%, transparent);
-  --pill-text: var(--primary-100);
-  --focus-ring: var(--primary-200);
-  --overlay: color-mix(in srgb, var(--bg) 88%, transparent);
+  --button-bg-hover: var(--primary-600);
+  --button-text: var(--white);
+  --pill-bg: var(--accent-soft);
+  --pill-text: var(--accent-soft-text);
+  --focus-ring: var(--primary-300);
+  --overlay: color-mix(in srgb, var(--black) 70%, transparent);
   --shadow-color: color-mix(in srgb, var(--black) 40%, transparent);
   --shadow: 0 4px 20px var(--shadow-color);
   --shadow-lg: 0 24px 60px color-mix(in srgb, var(--black) 45%, transparent);

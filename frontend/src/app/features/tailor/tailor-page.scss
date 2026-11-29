@@ -1,4 +1,4 @@
-﻿// /tailor inside the dark app shell; colours come from the .theme-dark tokens.
+﻿// /tailor inside the app shell; colours come from the theme tokens.
 :host { display: block; }
 .tailor { display: grid; gap: 24px; max-width: 1280px; margin-inline: auto; }
 .muted { color: var(--text-secondary); }

@@ -83,8 +83,8 @@ const SECTIONS: readonly TemplateSection[] = [
 
 /** Accent colors for the previews; each is a color token. */
 const COLORS = [
-  { id: 'indigo', label: 'Indigo', value: 'var(--primary-600)' },
-  { id: 'navy', label: 'Navy', value: 'var(--primary-900)' },
+  { id: 'indigo', label: 'Indigo', value: 'var(--cv-indigo)' },
+  { id: 'navy', label: 'Navy', value: 'var(--cv-navy)' },
   { id: 'teal', label: 'Teal', value: 'var(--success-text)' },
   { id: 'red', label: 'Red', value: 'var(--danger-text)' },
   { id: 'amber', label: 'Amber', value: 'var(--warning-text)' },

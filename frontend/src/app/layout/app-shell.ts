@@ -17,6 +17,7 @@ import { Logo } from '../shared/logo';
 import { CvFlow } from '../core/cv-flow';
 import { Navigation } from '../core/navigation';
 import { UsageStore } from '../core/usage-store';
+import { ThemeChoice, ThemeService } from '../core/theme';
 
 const MOBILE = '(max-width: 960px)';
 
@@ -36,6 +37,12 @@ export class AppShell {
   readonly auth = inject(AuthService);
   readonly role = inject(AdminRole);
   readonly usage = inject(UsageStore);
+  readonly theme = inject(ThemeService);
+  readonly themes: { id: ThemeChoice; label: string }[] = [
+    { id: 'light', label: 'Light' },
+    { id: 'dark', label: 'Dark' },
+    { id: 'system', label: 'System' },
+  ];
   private readonly navigation = inject(Navigation);
   private readonly flow = inject(CvFlow);
   private readonly host: ElementRef<HTMLElement> = inject(ElementRef);

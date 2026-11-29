@@ -4,7 +4,7 @@
 p { margin: 0; }
 svg { flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 
-.window { overflow: hidden; border: 1px solid var(--surface-raised); border-radius: 14px; background: var(--bg); box-shadow: 0 30px 80px color-mix(in srgb, var(--black) 60%, transparent), 0 0 0 1px color-mix(in srgb, var(--text) 3%, transparent) inset; }
+.window { overflow: hidden; border: 1px solid var(--surface-raised); border-radius: 14px; background: var(--bg); box-shadow: var(--shadow-lg), 0 0 0 1px color-mix(in srgb, var(--text) 3%, transparent) inset; }
 .titlebar { display: flex; align-items: center; gap: 6px; padding: 11px 14px; border-bottom: 1px solid var(--border); background: var(--bg); }
 .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--surface-raised); }
 .address { margin-left: 14px; padding: 3px 12px; border-radius: 6px; background: var(--surface); color: var(--text-muted); font-size: 11px; }

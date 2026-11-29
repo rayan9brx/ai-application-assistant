@@ -3,14 +3,13 @@ import { AuthPreview } from './auth-preview';
 import { APP_NAME } from '../../core/brand';
 import { Logo } from '../../shared/logo';
 
-/** Full-screen dark layout of /login and /signup: logo, the projected form, product preview. */
+/** Full-screen layout of /login and /signup: logo, the projected form, product preview. */
 @Component({
   selector: 'app-auth-shell',
   imports: [AuthPreview, Logo],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { class: 'theme-dark' },
   template: `
-    <a class="logo" href="/" [attr.aria-label]="appName + ' home'"><app-logo variant="white" [size]="26" /></a>
+    <a class="logo" href="/" [attr.aria-label]="appName + ' home'"><app-logo [size]="26" /></a>
     <div class="form-side">
       <div class="form-wrap"><ng-content /></div>
       <!-- No site footer here, but German law wants these one click away from every page. -->
@@ -26,9 +25,8 @@ import { Logo } from '../../shared/logo';
   styles: `
     :host {
       position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-      min-height: 100vh; min-height: 100dvh; overflow: hidden; color-scheme: dark;
-      background: radial-gradient(ellipse 55% 65% at 82% 48%, color-mix(in srgb, var(--primary-700) 33%, transparent), transparent 70%),
-        radial-gradient(ellipse 30% 40% at 95% 20%, color-mix(in srgb, var(--primary-400) 15%, transparent), transparent 70%), var(--bg);
+      min-height: 100vh; min-height: 100dvh; overflow: hidden;
+      background: var(--bg);
       color: var(--text);
     }
     .logo {

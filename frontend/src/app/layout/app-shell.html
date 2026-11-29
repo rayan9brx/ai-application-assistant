@@ -1,4 +1,4 @@
-<div class="shell theme-dark" [class.drawer-open]="drawerOpen()" [class.admin-layout]="adminLayout()">
+<div class="shell" [class.drawer-open]="drawerOpen()" [class.admin-layout]="adminLayout()">
   <a class="skip-link" href="#main">Skip to main content</a>
 
   @if (!adminLayout()) {
@@ -7,7 +7,7 @@
   }
   <aside class="sidebar" id="app-sidebar" aria-label="App" [attr.inert]="drawerHidden() ? '' : null">
     <div class="sidebar-top">
-      <a class="logo" href="/dashboard" [attr.aria-label]="appName + ' dashboard'"><app-logo variant="white" [size]="26" /></a>
+      <a class="logo" href="/dashboard" [attr.aria-label]="appName + ' dashboard'"><app-logo [size]="26" /></a>
       <button type="button" class="icon-button close" aria-label="Close menu" (click)="closeDrawer()">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
       </button>
@@ -122,6 +122,12 @@
               @if (role.isAdmin()) {
                 <a href="/admin">Admin</a>
               }
+              <div class="theme-switch" role="radiogroup" aria-label="Theme">
+                @for (t of themes; track t.id) {
+                  <button type="button" role="radio" [attr.aria-checked]="theme.choice() === t.id"
+                    (click)="theme.set(t.id)">{{ t.label }}</button>
+                }
+              </div>
               <button type="button" (click)="logOut()">Log out</button>
             </div>
           }

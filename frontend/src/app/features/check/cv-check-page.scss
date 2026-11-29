@@ -10,7 +10,7 @@ h2 { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; font-si
 
 /* Upload card: the page's one main element. */
 .input-card { position: relative; isolation: isolate; max-width: 680px; margin: 32px auto 0; padding: 20px; border: 1px solid var(--border); border-radius: 28px; background: var(--surface); box-shadow: var(--shadow-lg); }
-.input-card::before { content: ''; position: absolute; z-index: -1; inset: 10% 6% -6%; border-radius: 50%; background: var(--primary-gradient); filter: blur(64px); opacity: .18; pointer-events: none; }
+.input-card::before { content: ''; position: absolute; z-index: -1; inset: 10% 6% -6%; border-radius: 50%; background: var(--accent); filter: blur(64px); opacity: .18; pointer-events: none; }
 
 .drop-zone { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; width: 100%; min-height: 280px; padding: 32px 20px; border: 2px dashed var(--primary-200); border-radius: 24px; background: linear-gradient(180deg, var(--accent-soft), var(--surface)); color: var(--text); font: inherit; cursor: pointer; transition: border-color .2s, background-color .2s, box-shadow .2s; }
 .drop-zone:hover { border-color: var(--primary-400); }

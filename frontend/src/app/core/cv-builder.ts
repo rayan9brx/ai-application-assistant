@@ -126,8 +126,8 @@ export const sectionInfo = (kind: SectionKind): SectionInfo => SECTIONS.find((s)
 /** Accent colors are existing tokens; the CV sheet is always light, so they resolve light there. */
 export const ACCENTS: readonly { id: AccentId; label: string; token: string }[] = [
   { id: 'default', label: 'Template default', token: '' },
-  { id: 'indigo', label: 'Indigo', token: 'var(--primary-600)' },
-  { id: 'navy', label: 'Navy', token: 'var(--primary-900)' },
+  { id: 'indigo', label: 'Indigo', token: 'var(--cv-indigo)' },
+  { id: 'navy', label: 'Navy', token: 'var(--cv-navy)' },
   { id: 'teal', label: 'Teal', token: 'var(--success-text)' },
   { id: 'charcoal', label: 'Charcoal', token: 'var(--text)' },
   { id: 'burgundy', label: 'Burgundy', token: 'var(--danger-text)' },

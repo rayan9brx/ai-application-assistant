@@ -3,7 +3,7 @@ import { APP_NAME } from '../core/brand';
 
 /**
  * The Rezumo mark (public/brand/logo-mark.svg), drawn inline so it takes its colour from a
- * token: 'color' uses --primary-600 on light backgrounds, 'white' is for dark ones.
+ * token: 'color' uses --accent (follows the theme), 'white' is for dark ones.
  * `size` is the mark's height in px; the name scales with it. Decorative: label the link around it.
  */
 @Component({
@@ -27,7 +27,7 @@ import { APP_NAME } from '../core/brand';
   styles: `
     :host {
       --logo-size: 28px;
-      --logo-color: var(--primary-600);
+      --logo-color: var(--accent);
       --logo-text: var(--text);
       display: inline-flex;
       align-items: center;

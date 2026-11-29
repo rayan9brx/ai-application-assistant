@@ -1,5 +1,5 @@
 :host { display: block; }
-.mock { margin: 0; padding: 22px; border: 1px solid var(--border); border-radius: 20px; background: var(--surface); box-shadow: 0 24px 60px color-mix(in srgb, var(--black) 47%, transparent); }
+.mock { margin: 0; padding: 22px; border: 1px solid var(--border); border-radius: 20px; background: var(--surface); box-shadow: var(--shadow-lg); }
 .head { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 16px; color: var(--text-secondary); font-size: .8125rem; font-weight: 600; }
 .hint { color: var(--text-muted); font-weight: 500; }
 .line { padding: 16px; border: 1px solid var(--border); border-radius: 14px; background: var(--bg); transition: opacity .5s ease, transform .5s ease, border-color .5s ease; }

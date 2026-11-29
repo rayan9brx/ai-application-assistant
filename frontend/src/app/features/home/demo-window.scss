@@ -31,7 +31,7 @@
 
 /* ---------- Mini app ---------- */
 .app { display: grid; grid-template-columns: 52px minmax(0, 1fr); height: var(--app-height); background: var(--surface); }
-.sidebar { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 12px 0; background: linear-gradient(180deg, var(--primary-600) 0%, var(--accent) 100%); }
+.sidebar { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 12px 0; background: var(--primary-600); }
 .logo { display: grid; place-items: center; width: 28px; height: 28px; margin-bottom: 8px; }
 .side-icon { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 9px; color: color-mix(in srgb, var(--surface) 65%, transparent); transition: background .25s ease, color .25s ease; }
 .side-icon.on { background: color-mix(in srgb, var(--surface) 17%, transparent); color: var(--surface); }

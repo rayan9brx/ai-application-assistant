@@ -11,6 +11,7 @@ import { LiveHeartbeat } from './core/live-heartbeat';
 import { PageViewTracker } from './core/page-view-tracker';
 import { SiteFooter } from './layout/site-footer';
 import { Seo } from './core/seo';
+import { ThemeService } from './core/theme';
 
 const FULL_SCREEN_PATHS = ['/login', '/signup'];
 /** Pages of the logged-in app, shown in AppShell (sidebar + top bar). */
@@ -49,6 +50,7 @@ export class App {
     inject(PageViewTracker).start();
     inject(LiveHeartbeat).start();
     inject(Seo).start();
+    inject(ThemeService);
   }
 
   @HostListener('document:click', ['$event'])

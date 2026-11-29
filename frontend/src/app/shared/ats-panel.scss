@@ -12,7 +12,7 @@
 .cv-column { position: relative; min-width: 0; margin: 0; }
 .cv { max-height: 600px; overflow: hidden; padding: 28px 26px; border: 2px solid var(--border); -webkit-mask-image: linear-gradient(var(--black) 82%, transparent); mask-image: linear-gradient(var(--black) 82%, transparent); }
 .cv.failed { border-color: var(--score-low); }
-.filtered-badge { position: absolute; z-index: 1; top: -12px; right: 16px; padding: 5px 12px; border-radius: 999px; background: var(--score-low); color: var(--text); font-size: .75rem; font-weight: 700; box-shadow: 0 6px 18px color-mix(in srgb, var(--black) 47%, transparent); }
+.filtered-badge { position: absolute; z-index: 1; top: -12px; right: 16px; padding: 5px 12px; border-radius: 999px; background: var(--danger-bg); color: var(--danger-text); font-size: .75rem; font-weight: 700; box-shadow: 0 6px 18px color-mix(in srgb, var(--black) 47%, transparent); }
 
 .results { min-width: 0; }
 .submission { display: flex; align-items: center; gap: 12px; padding-bottom: 16px; border-bottom: 1px solid var(--border); }

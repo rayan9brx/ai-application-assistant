@@ -58,7 +58,7 @@ const HOME_FAQ: readonly FaqItem[] = [
   styles: `
     :host { display: block; }
     .faq { max-width: 760px; margin-inline: auto; }
-    .final { display: grid; justify-items: center; gap: 28px; margin-top: 120px; padding: 72px 32px; border-radius: 28px; background: var(--primary-gradient); color: var(--white); text-align: center; }
+    .final { display: grid; justify-items: center; gap: 28px; margin-top: 120px; padding: 72px 32px; border-radius: 28px; background: var(--primary-600); color: var(--white); text-align: center; }
     .final h2 { max-width: 20ch; font-size: clamp(1.875rem, 4vw, 2.75rem); font-weight: 700; line-height: 1.1; letter-spacing: -.04em; text-wrap: balance; }
     .final-cta { display: inline-flex; align-items: center; min-height: 52px; padding: 14px 32px; border-radius: 999px; background: var(--white); color: var(--primary-700); font-weight: 700; text-decoration: none; transition: transform .18s ease; }
     .final-cta:hover { color: var(--primary-900); transform: translateY(-1px); }
