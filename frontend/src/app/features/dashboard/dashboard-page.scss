@@ -22,7 +22,6 @@
   .tailor-card { flex-wrap: wrap; padding: 20px; }
   .tailor-go { width: 100%; text-align: center; }
 }
-.prompt {--smart-prompt-width: 860px; --smart-prompt-margin: 0; --smart-prompt-chips: flex-start; margin-top: -8px; }
 
 // Feature cards
 .features { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
