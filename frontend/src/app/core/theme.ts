@@ -1,3 +1,4 @@
+import { DOCUMENT } from '@angular/common';
 import { DestroyRef, Injectable, effect, inject, signal } from '@angular/core';
 
 export type ThemeChoice = 'light' | 'dark' | 'system';
@@ -13,18 +14,23 @@ const DARK_QUERY = '(prefers-color-scheme: dark)';
 @Injectable({ providedIn: 'root' })
 export class ThemeService {
   readonly choice = signal<ThemeChoice>(readChoice());
-  private readonly osDark = signal(matchMedia(DARK_QUERY).matches);
+  private readonly osDark = signal(false);
 
   constructor() {
-    const query = matchMedia(DARK_QUERY);
-    const change = (event: MediaQueryListEvent) => this.osDark.set(event.matches);
-    query.addEventListener('change', change);
-    inject(DestroyRef).onDestroy(() => query.removeEventListener('change', change));
+    const root = inject(DOCUMENT).documentElement;
+    // Prerendering has no matchMedia: the page is rendered light, the browser then applies the choice.
+    if (typeof matchMedia === 'function') {
+      const query = matchMedia(DARK_QUERY);
+      this.osDark.set(query.matches);
+      const change = (event: MediaQueryListEvent) => this.osDark.set(event.matches);
+      query.addEventListener('change', change);
+      inject(DestroyRef).onDestroy(() => query.removeEventListener('change', change));
+    }
 
     effect(() => {
       const choice = this.choice();
       const dark = choice === 'dark' || (choice === 'system' && this.osDark());
-      document.documentElement.classList.toggle('theme-dark', dark);
+      root.classList.toggle('theme-dark', dark);
     });
   }
 

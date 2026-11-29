@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, computed, inject } from '@angular/core';
 import { AuthService } from '../../core/auth.service';
 import { Faq } from '../pricing/faq';
 import { FaqItem } from '../pricing/pricing-config';
@@ -52,7 +52,7 @@ const HOME_FAQ: readonly FaqItem[] = [
 
     <section class="final" aria-labelledby="final-title">
       <h2 id="final-title">Your next interview starts with a better CV</h2>
-      <a class="final-cta" [href]="auth.startHref()">Get started for free</a>
+      <a class="final-cta" [href]="tailorHref()">Tailor my CV for free</a>
     </section>
   `,
   styles: `
@@ -71,6 +71,7 @@ const HOME_FAQ: readonly FaqItem[] = [
   `,
 })
 export class FaqSection {
-  readonly auth = inject(AuthService);
+  private readonly auth = inject(AuthService);
+  readonly tailorHref = computed(() => this.auth.gate('/tailor'));
   readonly items = HOME_FAQ;
 }

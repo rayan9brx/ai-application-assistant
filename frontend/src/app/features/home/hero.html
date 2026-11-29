@@ -1,15 +1,20 @@
 <section class="hero" aria-labelledby="page-title">
-  <h1 id="page-title">Paste a job ad. Get a CV made for it.</h1>
-  <p class="lede">
-    Rezumo tailors your CV to every job in one minute, shows your match score, and keeps everything
-    ATS-friendly.
-  </p>
-  <!-- A pasted job ad or link goes to /tailor; guests sign up first (the prompt waits in memory). -->
-  <app-smart-prompt id="get-started" class="prompt" />
-  <a class="secondary" [href]="checkHref()">Or check your CV for free <span aria-hidden="true">→</span></a>
-  <ul class="trust" role="list">
-    @for (item of trust; track item) {
-      <li><svg appCheckIcon></svg>{{ item }}</li>
-    }
-  </ul>
+  <div class="copy">
+    <p class="pill-badge">Free beta · Made for jobs in Germany</p>
+    <h1 id="page-title">Get more interviews with a CV made for every job</h1>
+    <p class="lede">
+      Paste a job ad. Rezumo rewrites your CV to match it, shows your ATS score, and gives you a ready
+      PDF in one minute.
+    </p>
+    <div class="actions" id="get-started">
+      <a class="cta" [href]="tailorHref()">Tailor my CV for free</a>
+      <a class="secondary" [href]="checkHref()">Check my CV score <span aria-hidden="true">→</span></a>
+    </div>
+    <ul class="trust" role="list">
+      @for (item of trust; track item) {
+        <li><svg appCheckIcon></svg>{{ item }}</li>
+      }
+    </ul>
+  </div>
+  <app-hero-visual class="visual" />
 </section>

@@ -1,6 +1,4 @@
-import { Component, computed, inject, signal } from '@angular/core';
-import { AuthService } from '../../core/auth.service';
-import { CHECK_HREF } from '../../core/menu-config';
+import { Component, signal } from '@angular/core';
 import { scoreTone } from '../../core/score-tone';
 import { AtsScoreMock } from './ats-score-mock';
 import { BulletRewriteMock } from './bullet-rewrite-mock';
@@ -31,7 +29,7 @@ const STEPS = [
   selector: 'app-how-it-works',
   imports: [AtsScoreMock, BulletRewriteMock, Reveal, SectionHead],
   template: `
-    <section id="features" aria-labelledby="how-title">
+    <section id="how-it-works" aria-labelledby="how-title">
       <app-section-head pill="How it works" title="A CV made for every job, in three steps" headingId="how-title" />
       <ol class="steps" role="list" appReveal (revealed)="start($event)">
         @for (step of steps; track step.title; let i = $index) {
@@ -42,7 +40,8 @@ const STEPS = [
             </div>
             <h3><span class="sr-only">Step {{ i + 1 }}: </span>{{ step.title }}</h3>
             <p>{{ step.text }}</p>
-            <div class="mock-area theme-dark">
+            <div class="mock-area">
+              @defer (on viewport) {
               @switch (i) {
                 @case (0) { <app-ats-score-mock [play]="playing()" [animate]="animate()" /> }
                 @case (1) {
@@ -68,14 +67,13 @@ const STEPS = [
                   </p>
                 }
               }
+              } @placeholder {
+                <div class="mock-placeholder" aria-hidden="true"></div>
+              }
             </div>
           </li>
         }
       </ol>
-      <div class="after">
-        <a class="cta" [href]="tailorHref()">Tailor my CV to a job</a>
-        <a class="secondary" [href]="checkHref">Or check your CV for free</a>
-      </div>
     </section>
   `,
   styles: `
@@ -89,6 +87,7 @@ const STEPS = [
     .step > p { margin-top: 8px; color: var(--text-secondary); line-height: 1.55; }
 
     .mock-area { flex: 1; margin-top: 24px; padding: 16px; border-radius: 16px; background: var(--bg); color: var(--text); }
+    .mock-placeholder { min-height: 220px; }
     /* The mockups were made for full-width sections; make them card-sized. */
     .mock-area ::ng-deep .mock { padding: 16px; border-radius: 14px; box-shadow: none; }
     .mock-area ::ng-deep .ring { --ring-font: 18px; width: 72px; height: 72px; }
@@ -117,21 +116,14 @@ const STEPS = [
     .pdf span:first-of-type { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .pdf-tag { margin-left: auto; padding: 2px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-size: .6875rem; white-space: nowrap; }
 
-    .after { display: flex; flex-direction: column; align-items: center; gap: 16px; margin-top: 48px; }
-    .secondary { color: var(--accent); font-weight: 600; text-decoration: none; }
-    .secondary:hover { color: var(--accent-hover); text-decoration: underline; }
     @media (prefers-reduced-motion: reduce) { .bar span { transition: none; } }
     @media (max-width: 960px) { .steps { grid-template-columns: minmax(0, 1fr); max-width: 520px; margin-inline: auto; } }
-    @media (max-width: 520px) { .after .cta { width: 100%; } }
   `,
 })
 export class HowItWorks {
   readonly steps = STEPS;
   readonly tailor = SAMPLE_TAILOR;
   readonly tone = scoreTone(SAMPLE_TAILOR.match);
-  private readonly auth = inject(AuthService);
-  readonly tailorHref = computed(() => this.auth.gate('/tailor'));
-  readonly checkHref = CHECK_HREF;
   readonly playing = signal(false);
   readonly animate = signal(true);
 
