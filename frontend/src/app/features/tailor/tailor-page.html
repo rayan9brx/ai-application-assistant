@@ -1,173 +1,205 @@
-<section class="tailor" aria-labelledby="tailor-title">
-  <header class="page-head">
-    <div>
-      <p class="pill-badge">Tailor to job</p>
-      <h1 id="tailor-title">
-        @switch (step()) {
-          @case ('review') { Review your tailored CV }
-          @case ('saved') { Your tailored CV is ready }
-          @default { Tailor your CV to a job }
-        }
-      </h1>
-    </div>
-    <ol class="steps" aria-label="Steps">
-      <li [class.current]="step() === 'input' || step() === 'working'" [class.done]="step() === 'review' || step() === 'saved'">1 Job ad &amp; CV</li>
-      <li [class.current]="step() === 'review'" [class.done]="step() === 'saved'">2 Review &amp; save</li>
+<section class="tailor" [class.wide]="step() === 'review'" aria-labelledby="tailor-title">
+  @if (step() !== 'working') {
+    <ol class="stepper" aria-label="Progress">
+      @for (label of ['Job ad', 'Review', 'Done']; track label; let i = $index) {
+        @let n = i + 1;
+        <li [class.current]="stepNumber() === n" [class.done]="stepNumber() > n"
+          [attr.aria-current]="stepNumber() === n ? 'step' : null">
+          <span class="step-dot" aria-hidden="true">{{ stepNumber() > n ? '✓' : n }}</span>
+          <span class="step-label">{{ label }}</span>
+        </li>
+      }
     </ol>
-  </header>
+  }
 
   @if (error()) {
     <p class="error" role="alert">{{ error() }}</p>
   }
 
   @switch (step()) {
+    <!-- Loading: the whole page is a progress card. -->
     @case ('working') {
-      <div class="working" role="status" aria-live="polite">
+      <div class="progress card" role="status" aria-live="polite" aria-labelledby="tailor-title">
         <span class="spinner" aria-hidden="true"></span>
-        <p class="working-text">{{ progressText() }}</p>
-        <p class="muted">This takes up to a minute. We only rephrase, reorder and emphasize what’s really in your CV.</p>
+        <h1 id="tailor-title">Tailoring your CV…</h1>
+        <ol class="progress-steps" role="list">
+          @for (label of progressSteps; track label; let i = $index) {
+            @let state = progressState(i);
+            <li [attr.data-state]="state">
+              <span class="tick" aria-hidden="true">@if (state === 'done') { ✓ }</span>
+              {{ label }}
+              <span class="sr-only">{{ state === 'done' ? '(done)' : state === 'current' ? '(in progress)' : '' }}</span>
+            </li>
+          }
+        </ol>
+        <p class="muted small">About a minute. We only rephrase, reorder and emphasize what’s really in your CV.</p>
       </div>
     }
 
+    <!-- Step 1: job ad -->
     @case ('input') {
       <input #picker class="sr-only" type="file" tabindex="-1" aria-hidden="true"
         accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
         (change)="pickFile(picker)" />
 
-      <div class="input-grid">
-        <section class="card" aria-labelledby="base-title"
-          (dragover)="dragOver($event)" (dragleave)="dragging.set(false)" (drop)="drop($event)" [class.dragging]="dragging()">
-          <div class="col-head">
-            <h2 id="base-title">Your CV</h2>
-            @if (cvs()?.length || file()) {
-              <button type="button" class="cta cta-small cta-secondary" (click)="picker.click()">⬆ Upload from device</button>
+      <div class="narrow">
+        <header class="head">
+          <h1 id="tailor-title">Tailor your CV to a job</h1>
+          <p class="muted">Paste a job ad. We match your CV to it in about a minute.</p>
+        </header>
+
+        <section class="card job" aria-label="Job ad">
+          <div class="tabs" role="tablist" aria-label="How to add the job ad">
+            <button type="button" role="tab" id="tab-text" aria-controls="panel-job" [attr.aria-selected]="jobMode() === 'text'"
+              (click)="jobMode.set('text')">Paste text</button>
+            <button type="button" role="tab" id="tab-link" aria-controls="panel-job" [attr.aria-selected]="jobMode() === 'link'"
+              (click)="jobMode.set('link')">Paste link</button>
+          </div>
+
+          <div id="panel-job" role="tabpanel" [attr.aria-labelledby]="jobMode() === 'text' ? 'tab-text' : 'tab-link'">
+            @if (jobMode() === 'link') {
+              <label class="sr-only" for="job-link">Link to the job ad</label>
+              <div class="link-row">
+                <input id="job-link" type="url" inputmode="url" placeholder="https://company.com/jobs/frontend-developer"
+                  [value]="jobLink()" (input)="jobLink.set(value($event))" (keydown.enter)="loadLink()" />
+                <button type="button" class="cta cta-small" [disabled]="!jobLink().trim() || fetching()" (click)="loadLink()">
+                  {{ fetching() ? 'Reading…' : 'Load ad' }}
+                </button>
+              </div>
+              <p class="muted small">Works with most job boards and career pages. If a site blocks us, paste the text instead.</p>
+            } @else {
+              <label class="sr-only" for="job-text">Job ad text</label>
+              <textarea id="job-text" rows="12" maxlength="15000"
+                placeholder="Paste the whole job ad here: job title, company, responsibilities and requirements.&#10;&#10;The more you paste, the better we can match your CV."
+                [value]="jobText()" (input)="jobText.set(value($event))"></textarea>
             }
           </div>
 
-          @if (cvs() === null) {
-            <p class="muted" role="status">Loading your CVs…</p>
-          } @else if (!cvs()!.length && !file()) {
-            <button type="button" class="drop-zone" (click)="picker.click()">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0-5 5m5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3" /></svg>
-              <span class="drop-title">Upload your CV to start</span>
-              <span class="muted small">Drag &amp; drop or click · PDF or Word, up to 5 MB</span>
-            </button>
-          } @else {
-            <div class="cv-list" role="radiogroup" aria-labelledby="base-title">
-              @if (file(); as f) {
-                <button type="button" role="radio" class="cv-row" [attr.aria-checked]="baseId() === upload" (click)="setBase(upload)">
-                  <span class="thumb file" aria-hidden="true">{{ f.name.split('.').pop()?.toUpperCase() }}</span>
-                  <span class="cv-text">
-                    <span class="cv-title" [title]="f.name">{{ f.name }}</span>
-                    <span class="muted small">Uploaded from device</span>
-                  </span>
-                  @if (baseId() === upload) { <svg appCheckIcon class="check"></svg> }
-                </button>
-              }
-              @for (c of cvs(); track c.id) {
-                <button type="button" role="radio" class="cv-row" [attr.aria-checked]="baseId() === c.id" (click)="setBase(c.id)">
-                  <span class="thumb" aria-hidden="true"><span class="thumb-text">{{ c.preview }}</span></span>
-                  <span class="cv-text">
-                    <span class="cv-title" [title]="c.title">{{ c.title }}</span>
-                    <span class="muted small">edited {{ ago(c.updatedAt) }}</span>
-                    @if (c.tailoring; as t) {
-                      <span class="tailored-tag">Tailored for {{ t.company || t.jobTitle || 'a job' }}</span>
-                    }
-                  </span>
-                  @if (c.lastScore !== null) {
-                    <app-score-ring class="ring" [value]="c.lastScore" role="img" [attr.aria-label]="'Last score ' + c.lastScore" />
-                  } @else {
-                    <span class="unscored">Not scored</span>
-                  }
-                  @if (baseId() === c.id) { <svg appCheckIcon class="check"></svg> }
-                </button>
+          @if (linkNote()) { <p class="note" role="status">{{ linkNote() }}</p> }
+
+          @if (jobText().trim() && (company() || jobTitle() || editing())) {
+            <div class="chips" aria-label="Detected from the ad">
+              <span class="chips-label">Detected</span>
+              @for (field of ['jobTitle', 'company']; track field) {
+                @let f = $any(field);
+                @let current = f === 'company' ? company() : jobTitle();
+                @let label = f === 'company' ? 'Company' : 'Job title';
+                @if (editing() === f) {
+                  <input class="chip-input" [attr.aria-label]="label" [value]="current" [attr.maxlength]="f === 'company' ? 120 : 160"
+                    (keydown.enter)="setChip(f, value($event))" (keydown.escape)="editing.set(null); $event.stopPropagation()"
+                    (blur)="setChip(f, value($event))" />
+                } @else if (current) {
+                  <button type="button" class="chip" (click)="editChip(f)" [attr.aria-label]="label + ': ' + current + '. Edit'">
+                    <span class="chip-key">{{ label }}</span> {{ current }}
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L18.5 9.5a2.1 2.1 0 0 0-4-4L4 16zM13.5 6.5l4 4" /></svg>
+                  </button>
+                } @else {
+                  <button type="button" class="chip add" (click)="editChip(f)">+ {{ label }}</button>
+                }
               }
             </div>
           }
-          @if (fileError()) { <p class="error small" role="alert">{{ fileError() }}</p> }
         </section>
 
-        <section class="card job" aria-labelledby="job-title">
-          <h2 id="job-title">Job ad</h2>
-          @if (jobMode() === 'link') {
-            <label class="field">
-              <span>Link to the job ad</span>
-              <div class="link-row">
-                <input type="url" inputmode="url" placeholder="https://…" [value]="jobLink()"
-                  (input)="jobLink.set(value($event))" (keydown.enter)="loadLink()" />
-                <button type="button" class="cta cta-small" [disabled]="!jobLink().trim() || fetching()" (click)="loadLink()">
-                  {{ fetching() ? 'Reading…' : 'Load' }}
-                </button>
-              </div>
-            </label>
-            <button type="button" class="text-link" (click)="jobMode.set('text')">or paste the text instead</button>
+        <!-- Base CV: one compact row with a dropdown. -->
+        <div class="using" (dragover)="dragOver($event)" (dragleave)="dragging.set(false)" (drop)="drop($event)" [class.dragging]="dragging()">
+          <span class="using-label" id="using-label">Using CV:</span>
+          @if (cvs() === null) {
+            <span class="muted small" role="status">Loading your CVs…</span>
+          } @else if (!cvs()!.length && !file()) {
+            <span class="muted small">No CV yet.</span>
           } @else {
-            <label class="field">
-              <span class="sr-only">Job ad text</span>
-              <textarea rows="14" maxlength="15000" placeholder="Paste the job ad here…"
-                [value]="jobText()" (input)="jobText.set(value($event))"></textarea>
-            </label>
-            <button type="button" class="text-link" (click)="jobMode.set('link')">or paste a link</button>
+            <div class="cv-picker">
+              <button type="button" class="cv-trigger" aria-haspopup="listbox" aria-labelledby="using-label cv-current"
+                [attr.aria-expanded]="cvMenuOpen()" (click)="cvMenuOpen.set(!cvMenuOpen())">
+                <span id="cv-current" class="cv-current">
+                  @if (baseId() === upload && file(); as f) {
+                    <span class="thumb file" aria-hidden="true">{{ f.name.split('.').pop()?.toUpperCase() }}</span>
+                    <span class="cv-title">{{ f.name }}</span>
+                  } @else if (selectedCv(); as c) {
+                    <span class="thumb" aria-hidden="true"><span class="thumb-text">{{ c.preview }}</span></span>
+                    <span class="cv-title">{{ c.title }}</span>
+                    @if (c.lastScore !== null) { <span class="score" [attr.data-tone]="tone(c.lastScore)">{{ c.lastScore }}</span> }
+                  } @else {
+                    <span class="cv-title">Choose a CV</span>
+                  }
+                </span>
+                <svg class="caret" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
+              </button>
+              @if (cvMenuOpen()) {
+                <div class="cv-menu" role="listbox" aria-labelledby="using-label">
+                  @if (file(); as f) {
+                    <button type="button" role="option" class="cv-option" [attr.aria-selected]="baseId() === upload" (click)="setBase(upload)">
+                      <span class="thumb file" aria-hidden="true">{{ f.name.split('.').pop()?.toUpperCase() }}</span>
+                      <span class="cv-text"><span class="cv-title">{{ f.name }}</span><span class="muted tiny">Uploaded from device</span></span>
+                    </button>
+                  }
+                  @for (c of cvs(); track c.id) {
+                    <button type="button" role="option" class="cv-option" [attr.aria-selected]="baseId() === c.id" (click)="setBase(c.id)">
+                      <span class="thumb" aria-hidden="true"><span class="thumb-text">{{ c.preview }}</span></span>
+                      <span class="cv-text">
+                        <span class="cv-title">{{ c.title }}</span>
+                        <span class="muted tiny">edited {{ ago(c.updatedAt) }}@if (c.tailoring; as t) { · tailored for {{ t.company || t.jobTitle || 'a job' }} }</span>
+                      </span>
+                      @if (c.lastScore !== null) {
+                        <app-score-ring class="ring" [value]="c.lastScore" role="img" [attr.aria-label]="'Last score ' + c.lastScore" />
+                      }
+                    </button>
+                  }
+                </div>
+              }
+            </div>
           }
-          @if (linkNote()) { <p class="note" role="status">{{ linkNote() }}</p> }
+          <button type="button" class="text-link" (click)="picker.click()">Upload new</button>
+        </div>
+        @if (fileError()) { <p class="error small" role="alert">{{ fileError() }}</p> }
 
-          <div class="optional">
-            <label class="field">
-              <span>Company <small>optional</small></span>
-              <input maxlength="120" placeholder="Detected from the ad" [value]="company()" (input)="company.set(value($event))" />
-            </label>
-            <label class="field">
-              <span>Job title <small>optional</small></span>
-              <input maxlength="160" placeholder="Detected from the ad" [value]="jobTitle()" (input)="jobTitle.set(value($event))" />
-            </label>
-          </div>
-        </section>
-      </div>
-
-      <div class="go-row">
-        <button type="button" class="cta go" [disabled]="!canTailor()" (click)="tailor()">Tailor my CV ✨</button>
-        <p class="muted small">Your base CV stays unchanged. The tailored version is saved as a new CV.</p>
-        @if (jobText().trim().length > 0 && jobText().trim().length < minJob) {
-          <p class="muted small">Paste a bit more of the job ad.</p>
-        }
-        @let left = usage.aiUsesLeft();
-        <p class="uses" [class.empty]="left === 0">
-          @if (left === null) {
-            {{ usage.role() === 'admin' ? 'Admin: unlimited AI uses' : usage.plan() && usage.plan() !== 'free' ? 'Unlimited AI uses' : '' }}
+        <div class="go-row">
+          <button type="button" class="cta go" [disabled]="!canTailor()" [attr.aria-describedby]="blockedHint() ? 'go-hint' : null"
+            (click)="tailor()">Tailor my CV ✨</button>
+          @let left = usage.aiUsesLeft();
+          @if (blockedHint()) {
+            <p class="hint" id="go-hint">{{ blockedHint() }}</p>
           } @else if (left === 0) {
-            You’ve used all AI uses this month. <a href="/pricing">Upgrade for unlimited tailoring</a>
-          } @else {
-            Tailoring uses 1 AI use · {{ left }} left this month
+            <p class="uses empty" id="go-hint">You’ve used all AI uses this month. <a href="/pricing">Upgrade for unlimited tailoring</a></p>
           }
-        </p>
+          <p class="muted tiny">
+            Your original CV stays unchanged.
+            @if (left !== null && left > 0) { · Uses 1 AI use, {{ left }} left this month }
+          </p>
+        </div>
       </div>
     }
 
+    <!-- Step 2: review -->
     @case ('review') {
       @let r = result()!;
       @let kw = keywords();
-      <section class="summary" aria-label="Job match">
+      <h1 id="tailor-title" class="sr-only">Review your tailored CV</h1>
+
+      <section class="summary card" aria-label="Job match">
         <div class="match">
-          <span class="label">Job match</span>
-          <span class="values">
-            <span class="value" [attr.data-tone]="tone(r.matchBefore)">{{ r.matchBefore }}%</span>
-            <span aria-hidden="true">→</span>
-            <span class="value" [attr.data-tone]="tone(matchNow())">{{ matchNow() }}%</span>
+          <span class="ring-box">
+            <app-score-ring class="big-ring" [value]="r.matchBefore" suffix="%" role="img" [attr.aria-label]="'Match before: ' + r.matchBefore + '%'" />
+            <span class="ring-label">Before</span>
           </span>
-          <span class="muted small">AI estimate with the changes you accepted</span>
+          <span class="match-arrow" aria-hidden="true">→</span>
+          <span class="ring-box">
+            <app-score-ring class="big-ring" [value]="matchNow()" suffix="%" role="img" [attr.aria-label]="'Match after: ' + matchNow() + '%'" />
+            <span class="ring-label">After</span>
+          </span>
         </div>
         <div class="kw">
+          <p class="kw-title">
+            @if (kw.added.length) { <strong>+{{ kw.added.length }} keyword{{ kw.added.length === 1 ? '' : 's' }} added</strong> }
+            @else { <strong>Accept changes to add job keywords</strong> }
+          </p>
           @if (kw.added.length) {
-            <p class="kw-label">Keywords added</p>
-            <ul role="list">@for (k of kw.added; track k) { <li class="pill good">+ {{ k }}</li> }</ul>
-          }
-          @if (kw.matched.length) {
-            <p class="kw-label">Already in your CV</p>
-            <ul role="list">@for (k of kw.matched; track k) { <li class="pill">{{ k }}</li> }</ul>
+            <ul class="pills" role="list" aria-label="Keywords added">@for (k of kw.added; track k) { <li class="pill good">+ {{ k }}</li> }</ul>
           }
           @if (kw.missing.length) {
-            <p class="kw-label">Missing, add only if true</p>
-            <ul role="list">@for (k of kw.missing; track k) { <li class="pill bad">{{ k }}</li> }</ul>
+            <p class="kw-label">Still missing <span class="muted">· add only if true</span></p>
+            <ul class="pills" role="list" aria-label="Keywords still missing">@for (k of kw.missing; track k) { <li class="pill bad">{{ k }}</li> }</ul>
           }
         </div>
       </section>
@@ -175,9 +207,9 @@
       <div class="split">
         <section class="changes" aria-labelledby="changes-title">
           <div class="changes-head">
-            <h2 id="changes-title">Suggested changes <span class="muted">{{ acceptedCount() }} of {{ r.changes.length }} accepted</span></h2>
+            <h2 id="changes-title">Changes <span class="muted">{{ acceptedCount() }} of {{ r.changes.length }} accepted</span></h2>
             @if (pendingCount()) {
-              <button type="button" class="cta cta-small cta-secondary" (click)="acceptAll()">Accept all</button>
+              <button type="button" class="cta cta-small" (click)="acceptAll()">Accept all</button>
             }
           </div>
           @for (group of groups(); track group.id) {
@@ -187,9 +219,8 @@
                 @let d = decisions()[item.index];
                 <li class="change" [attr.data-decision]="d">
                   <p class="before"><span class="sr-only">Before: </span>{{ item.change.original }}</p>
-                  <p class="arrow" aria-hidden="true">↓</p>
                   <p class="after"><span class="sr-only">After: </span>{{ item.change.replacement }}</p>
-                  <p class="reason">{{ item.change.reason }}</p>
+                  @if (item.change.reason) { <p class="reason">{{ item.change.reason }}</p> }
                   @if (applied().conflicts.has(item.index)) {
                     <p class="conflict">This line was already changed by another accepted change.</p>
                   }
@@ -213,32 +244,34 @@
           }
         </section>
 
-        <section class="preview" aria-label="Preview of the tailored CV">
-          <app-cv-sheet class="sheet" [text]="applied().text" [template]="template()" />
+        <section class="preview" aria-label="Live preview of the tailored CV">
+          <app-cv-sheet class="sheet" [text]="applied().text" [template]="previewTemplate" />
         </section>
       </div>
 
       <div class="save-bar">
-        <p class="muted small">Saved as <strong>{{ saveTitle() }}</strong> in My Documents, with the job ad attached.</p>
-        <div class="save-actions">
-          <button type="button" class="plain" (click)="startOver()">Start over</button>
-          <button type="button" class="cta" [disabled]="saving()" (click)="save()">{{ saving() ? 'Saving…' : 'Save as new CV' }}</button>
-        </div>
+        <button type="button" class="cta cta-secondary cta-small" (click)="back()">← Back</button>
+        <p class="muted tiny save-name">Saves as <strong>{{ saveTitle() }}</strong></p>
+        <button type="button" class="cta cta-small" [disabled]="saving()" (click)="save()">{{ saving() ? 'Saving…' : 'Save as new CV' }}</button>
       </div>
     }
 
+    <!-- Step 3: done -->
     @case ('saved') {
-      <div class="saved card">
-        <p class="saved-icon" aria-hidden="true">✓</p>
-        <h2>“{{ saveTitle() }}” is in My Documents</h2>
-        <p class="muted">Estimated job match: {{ matchNow() }}%. Edit it further in the builder or download it now.</p>
-        <div class="save-actions">
-          <button type="button" class="cta" (click)="openBuilder()">Open in builder</button>
-          <button type="button" class="cta cta-secondary" [disabled]="downloading()" (click)="download()">
-            {{ downloading() ? 'Preparing…' : 'Download PDF' }}
-          </button>
+      <div class="narrow">
+        <div class="done card">
+          <p class="done-icon" aria-hidden="true">✓</p>
+          <h1 id="tailor-title">Your tailored CV is ready</h1>
+          <p class="done-name">{{ saveTitle() }}</p>
+          <p class="muted small">Saved in My Documents · estimated job match {{ matchNow() }}%</p>
+          <div class="done-actions">
+            <button type="button" class="cta" [disabled]="downloading()" (click)="download()">
+              {{ downloading() ? 'Preparing…' : 'Download PDF' }}
+            </button>
+            <button type="button" class="cta cta-secondary" (click)="openBuilder()">Open in builder</button>
+          </div>
+          <button type="button" class="text-link" (click)="startOver()">Tailor for another job</button>
         </div>
-        <button type="button" class="text-link" (click)="startOver()">Tailor for another job</button>
       </div>
     }
   }

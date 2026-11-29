@@ -1,12 +1,11 @@
-import { Component, DestroyRef, computed, effect, inject, input, signal, untracked } from '@angular/core';
+import { Component, DestroyRef, ElementRef, HostListener, computed, effect, inject, input, signal, untracked } from '@angular/core';
 import { CvApi, CvSummary } from '../../core/cv-api';
 import { CvFlow, JobTailoring, MAX_FILE_BYTES } from '../../core/cv-flow';
-import { CvTemplateId, DEFAULT_TEMPLATE } from '../../core/cv-templates';
+import { CvTemplateId } from '../../core/cv-templates';
 import { Navigation } from '../../core/navigation';
 import { JOB_LINK, PromptRouter } from '../../core/prompt-router';
 import { ScoreTone, scoreTone } from '../../core/score-tone';
 import { UsageStore } from '../../core/usage-store';
-import { CheckIcon } from '../../shared/check-icon';
 import { CvSheet } from '../../shared/cv-sheet';
 import { ScoreRing } from '../../shared/score-ring';
 
@@ -16,7 +15,30 @@ type Section = JobTailoring['changes'][number]['section'];
 
 const UPLOAD = 'upload';
 const MIN_JOB = 50;
-const PROGRESS = ['Reading the job ad…', 'Matching your experience…', 'Rewriting…'];
+const PROGRESS = ['Reading the job ad', 'Matching your skills', 'Rewriting your CV'];
+/** Tailored CVs always use the Classic template: preview, saved CV and PDF. */
+const PREVIEW_TEMPLATE: CvTemplateId = 'classic';
+const labelled = (labels: string) => new RegExp(`^(?:${labels})\\s*[:\\-–—]\\s*(.{2,120})$`, 'i');
+const TITLE_LINE = labelled('job title|title|position|role|stelle|jobtitel');
+const COMPANY_LINE = labelled('company|employer|organisation|organization|unternehmen|arbeitgeber');
+const COMPANY_IN_TEXT = /\b(?:at|join|bei)\s+([A-Z][\w&.'’-]*(?:\s+[A-Z][\w&.'’-]*){0,3})/;
+
+/** A best guess at the company and job title from a pasted ad; empty strings when unsure. */
+export function detectJob(text: string): { company: string; jobTitle: string } {
+  const lines = text.split(/\r?\n/).map((l) => l.trim()).filter(Boolean).slice(0, 20);
+  let jobTitle = '';
+  let company = '';
+  for (const line of lines) {
+    jobTitle ||= line.match(TITLE_LINE)?.[1] ?? '';
+    company ||= line.match(COMPANY_LINE)?.[1] ?? '';
+  }
+  // Ads usually open with the job title: a short line that isn't a sentence or a link.
+  jobTitle ||= lines.find((l) => l.length <= 80 && !/[.:!?]$/.test(l) && !/https?:|www\./i.test(l)) ?? '';
+  company ||= text.slice(0, 3000).match(COMPANY_IN_TEXT)?.[1] ?? '';
+  const clip = (v: string, max: number) => v.trim().replace(/[,.;]+$/, '').slice(0, max);
+  return { company: clip(company, 120), jobTitle: clip(jobTitle, 160) };
+}
+
 const SECTIONS: { id: Section; label: string }[] = [
   { id: 'title', label: 'Target title' },
   { id: 'summary', label: 'Summary' },
@@ -25,13 +47,13 @@ const SECTIONS: { id: Section; label: string }[] = [
 ];
 
 /**
- * /tailor: pick a base CV and a job ad on one screen → review the AI's changes one by one next
- * to a live preview and save the result as a new CV (the base CV is never changed). The AI may only
- * rephrase, reorder and emphasize; missing requirements are listed, never added.
+ * /tailor, in 3 steps: 1 paste a job ad (and pick the base CV) → 2 review the AI's changes one by
+ * one next to a live Classic preview → 3 done: the result is saved as a new CV (the base CV is never
+ * changed). The AI may only rephrase, reorder and emphasize; missing requirements are listed, never added.
  */
 @Component({
   selector: 'app-tailor-page',
-  imports: [CvSheet, CheckIcon, ScoreRing],
+  imports: [CvSheet, ScoreRing],
   templateUrl: './tailor-page.html',
   styleUrl: './tailor-page.scss',
 })
@@ -39,6 +61,7 @@ export class TailorPage {
   private readonly api = inject(CvApi);
   private readonly flow = inject(CvFlow);
   private readonly navigation = inject(Navigation);
+  private readonly host: ElementRef<HTMLElement> = inject(ElementRef);
   readonly usage = inject(UsageStore);
   /** ?cv=<id> (the builder's "Create tailored version") preselects that CV. */
   readonly cv = input<string>();
@@ -47,7 +70,10 @@ export class TailorPage {
   readonly minJob = MIN_JOB;
   readonly step = signal<Step>('input');
   readonly progress = signal(0);
-  readonly progressText = computed(() => PROGRESS[Math.min(this.progress(), PROGRESS.length - 1)]);
+  readonly progressSteps = PROGRESS;
+  readonly previewTemplate = PREVIEW_TEMPLATE;
+  /** Stepper: 1 Job ad (also while working), 2 Review, 3 Done. */
+  readonly stepNumber = computed(() => ({ input: 1, working: 1, review: 2, saved: 3 })[this.step()]);
   readonly error = signal('');
 
   // Step 1
@@ -64,17 +90,36 @@ export class TailorPage {
   readonly linkNote = signal('');
   readonly company = signal('');
   readonly jobTitle = signal('');
+  /** Set once the user edits a chip, so detection from the text no longer overwrites it. */
+  private readonly edited = { company: false, jobTitle: false };
+  readonly editing = signal<'company' | 'jobTitle' | null>(null);
+  readonly cvMenuOpen = signal(false);
+  readonly selectedCv = computed(() => this.cvs()?.find((c) => c.id === this.baseId()) ?? null);
   readonly canTailor = computed(
     () =>
       this.jobText().trim().length >= MIN_JOB &&
       this.hasBase() &&
       this.usage.aiUsesLeft() !== 0,
   );
+  /** Why the button is disabled, shown under it. */
+  readonly blockedHint = computed(() => {
+    const length = this.jobText().trim().length;
+    if (!length) return 'Paste a job ad to continue';
+    if (length < MIN_JOB) return 'Paste a bit more of the job ad to continue';
+    if (!this.hasBase()) return 'Choose or upload a CV to continue';
+    return '';
+  });
 
   // Step 2
+
+  /** Back to the job ad; the text, chips and CV stay as they were. */
+  back(): void {
+    this.error.set('');
+    this.step.set('input');
+    scrollTo({ top: 0 });
+  }
   readonly result = signal<JobTailoring | null>(null);
   readonly baseText = signal('');
-  readonly template = signal<CvTemplateId>(DEFAULT_TEMPLATE);
   readonly decisions = signal<Decision[]>([]);
   /** The base text with every accepted change applied; conflicts are changes whose line is gone. */
   readonly applied = computed(() => {
@@ -160,6 +205,15 @@ export class TailorPage {
       this.baseId.set(UPLOAD);
     }
     this.applyPrompt();
+
+    // Company and job title detected from the pasted text, unless the user edited them.
+    effect(() => {
+      const detected = detectJob(this.jobText());
+      untracked(() => {
+        if (!this.edited.company) this.company.set(detected.company);
+        if (!this.edited.jobTitle) this.jobTitle.set(detected.jobTitle);
+      });
+    });
   }
 
   /** A request from the smart prompt box: a link is read, a pasted ad fills the field, a file is the base CV. */
@@ -185,6 +239,32 @@ export class TailorPage {
   setBase(value: string): void {
     this.baseId.set(value);
     this.error.set('');
+    this.cvMenuOpen.set(false);
+  }
+
+  /** Saves an edited chip; an empty value removes it. */
+  setChip(field: 'company' | 'jobTitle', value: string): void {
+    if (this.editing() !== field) return;
+    this.edited[field] = true;
+    (field === 'company' ? this.company : this.jobTitle).set(value.trim().slice(0, field === 'company' ? 120 : 160));
+    this.editing.set(null);
+  }
+
+  editChip(field: 'company' | 'jobTitle'): void {
+    this.editing.set(field);
+    setTimeout(() => this.host.nativeElement.querySelector<HTMLInputElement>('.chip-input')?.select());
+  }
+
+  @HostListener('document:click', ['$event'])
+  outsideClick(event: MouseEvent): void {
+    if (this.cvMenuOpen() && !(event.target as Element).closest?.('.cv-picker')) this.cvMenuOpen.set(false);
+  }
+
+  @HostListener('document:keydown.escape')
+  closeMenu(): void {
+    if (!this.cvMenuOpen()) return;
+    this.cvMenuOpen.set(false);
+    this.host.nativeElement.querySelector<HTMLButtonElement>('.cv-trigger')?.focus();
   }
 
   pickFile(input: HTMLInputElement): void {
@@ -247,8 +327,11 @@ export class TailorPage {
     try {
       const ad = await this.flow.jobAd(link);
       this.jobText.set(ad.text);
-      if (!this.company().trim()) this.company.set(ad.company);
-      if (!this.jobTitle().trim()) this.jobTitle.set(ad.jobTitle);
+      // After the detection effect has run for the new text, so these win.
+      setTimeout(() => {
+        if (!this.edited.company && ad.company) this.company.set(ad.company);
+        if (!this.edited.jobTitle && ad.jobTitle) this.jobTitle.set(ad.jobTitle);
+      });
       this.linkNote.set('Loaded from the link. Check that the text is the job ad.');
     } catch (error) {
       this.linkNote.set(
@@ -260,16 +343,22 @@ export class TailorPage {
     }
   }
 
+  /** Loading steps tick off every few seconds; the last one stays in progress until the result is in. */
+  progressState(i: number): 'done' | 'current' | 'todo' {
+    const at = Math.min(this.progress(), PROGRESS.length - 1);
+    return i < at ? 'done' : i === at ? 'current' : 'todo';
+  }
+
   async tailor(): Promise<void> {
     if (!this.canTailor() || this.step() === 'working') return;
     this.error.set('');
     this.progress.set(0);
     this.step.set('working');
+    scrollTo({ top: 0 });
     try {
-      const { text, template } = await this.loadBase();
+      const text = await this.loadBase();
       const result = await this.flow.tailorJob(text, this.jobText().trim());
       this.baseText.set(text);
-      this.template.set(template);
       if (!this.company().trim()) this.company.set(result.company);
       if (!this.jobTitle().trim()) this.jobTitle.set(result.jobTitle);
       this.result.set(result);
@@ -284,11 +373,11 @@ export class TailorPage {
     }
   }
 
-  private async loadBase(): Promise<{ text: string; template: CvTemplateId }> {
+  private async loadBase(): Promise<string> {
     const file = this.file();
-    if (this.baseId() === UPLOAD && file) return { text: await this.flow.extract(file), template: this.flow.template() };
+    if (this.baseId() === UPLOAD && file) return this.flow.extract(file);
     const saved = await this.api.get(this.baseId());
-    return { text: saved.content.text, template: saved.template };
+    return saved.content.text;
   }
 
   // Step 2
@@ -321,7 +410,7 @@ export class TailorPage {
         title: this.saveTitle(),
         content: { text: this.applied().text },
         jobDescription: this.jobText().trim().slice(0, 15000),
-        template: this.template(),
+        template: PREVIEW_TEMPLATE,
         tailoring: {
           company: this.company().trim().slice(0, 120) || null,
           jobTitle: this.jobTitle().trim().slice(0, 160) || null,
@@ -330,6 +419,7 @@ export class TailorPage {
       });
       this.savedId.set(saved.id);
       this.step.set('saved');
+      scrollTo({ top: 0 });
     } catch (error) {
       this.error.set(CvFlow.message(error, 'Your CV couldn’t be saved. Please try again.'));
     } finally {
@@ -347,7 +437,7 @@ export class TailorPage {
     this.downloading.set(true);
     this.error.set('');
     try {
-      await this.flow.exportPdf(this.applied().text, this.template());
+      await this.flow.exportPdf(this.applied().text, PREVIEW_TEMPLATE);
     } catch (error) {
       this.error.set((error as Error).message);
     } finally {
@@ -363,6 +453,9 @@ export class TailorPage {
     this.jobLink.set('');
     this.company.set('');
     this.jobTitle.set('');
+    this.edited.company = false;
+    this.edited.jobTitle = false;
+    this.editing.set(null);
     this.linkNote.set('');
     this.error.set('');
     this.step.set('input');
