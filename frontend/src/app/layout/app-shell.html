@@ -1,6 +1,7 @@
-<div class="shell theme-dark" [class.drawer-open]="drawerOpen()">
+<div class="shell theme-dark" [class.drawer-open]="drawerOpen()" [class.admin-layout]="adminLayout()">
   <a class="skip-link" href="#main">Skip to main content</a>
 
+  @if (!adminLayout()) {
   @if (drawerOpen()) {
     <div class="scrim" aria-hidden="true" (click)="closeDrawer()"></div>
   }
@@ -58,13 +59,32 @@
       </nav>
     </div>
   </aside>
+  }
 
   <div class="main-area">
     <header class="topbar">
-      <button #menuButton type="button" class="icon-button hamburger" aria-label="Open menu"
-        aria-controls="app-sidebar" [attr.aria-expanded]="drawerOpen()" (click)="openDrawer()">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
-      </button>
+      @if (adminLayout()) {
+        <a class="back-link" href="/dashboard"><span aria-hidden="true">←</span> Back to app</a>
+        <div class="menu-wrap">
+          <button #servicesButton type="button" class="services-button" aria-controls="services-menu"
+            [attr.aria-expanded]="openMenu() === 'services'" (click)="toggle('services')">
+            Services
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
+          </button>
+          @if (openMenu() === 'services') {
+            <nav class="menu menu-left" id="services-menu" aria-label="Services">
+              @for (item of services; track item.label) {
+                <a [href]="item.href">{{ item.label }}</a>
+              }
+            </nav>
+          }
+        </div>
+      } @else {
+        <button #menuButton type="button" class="icon-button hamburger" aria-label="Open menu"
+          aria-controls="app-sidebar" [attr.aria-expanded]="drawerOpen()" (click)="openDrawer()">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+        </button>
+      }
 
       <div class="actions">
         @if (role.isAdmin()) {

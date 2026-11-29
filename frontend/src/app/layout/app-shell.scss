@@ -87,6 +87,17 @@ nav ul { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; }
 .menu a:hover, .menu button:hover { background: color-mix(in srgb, var(--text) 6%, transparent); color: var(--text); }
 .empty { padding: 18px 10px 20px; color: var(--text-muted); font-size: var(--text-sm); text-align: center; }
 .content { padding: 32px; }
+
+// /admin: no sidebar, full width, Back link + Services menu in the top bar.
+.admin-layout .main-area { margin-left: 0; }
+.back-link, .services-button {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 38px; padding: 6px 12px; border: 1px solid var(--surface-raised);
+  border-radius: 10px; background: transparent; color: var(--text-secondary); font-size: var(--text-sm); font-weight: 600; text-decoration: none;
+}
+.back-link:hover, .services-button:hover { background: var(--surface); color: var(--text); }
+.services-button svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.services-button[aria-expanded='true'] svg { transform: rotate(180deg); }
+.menu-left { right: auto; left: 0; }
 .content:focus { outline: none; }
 .hamburger, .close { display: none; }
 .scrim { display: none; }

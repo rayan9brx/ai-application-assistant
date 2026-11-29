@@ -6,7 +6,6 @@ import { AdminOnboarding } from './admin-onboarding';
 import { AdminOverview } from './admin-overview';
 import { AdminPrompts } from './admin-prompts';
 import { AdminUsers } from './admin-users';
-import { Logo } from '../../shared/logo';
 
 type AdminTab = 'overview' | 'onboarding' | 'prompts' | 'users' | 'cvs' | 'audit';
 
@@ -16,11 +15,10 @@ type AdminTab = 'overview' | 'onboarding' | 'prompts' | 'users' | 'cvs' | 'audit
  */
 @Component({
   selector: 'app-admin-page',
-  imports: [AdminAudit, AdminCvs, AdminOnboarding, AdminOverview, AdminPrompts, AdminUsers, Logo],
+  imports: [AdminAudit, AdminCvs, AdminOnboarding, AdminOverview, AdminPrompts, AdminUsers],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <header class="head">
-      <div class="brand-row"><app-logo variant="white" [size]="22" /><p class="pill-badge">Admin</p></div>
       <h1>Admin dashboard</h1>
       <p class="muted">Cookieless analytics: no IP addresses or cookies are stored. Admin and internal accounts aren’t counted.</p>
       <p class="since"><strong>Counting since:</strong> {{ statsStart() ? date(statsStart()!) : '…' }}</p>
@@ -56,8 +54,7 @@ type AdminTab = 'overview' | 'onboarding' | 'prompts' | 'users' | 'cvs' | 'audit
   styles: `
     :host { display: block; padding-block: var(--space-6); }
     .head { margin-bottom: var(--space-5); }
-    .brand-row { display: flex; align-items: center; gap: var(--space-4); }
-    .head h1 { margin: var(--space-3) 0 var(--space-1); }
+    .head h1 { margin: 0 0 var(--space-1); }
     .muted { color: var(--text-secondary); font-size: var(--text-sm); }
     .tabs { display: flex; gap: var(--space-1); margin-bottom: var(--space-5); border-bottom: 1px solid var(--border); overflow-x: auto; }
     .tabs button { min-height: 42px; margin-bottom: -1px; padding: 8px 16px; border: 0; border-bottom: 2px solid transparent; border-radius: 0; background: transparent; color: var(--text-secondary); white-space: nowrap; }

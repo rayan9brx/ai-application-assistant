@@ -20,6 +20,8 @@ import { UsageStore } from '../core/usage-store';
 
 const MOBILE = '(max-width: 960px)';
 
+type Menu = 'bell' | 'account' | 'services';
+
 /**
  * Layout of the logged-in app: a fixed sidebar (a slide-in drawer on small screens) and a top
  * bar with document tabs, notifications and the account menu. The page goes in <ng-content>.
@@ -40,12 +42,17 @@ export class AppShell {
   private readonly menuButton = viewChild<ElementRef<HTMLButtonElement>>('menuButton');
   private readonly bellButton = viewChild<ElementRef<HTMLButtonElement>>('bellButton');
   private readonly avatarButton = viewChild<ElementRef<HTMLButtonElement>>('avatarButton');
+  private readonly servicesButton = viewChild<ElementRef<HTMLButtonElement>>('servicesButton');
 
   readonly nav = APP_NAV;
   readonly appName = APP_NAME;
   readonly path = this.navigation.path;
+  /** /admin has no sidebar: a full-width page with a Back link and a Services menu in the top bar. */
+  readonly adminLayout = computed(() => this.path().startsWith('/admin'));
+  /** The Services menu on /admin: every sidebar item except Dashboard (the Back link covers it). */
+  readonly services = APP_NAV.filter((item) => item.href !== '/dashboard');
   readonly drawerOpen = signal(false);
-  readonly openMenu = signal<'bell' | 'account' | null>(null);
+  readonly openMenu = signal<Menu | null>(null);
   readonly mobile = signal(matchMedia(MOBILE).matches);
   /** On small screens the closed drawer is off-screen, so keep it out of the tab order. */
   readonly drawerHidden = computed(() => this.mobile() && !this.drawerOpen());
@@ -97,7 +104,7 @@ export class AppShell {
     this.menuButton()?.nativeElement.focus();
   }
 
-  toggle(menu: 'bell' | 'account'): void {
+  toggle(menu: Menu): void {
     this.openMenu.update((open) => (open === menu ? null : menu));
   }
 
@@ -113,7 +120,8 @@ export class AppShell {
     const menu = this.openMenu();
     if (menu) {
       this.openMenu.set(null);
-      (menu === 'bell' ? this.bellButton() : this.avatarButton())?.nativeElement.focus();
+      const button = { bell: this.bellButton, account: this.avatarButton, services: this.servicesButton }[menu];
+      button()?.nativeElement.focus();
     } else {
       this.closeDrawer();
     }
