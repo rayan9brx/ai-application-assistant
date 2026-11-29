@@ -22,11 +22,14 @@ public class LiveVisitors {
     /** Caps memory if someone floods the ping endpoint with fresh session ids. */
     private static final int MAX_SESSIONS = 5000;
 
-    private record Session(String country, String city, Double latitude, Double longitude, String path, Instant seen) {}
+    private record Session(String country, String city, Double latitude, Double longitude, String path, Instant since, Instant seen) {}
 
-    public record Visitor(String country, String city, String path) {}
+    /** `secondsOnSite`: since this tab's first ping. */
+    public record Visitor(String country, String city, String path, long secondsOnSite) {}
     public record Place(String country, String city, double latitude, double longitude, int visitors) {}
-    public record Snapshot(int online, List<Place> places, List<Visitor> visitors) {}
+    public record Snapshot(int online, List<Place> places, List<Visitor> visitors) {
+        public static final Snapshot EMPTY = new Snapshot(0, List.of(), List.of());
+    }
 
     private final Map<String, Session> sessions = new ConcurrentHashMap<>();
     private final AnalyticsService analytics;
@@ -48,15 +51,16 @@ public class LiveVisitors {
             if (sessions.size() >= MAX_SESSIONS) return;
         }
         if (known != null) {
-            sessions.put(sessionId, new Session(known.country(), known.city(), known.latitude(), known.longitude(), cleanPath, now));
+            sessions.put(sessionId, new Session(known.country(), known.city(), known.latitude(), known.longitude(), cleanPath, known.since(), now));
         } else {
             GeoIp.Point point = geo.locate(ip);
-            sessions.put(sessionId, new Session(point.country(), point.city(), point.latitude(), point.longitude(), cleanPath, now));
+            sessions.put(sessionId, new Session(point.country(), point.city(), point.latitude(), point.longitude(), cleanPath, now, now));
         }
     }
 
     public Snapshot snapshot() {
-        Instant cutoff = Instant.now().minus(TTL);
+        Instant now = Instant.now();
+        Instant cutoff = now.minus(TTL);
         List<Session> live = sessions.values().stream().filter(s -> s.seen().isAfter(cutoff))
             .sorted(Comparator.comparing(Session::seen).reversed()).toList();
         Map<String, Place> places = new LinkedHashMap<>();
@@ -68,7 +72,8 @@ public class LiveVisitors {
         }
         List<Place> byCount = new ArrayList<>(places.values());
         byCount.sort(Comparator.comparingInt(Place::visitors).reversed());
-        List<Visitor> visitors = live.stream().limit(200).map(s -> new Visitor(s.country(), s.city(), s.path())).toList();
+        List<Visitor> visitors = live.stream().limit(200)
+            .map(s -> new Visitor(s.country(), s.city(), s.path(), Duration.between(s.since(), now).toSeconds())).toList();
         return new Snapshot(live.size(), byCount, visitors);
     }
 

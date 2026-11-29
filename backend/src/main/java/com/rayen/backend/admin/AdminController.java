@@ -52,7 +52,12 @@ public class AdminController {
     /** Visitors seen in the last 2 minutes, from memory only. */
     @GetMapping("/live")
     public LiveVisitors.Snapshot live() {
-        return live.snapshot();
+        // Never an error for the dashboard: an empty snapshot just shows 0 online.
+        try {
+            return live.snapshot();
+        } catch (RuntimeException exception) {
+            return LiveVisitors.Snapshot.EMPTY;
+        }
     }
 
     @GetMapping("/onboarding")

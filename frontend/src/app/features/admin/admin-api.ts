@@ -14,6 +14,7 @@ export interface LiveVisitor {
   country: string | null;
   city: string | null;
   path: string;
+  secondsOnSite: number;
 }
 export interface LiveSnapshot {
   online: number;

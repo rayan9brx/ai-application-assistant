@@ -31,7 +31,7 @@
                 "input": "public"
               },
               {
-                "glob": "earth-dark.jpg",
+                "glob": "earth-blue-marble.jpg",
                 "input": "node_modules/three-globe/example/img",
                 "output": "globe"
               }
