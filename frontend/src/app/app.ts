@@ -7,6 +7,7 @@ import { Navbar, NavLink } from './layout/navbar';
 import { Navigation } from './core/navigation';
 import { Onboarding } from './features/onboarding/onboarding';
 import { OnboardingDialog } from './features/onboarding/onboarding-dialog';
+import { LiveHeartbeat } from './core/live-heartbeat';
 import { PageViewTracker } from './core/page-view-tracker';
 import { SiteFooter } from './layout/site-footer';
 import { Seo } from './core/seo';
@@ -46,6 +47,7 @@ export class App {
     // Checks from the start whether the one-time onboarding question is due.
     inject(Onboarding);
     inject(PageViewTracker).start();
+    inject(LiveHeartbeat).start();
     inject(Seo).start();
   }
 

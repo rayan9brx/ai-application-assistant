@@ -1,12 +1,13 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { AdminAudit } from './admin-audit';
 import { AdminCvs } from './admin-cvs';
+import { AdminLive } from './admin-live';
 import { AdminOnboarding } from './admin-onboarding';
 import { AdminOverview } from './admin-overview';
 import { AdminPrompts } from './admin-prompts';
 import { AdminUsers } from './admin-users';
 
-type AdminTab = 'overview' | 'onboarding' | 'prompts' | 'users' | 'cvs' | 'audit';
+type AdminTab = 'overview' | 'live' | 'onboarding' | 'prompts' | 'users' | 'cvs' | 'audit';
 
 /**
  * /admin, behind adminGuard. The guard only hides the page: every /api/admin request is checked
@@ -14,7 +15,7 @@ type AdminTab = 'overview' | 'onboarding' | 'prompts' | 'users' | 'cvs' | 'audit
  */
 @Component({
   selector: 'app-admin-page',
-  imports: [AdminAudit, AdminCvs, AdminOnboarding, AdminOverview, AdminPrompts, AdminUsers],
+  imports: [AdminAudit, AdminCvs, AdminLive, AdminOnboarding, AdminOverview, AdminPrompts, AdminUsers],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <header class="head">
@@ -30,6 +31,9 @@ type AdminTab = 'overview' | 'onboarding' | 'prompts' | 'users' | 'cvs' | 'audit
     <!-- Tabs stay mounted once opened, so searches and pages survive switching. -->
     <section role="tabpanel" id="panel-overview" aria-labelledby="tab-overview" [hidden]="tab() !== 'overview'">
       <app-admin-overview />
+    </section>
+    <section role="tabpanel" id="panel-live" aria-labelledby="tab-live" [hidden]="tab() !== 'live'">
+      @if (opened().has('live')) { <app-admin-live [active]="tab() === 'live'" /> }
     </section>
     <section role="tabpanel" id="panel-onboarding" aria-labelledby="tab-onboarding" [hidden]="tab() !== 'onboarding'">
       @if (opened().has('onboarding')) { <app-admin-onboarding /> }
@@ -61,6 +65,7 @@ type AdminTab = 'overview' | 'onboarding' | 'prompts' | 'users' | 'cvs' | 'audit
 export class AdminPage {
   readonly tabs: { id: AdminTab; label: string }[] = [
     { id: 'overview', label: 'Overview' },
+    { id: 'live', label: 'Live' },
     { id: 'onboarding', label: 'Onboarding' },
     { id: 'prompts', label: 'What users ask for' },
     { id: 'users', label: 'Users' },

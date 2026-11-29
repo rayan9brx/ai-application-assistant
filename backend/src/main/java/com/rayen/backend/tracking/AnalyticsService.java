@@ -12,6 +12,7 @@ import java.time.temporal.ChronoUnit;
 import java.util.HexFormat;
 import java.util.List;
 import java.util.Locale;
+import java.util.Set;
 import java.util.UUID;
 import java.util.regex.Pattern;
 import org.slf4j.Logger;
@@ -41,23 +42,26 @@ public class AnalyticsService {
     private final GeoIp geo;
     private final ZoneId zone;
     private final int retentionDays;
+    private final Set<String> excludedIps;
     private final SecureRandom random = new SecureRandom();
     private LocalDate saltDay;
     private byte[] salt;
 
     public AnalyticsService(JdbcTemplate jdbc, GeoIp geo,
                             @Value("${app.admin.timezone:Europe/Berlin}") String timezone,
-                            @Value("${app.analytics.retention-days:365}") int retentionDays) {
+                            @Value("${app.analytics.retention-days:365}") int retentionDays,
+                            @Value("${app.analytics.excluded-ips:}") Set<String> excludedIps) {
         this.jdbc = jdbc;
         this.geo = geo;
         this.zone = ZoneId.of(timezone);
         this.retentionDays = retentionDays;
+        this.excludedIps = excludedIps.stream().map(String::strip).filter(ip -> !ip.isEmpty()).collect(java.util.stream.Collectors.toSet());
     }
 
     /** Records one view; `userId` is set for signed-in visitors only to remember their country. */
     public void record(String path, String referrer, String ip, String userAgent, String ownHost, UUID userId) {
         String cleanPath = cleanPath(path);
-        if (cleanPath == null || userAgent == null || userAgent.isBlank() || BOT.matcher(userAgent).find()) return;
+        if (cleanPath == null || !counts(ip, userAgent)) return;
         GeoIp.Location location = geo.lookup(ip);
         String device = MOBILE.matcher(userAgent).find() ? "mobile" : "desktop";
         String hash = visitorHash(ip, userAgent);
@@ -69,6 +73,12 @@ public class AnalyticsService {
             jdbc.update("update public.profiles set country = ? where id = ? and country is distinct from ?",
                 location.country(), userId, location.country());
         }
+    }
+
+    /** False for bots, requests without a user agent and excluded IPs; used by stats and the live view. */
+    public boolean counts(String ip, String userAgent) {
+        if (userAgent == null || userAgent.isBlank() || BOT.matcher(userAgent).find()) return false;
+        return ip == null || !excludedIps.contains(ip);
     }
 
     /** Daily: delete page views past the retention period and salts older than yesterday. */

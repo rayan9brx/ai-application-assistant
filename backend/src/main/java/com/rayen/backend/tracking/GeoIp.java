@@ -39,15 +39,26 @@ public class GeoIp {
         this.reader = opened;
     }
 
+    /** A location with approximate coordinates (city centre), for the admin's live globe. */
+    public record Point(String country, String city, Double latitude, Double longitude) {
+        static final Point UNKNOWN = new Point(null, null, null, null);
+    }
+
     public Location lookup(String ip) {
-        if (reader == null || ip == null || ip.isBlank()) return Location.UNKNOWN;
+        Point point = locate(ip);
+        return point == Point.UNKNOWN ? Location.UNKNOWN : new Location(point.country(), point.city());
+    }
+
+    public Point locate(String ip) {
+        if (reader == null || ip == null || ip.isBlank()) return Point.UNKNOWN;
         try {
             // getRemoteAddr() is always a literal address, so this never does a DNS lookup.
             return reader.tryCity(InetAddress.getByName(ip))
-                .map(city -> new Location(clip(city.getCountry().getIsoCode(), 2), clip(city.getCity().getName(), 100)))
-                .orElse(Location.UNKNOWN);
+                .map(city -> new Point(clip(city.getCountry().getIsoCode(), 2), clip(city.getCity().getName(), 100),
+                    city.getLocation().getLatitude(), city.getLocation().getLongitude()))
+                .orElse(Point.UNKNOWN);
         } catch (Exception exception) {
-            return Location.UNKNOWN;
+            return Point.UNKNOWN;
         }
     }
 

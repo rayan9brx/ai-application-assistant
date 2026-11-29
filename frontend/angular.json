@@ -29,6 +29,11 @@
               {
                 "glob": "**/*",
                 "input": "public"
+              },
+              {
+                "glob": "earth-dark.jpg",
+                "input": "node_modules/three-globe/example/img",
+                "output": "globe"
               }
             ],
             "styles": [

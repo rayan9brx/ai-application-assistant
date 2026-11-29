@@ -4,6 +4,7 @@ import com.rayen.backend.admin.AdminAccess;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 import java.util.UUID;
 import org.slf4j.Logger;
@@ -24,11 +25,13 @@ public class TrackingController {
     private static final Logger log = LoggerFactory.getLogger(TrackingController.class);
 
     private final AnalyticsService analytics;
+    private final LiveVisitors live;
     private final AdminAccess admins;
     private final JwtDecoder jwtDecoder;
 
-    public TrackingController(AnalyticsService analytics, AdminAccess admins, JwtDecoder jwtDecoder) {
+    public TrackingController(AnalyticsService analytics, LiveVisitors live, AdminAccess admins, JwtDecoder jwtDecoder) {
         this.analytics = analytics;
+        this.live = live;
         this.admins = admins;
         this.jwtDecoder = jwtDecoder;
     }
@@ -46,6 +49,23 @@ public class TrackingController {
                 request.getHeader(HttpHeaders.USER_AGENT), request.getServerName(), user);
         } catch (RuntimeException exception) {
             log.warn("Page view not recorded: {}", exception.getClass().getSimpleName());
+        }
+    }
+
+    /** A random id per browser tab, so one visitor with two tabs counts twice, like a real presence count. */
+    public record Ping(@NotBlank @Pattern(regexp = "[A-Za-z0-9-]{8,64}") String session,
+                       @NotBlank @Size(max = 500) String path) {}
+
+    /** POST /api/live/ping: the "Live now" heartbeat, every 30s while the tab is visible. Same exclusions as /api/track. */
+    @PostMapping("/api/live/ping")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void ping(@Valid @RequestBody Ping ping, HttpServletRequest request) {
+        try {
+            UUID user = userFromToken(jwtDecoder, request.getHeader(HttpHeaders.AUTHORIZATION));
+            if (user != null && admins.isInternal(user)) return;
+            live.ping(ping.session(), ping.path(), request.getRemoteAddr(), request.getHeader(HttpHeaders.USER_AGENT));
+        } catch (RuntimeException exception) {
+            log.warn("Live ping not recorded: {}", exception.getClass().getSimpleName());
         }
     }
 

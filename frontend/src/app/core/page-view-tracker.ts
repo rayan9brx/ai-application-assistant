@@ -27,7 +27,7 @@ export function excludeBrowser(): void {
 }
 
 /** Never track development builds or anything served from this machine. */
-function trackingDisabled(): boolean {
+export function trackingDisabled(): boolean {
   return !environment.production || LOCAL_HOSTS.includes(location.hostname) || location.hostname.endsWith('.localhost');
 }
 

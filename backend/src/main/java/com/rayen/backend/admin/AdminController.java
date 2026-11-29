@@ -2,6 +2,7 @@ package com.rayen.backend.admin;
 
 import com.rayen.backend.admin.AdminService.*;
 import com.rayen.backend.tracking.AnalyticsService;
+import com.rayen.backend.tracking.LiveVisitors;
 import com.rayen.backend.tracking.PromptLogService;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
@@ -32,8 +33,10 @@ public class AdminController {
     private final AdminService admin;
     private final AnalyticsService analytics;
     private final PromptLogService prompts;
+    private final LiveVisitors live;
 
-    public AdminController(AdminService admin, AnalyticsService analytics, PromptLogService prompts) {
+    public AdminController(AdminService admin, AnalyticsService analytics, PromptLogService prompts, LiveVisitors live) {
+        this.live = live;
         this.admin = admin;
         this.analytics = analytics;
         this.prompts = prompts;
@@ -44,6 +47,12 @@ public class AdminController {
     @GetMapping("/stats")
     public Stats stats(@RequestParam(defaultValue = "30d") String range) {
         return admin.stats(Range.parse(range));
+    }
+
+    /** Visitors seen in the last 2 minutes, from memory only. */
+    @GetMapping("/live")
+    public LiveVisitors.Snapshot live() {
+        return live.snapshot();
     }
 
     @GetMapping("/onboarding")

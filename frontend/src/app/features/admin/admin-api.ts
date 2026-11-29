@@ -2,6 +2,25 @@ import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 
+/** Mirrors LiveVisitors.Snapshot: who pinged in the last 2 minutes. */
+export interface LivePlace {
+  country: string | null;
+  city: string | null;
+  latitude: number;
+  longitude: number;
+  visitors: number;
+}
+export interface LiveVisitor {
+  country: string | null;
+  city: string | null;
+  path: string;
+}
+export interface LiveSnapshot {
+  online: number;
+  places: LivePlace[];
+  visitors: LiveVisitor[];
+}
+
 /** Mirrors AdminService's records on the backend. */
 export type AdminRange = 'today' | '7d' | '30d' | 'all';
 
@@ -119,6 +138,9 @@ export class AdminApi {
     return firstValueFrom(
       this.http.put<{ internal: boolean }>(`/api/admin/users/${encodeURIComponent(id)}/internal`, { internal }),
     );
+  }
+  live(): Promise<LiveSnapshot> {
+    return this.get('/api/admin/live', {});
   }
   settings(): Promise<AdminSettings> {
     return this.get('/api/admin/settings', {});

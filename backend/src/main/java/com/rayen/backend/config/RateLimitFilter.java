@@ -97,7 +97,7 @@ public class RateLimitFilter extends OncePerRequestFilter {
         if (path.equals("/api/cv/score") || path.equals("/api/cv/fix") || path.equals("/api/cv/tailor")
             || path.equals("/api/cv/tailor-job")) return "ai";
         if (path.equals("/api/cv/extract") || path.equals("/api/documents/export") || path.equals("/api/cv/job-ad")) return "files";
-        if (path.equals("/api/track") || path.equals("/api/prompts")) return "track";
+        if (path.equals("/api/track") || path.equals("/api/live/ping") || path.equals("/api/prompts")) return "track";
         return null;
     }
 }
