@@ -1,5 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
-import { AdminApi } from './admin-api';
+import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { AdminAudit } from './admin-audit';
 import { AdminCvs } from './admin-cvs';
 import { AdminOnboarding } from './admin-onboarding';
@@ -20,9 +19,6 @@ type AdminTab = 'overview' | 'onboarding' | 'prompts' | 'users' | 'cvs' | 'audit
   template: `
     <header class="head">
       <h1>Admin dashboard</h1>
-      <p class="muted">Cookieless analytics: no IP addresses or cookies are stored. Admin and internal accounts aren’t counted.</p>
-      <p class="since"><strong>Counting since:</strong> {{ statsStart() ? date(statsStart()!) : '…' }}</p>
-      @if (loadError()) { <p class="error" role="alert">{{ loadError() }}</p> }
     </header>
     <div class="tabs" role="tablist" aria-label="Admin sections">
       @for (t of tabs; track t.id) {
@@ -55,13 +51,11 @@ type AdminTab = 'overview' | 'onboarding' | 'prompts' | 'users' | 'cvs' | 'audit
     :host { display: block; padding-block: var(--space-6); }
     .head { margin-bottom: var(--space-5); }
     .head h1 { margin: 0 0 var(--space-1); }
-    .muted { color: var(--text-secondary); font-size: var(--text-sm); }
-    .tabs { display: flex; gap: var(--space-1); margin-bottom: var(--space-5); border-bottom: 1px solid var(--border); overflow-x: auto; }
+    .tabs { display: flex; gap: var(--space-1); margin-bottom: var(--space-5); border-bottom: 1px solid var(--border); overflow-x: auto; overflow-y: hidden; scrollbar-width: none; }
+    .tabs::-webkit-scrollbar { display: none; }
     .tabs button { min-height: 42px; margin-bottom: -1px; padding: 8px 16px; border: 0; border-bottom: 2px solid transparent; border-radius: 0; background: transparent; color: var(--text-secondary); white-space: nowrap; }
     .tabs button[aria-selected='true'] { border-bottom-color: var(--accent); color: var(--text); }
     .tabs button:hover { color: var(--text); }
-    .since { margin: var(--space-3) 0 0; font-size: var(--text-sm); }
-    .error { margin-top: var(--space-3); padding: 10px 12px; border-radius: var(--radius-sm); background: var(--danger-bg); color: var(--danger-text); font-size: var(--text-sm); }
   `,
 })
 export class AdminPage {
@@ -76,22 +70,8 @@ export class AdminPage {
   private readonly current = signal<AdminTab>('overview');
   readonly opened = signal(new Set<AdminTab>(['overview']));
   readonly auditVersion = signal(0);
-  readonly statsStart = signal<string | null>(null);
-  readonly loadError = signal('');
-  private readonly api = inject(AdminApi);
 
   readonly tab = this.current.asReadonly();
-
-  constructor() {
-    this.api.settings().then(
-      (s) => this.statsStart.set(s.statsStartAt),
-      () => this.loadError.set('The stats start date couldn’t be loaded.'),
-    );
-  }
-
-  date(value: string): string {
-    return new Date(value).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' });
-  }
 
   select(id: AdminTab): void {
     this.current.set(id);
