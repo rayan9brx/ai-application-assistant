@@ -1,53 +1,90 @@
-import { Component, computed, inject } from '@angular/core';
+import { Component, OnInit, computed, inject, signal } from '@angular/core';
 import { AuthService } from '../../core/auth.service';
-import { Faq } from '../pricing/faq';
+import { Seo } from '../../core/seo';
 import { FaqItem } from '../pricing/pricing-config';
 import { Reveal } from './reveal';
-import { SectionHead } from './section-head';
 
 const HOME_FAQ: readonly FaqItem[] = [
   {
-    question: 'What is Rezumo?',
+    question: 'What does Rezumo do?',
     answer:
-      'Rezumo is an AI CV builder for job seekers in Germany. It tailors your CV to any job ad, checks it for ATS compatibility and exports an ATS-friendly PDF. Free to start, data stored in the EU.',
+      'You paste a job ad and upload your CV. Rezumo shows your match score, finds missing keywords, and rewrites your CV to fit the job. You review every change and download a clean PDF.',
   },
   {
     question: 'Is Rezumo free?',
-    answer:
-      'Yes, you can start for free without a credit card: one CV, an ATS score, a few AI rewrites and PDF download. Paid plans add more AI checks and templates.',
-    link: { label: 'See pricing', href: '/pricing' },
+    answer: 'Yes. Rezumo is in free beta, and all features are free right now. No credit card needed.',
   },
   {
-    question: 'What is an ATS?',
+    question: 'Will my CV pass applicant tracking systems?',
     answer:
-      'An Applicant Tracking System is software many companies use to collect and filter applications. It reads your CV as text and looks for the right sections and keywords before a recruiter sees it.',
+      'Rezumo uses simple, ATS-friendly layouts and checks for missing keywords, so ATS software can read your CV correctly. No tool can guarantee an interview, but you avoid the most common reasons CVs get filtered out.',
   },
   {
-    question: 'Is my data safe?',
+    question: 'Does the AI make things up?',
     answer:
-      'Your saved CVs are stored in the EU and only you can see them. For the analysis, your CV text is sent encrypted to our AI provider. You can delete your CVs or your whole account anytime in Settings. We never sell your data.',
-  },
-  {
-    question: 'Does it work for German CVs?',
-    answer:
-      'Yes. The templates follow the tabular Lebenslauf layout, and the checker works with German and English CVs, including Werkstudent jobs and internships.',
+      'No. Rezumo only rewrites what’s already in your CV. It never adds jobs, skills or numbers you didn’t give it, and you accept or reject every change.',
   },
   {
     question: 'How is it different from ChatGPT?',
     answer:
-      'ChatGPT can rewrite text, but you write the prompts and format the result yourself. Rezumo checks your CV like an ATS, lists what’s missing, fixes it in place and gives you a ready PDF.',
+      'ChatGPT gives you text. Rezumo gives you an ATS score, keyword matching, a change-by-change review and a ready PDF in one place, with no prompts to write.',
+  },
+  {
+    question: 'Does it work for German CVs?',
+    answer:
+      'Yes. Rezumo supports German and English CVs, including the tabular Lebenslauf, Werkstudent and internship applications.',
+  },
+  {
+    question: 'Is my data private?',
+    answer:
+      'Your data is stored in the EU. To generate results, your CV text is processed by our AI provider (Anthropic). You can delete your account and all your data at any time.',
+  },
+  {
+    question: 'Can I download a PDF or Word file?',
+    answer: 'You can download an ATS-friendly PDF. Word export is coming soon.',
   },
 ];
 
 /** The homepage FAQ and the closing call to action. */
 @Component({
   selector: 'app-faq-section',
-  imports: [Faq, SectionHead],
   hostDirectives: [Reveal],
   template: `
-    <section aria-labelledby="faq-title">
-      <app-section-head pill="FAQ" title="Questions, answered" headingId="faq-title" />
-      <div class="faq"><app-faq [items]="items" /></div>
+    <section class="faq" aria-labelledby="faq-title">
+      <div class="faq-intro">
+        <p class="faq-label">FAQ</p>
+        <h2 id="faq-title" class="faq-title">Questions, answered.</h2>
+        <p class="faq-contact">Still unsure? <a href="mailto:brx.rayan@gmail.com">Email us.</a></p>
+      </div>
+
+      <div class="faq-list">
+        @for (item of items; track item.question; let i = $index) {
+          <div class="faq-item" [class.open]="openIndex() === i">
+            <h3>
+              <button
+                type="button"
+                class="faq-q"
+                [id]="'home-faq-q-' + i"
+                [attr.aria-expanded]="openIndex() === i"
+                [attr.aria-controls]="'home-faq-a-' + i"
+                (click)="toggle(i)"
+              >
+                <span>{{ item.question }}</span>
+                <span class="faq-icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div
+              class="faq-a"
+              role="region"
+              [id]="'home-faq-a-' + i"
+              [attr.aria-labelledby]="'home-faq-q-' + i"
+              [attr.inert]="openIndex() === i ? null : ''"
+            >
+              <div class="faq-a-inner"><p>{{ item.answer }}</p></div>
+            </div>
+          </div>
+        }
+      </div>
     </section>
 
     <section class="final" aria-labelledby="final-title">
@@ -67,7 +104,45 @@ const HOME_FAQ: readonly FaqItem[] = [
   `,
   styles: `
     :host { display: block; }
-    .faq { max-width: 760px; margin-inline: auto; }
+    .faq { display: grid; grid-template-columns: minmax(0, 35fr) minmax(0, 65fr); gap: 64px; align-items: start; }
+    .faq-intro { position: sticky; top: 96px; }
+    .faq-label { margin: 0 0 20px; font-size: .8125rem; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--text-secondary); }
+    .faq-title { margin: 0; font-size: 4rem; font-weight: 400; line-height: 1; letter-spacing: -.035em; color: var(--text); }
+    .faq-contact { margin: 28px 0 0; font-size: 1rem; color: var(--text-secondary); }
+    .faq-contact a { color: var(--primary-600); text-decoration: none; }
+    .faq-contact a:hover { text-decoration: underline; text-underline-offset: 3px; }
+    .faq-list { border-top: 1px solid var(--text); }
+    .faq-item { border-bottom: 1px solid var(--border); }
+    .faq-item h3 { margin: 0; font: inherit; }
+    .faq-q {
+      display: flex; align-items: center; justify-content: space-between; gap: 24px;
+      width: 100%; padding: 32px 0; border: 0; background: none; cursor: pointer;
+      font: inherit; font-size: 1.375rem; font-weight: 400; line-height: 1.3; text-align: left; color: var(--text);
+    }
+    .faq-q:focus-visible { outline: 2px solid var(--primary-600); outline-offset: 4px; border-radius: 4px; }
+    .faq-icon { position: relative; flex: none; width: 18px; height: 18px; }
+    .faq-icon::before, .faq-icon::after {
+      content: ''; position: absolute; top: 50%; left: 0; width: 100%; height: 1.5px; margin-top: -.75px;
+      background: currentColor; transition: transform .3s ease;
+    }
+    .faq-icon::after { transform: rotate(90deg); }
+    .open .faq-icon::after { transform: rotate(0deg); }
+    .faq-a { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .35s ease; }
+    .open .faq-a { grid-template-rows: 1fr; }
+    .faq-a-inner { overflow: hidden; }
+    .faq-a p {
+      max-width: 640px; margin: 0; padding: 0 0 32px;
+      font-size: 1rem; line-height: 1.65; color: var(--text-secondary);
+      opacity: 0; transition: opacity .3s ease;
+    }
+    .open .faq-a p { opacity: 1; }
+    @media (max-width: 900px) {
+      .faq { grid-template-columns: 1fr; gap: 40px; }
+      .faq-intro { position: static; }
+      .faq-title { font-size: 2.5rem; }
+      .faq-q { font-size: 1.1875rem; padding: 24px 0; }
+      .faq-a p { padding-bottom: 24px; }
+    }
     .final {
       position: relative; isolation: isolate; overflow: hidden;
       display: grid; justify-items: center; gap: 20px;
@@ -112,6 +187,7 @@ const HOME_FAQ: readonly FaqItem[] = [
     .final-cta:focus-visible, .final-ghost:focus-visible { outline: 3px solid var(--white); outline-offset: 3px; }
     .final-trust { margin: 4px 0 0; font-size: .875rem; font-weight: 500; color: var(--white); }
     @media (prefers-reduced-motion: reduce) {
+      .faq-a, .faq-a p, .faq-icon::before, .faq-icon::after { transition: none; }
       .final-cta, .final-ghost, .final-cta .arrow { transition: none; }
       .final-cta:hover, .final-ghost:hover, .final-cta:hover .arrow { transform: none; }
     }
@@ -123,9 +199,21 @@ const HOME_FAQ: readonly FaqItem[] = [
     }
   `,
 })
-export class FaqSection {
+export class FaqSection implements OnInit {
   private readonly auth = inject(AuthService);
+  private readonly seo = inject(Seo);
   readonly tailorHref = computed(() => this.auth.gate('/tailor'));
   readonly checkHref = this.auth.startHref;
   readonly items = HOME_FAQ;
+  /** Only one answer is open at a time; the first starts open. */
+  readonly openIndex = signal<number | null>(0);
+
+  /** The questions also become FAQPage structured data. */
+  ngOnInit(): void {
+    this.seo.addFaq(this.items);
+  }
+
+  toggle(index: number): void {
+    this.openIndex.update((current) => (current === index ? null : index));
+  }
 }
