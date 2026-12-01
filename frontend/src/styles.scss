@@ -26,9 +26,6 @@
   --primary-900: #1E3A8A;
   --white: #FFFFFF;
   --black: #000000;
-  /* Navy for the homepage's dark feature band. */
-  --navy-950: #0B1220;
-  --navy-900: #131C2E;
   /* CV accent swatches (user content, independent of the app theme). */
   --cv-indigo: #5B4FD6;
   --cv-navy: #282366;
@@ -71,6 +68,8 @@
   --bg: #F8FAFC;
   --surface: #FFFFFF;
   --border: #E2E8F0;
+  /* Soft blue tint for feature boxes on the light page (toolkit, pricing CTA). */
+  --section-tint: #EEF3FB;
   --text: #0F172A;
   --text-secondary: #64748B;
   --text-muted: #94A3B8;
@@ -91,7 +90,7 @@
   --focus-ring: var(--primary-600);
   --overlay: color-mix(in srgb, var(--text) 45%, transparent);
   --shadow-color: color-mix(in srgb, var(--text) 8%, transparent);
-  --shadow: 0 3px 16px var(--shadow-color);
+  --shadow: 0 1px 3px color-mix(in srgb, var(--text) 6%, transparent);
   --shadow-lg: 0 20px 48px color-mix(in srgb, var(--text) 12%, transparent);
   /* Scores: 0–39 low, 40–79 mid, 80–100 high (score-tone.ts decides which). */
   --score-low: var(--danger);
@@ -105,6 +104,7 @@
   color-scheme: dark;
   --bg: #0E1116;
   --surface: #161B22;
+  --section-tint: color-mix(in srgb, var(--primary-400) 6%, var(--bg));
   --border: #262C36;
   --text: #E6EDF3;
   --text-secondary: #8B949E;

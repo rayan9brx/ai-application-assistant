@@ -29,7 +29,7 @@ const IMPORT_CHECKS = ['Contact details', 'Experience', 'Education', 'Skills'];
   selector: 'app-features-section',
   imports: [Reveal, ScoreRing],
   template: `
-    <section id="features" class="box theme-dark" aria-labelledby="features-title">
+    <section id="features" class="box" aria-labelledby="features-title">
       <header class="head">
         <div>
           <p class="eyebrow">The whole toolkit</p>
@@ -243,16 +243,13 @@ const IMPORT_CHECKS = ['Contact details', 'Experience', 'Education', 'Skills'];
   styles: `
     :host { display: block; margin-inline: calc(50% - 50vw); padding: 24px 48px; }
     .box {
-      --bg: var(--navy-950);
-      --surface: var(--navy-900);
-      --border: color-mix(in srgb, var(--white) 8%, transparent);
-      --border-strong: color-mix(in srgb, var(--white) 18%, transparent);
-      --line: color-mix(in srgb, var(--white) 12%, var(--navy-900));
+      --line: color-mix(in srgb, var(--text) 8%, var(--surface));
+      --line-strong: color-mix(in srgb, var(--text) 18%, var(--surface));
       max-width: 1200px;
       margin-inline: auto;
       padding: 64px;
       border-radius: 24px;
-      background: var(--bg);
+      background: var(--section-tint);
       color: var(--text);
     }
 
@@ -260,26 +257,26 @@ const IMPORT_CHECKS = ['Contact details', 'Experience', 'Education', 'Skills'];
     .eyebrow { margin-bottom: 14px; color: var(--accent-soft-text); font: 600 .75rem/1.4 var(--font-mono); letter-spacing: .14em; text-transform: uppercase; }
     h2 { max-width: 15ch; font-size: clamp(1.875rem, 4vw, 3.25rem); font-weight: 700; letter-spacing: -.035em; line-height: 1.08; text-wrap: balance; }
     .head-side { display: grid; justify-items: start; gap: 16px; max-width: 320px; }
-    .head-side p { color: var(--text-secondary); font-size: var(--text-lg); line-height: 1.5; }
+    .head-side p { color: color-mix(in srgb, var(--text-secondary) 70%, var(--text)); font-size: var(--text-lg); line-height: 1.5; }
 
     .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: 1fr; grid-auto-flow: row dense; gap: 16px; margin: 0; padding: 0; list-style: none; }
     .wide { grid-column: span 2; }
     .tall { grid-row: span 2; }
-    .card { display: flex; flex-direction: column; min-width: 0; padding: 28px; border: 1px solid var(--border); border-radius: 20px; background: var(--surface); }
-    .num { margin-bottom: 10px; color: var(--text-muted); font: 600 .6875rem/1.4 var(--font-mono); letter-spacing: .1em; text-transform: uppercase; }
+    .card { display: flex; flex-direction: column; min-width: 0; padding: 28px; border: 1px solid var(--border); border-radius: 20px; background: var(--surface); box-shadow: var(--shadow); }
+    .num { margin-bottom: 10px; color: var(--text-secondary); font: 600 .6875rem/1.4 var(--font-mono); letter-spacing: .1em; text-transform: uppercase; }
     h3 { font-size: 1.25rem; font-weight: 650; letter-spacing: -.02em; line-height: 1.25; }
     .desc { margin-top: 6px; color: var(--text-secondary); font-size: .875rem; line-height: 1.5; }
     .visual { display: flex; flex-direction: column; justify-content: flex-end; flex: 1; margin: 20px 0 0; }
-    .note { margin-top: 20px; color: var(--text-muted); font-size: .75rem; text-align: center; }
+    .note { margin-top: 20px; color: color-mix(in srgb, var(--text-secondary) 70%, var(--text)); font-size: .75rem; text-align: center; }
     svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
     /* Highlighted blue card */
-    .blue { --border: var(--primary-400); background: var(--primary-600); color: var(--white); }
-    .blue .num, .blue .desc { color: color-mix(in srgb, var(--white) 80%, var(--primary-600)); }
+    .blue { --border: var(--primary-600); background: var(--primary-600); color: var(--white); }
+    .blue .num, .blue .desc { color: var(--primary-50); }
 
     /* Shared mini parts */
     .line { display: block; height: 6px; margin-top: 8px; border-radius: 3px; background: var(--line); }
-    .line.strong { height: 8px; background: color-mix(in srgb, var(--white) 22%, var(--navy-900)); }
+    .line.strong { height: 8px; background: var(--line-strong); }
     .w40 { width: 40%; } .w60 { width: 60%; } .w70 { width: 70%; } .w80 { width: 80%; } .w90 { width: 90%; }
     .file { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--bg); font-size: .8125rem; font-weight: 600; }
     .file > svg { flex: none; width: 18px; height: 18px; color: var(--accent); }
@@ -288,7 +285,7 @@ const IMPORT_CHECKS = ['Contact details', 'Experience', 'Education', 'Skills'];
     /* 01 Tailor */
     .tailor-row { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.15fr); align-items: center; gap: 14px; }
     .doc { min-width: 0; padding: 14px; border: 1px solid var(--border); border-radius: 12px; background: var(--bg); }
-    .doc-label { color: var(--text-muted); font: 600 .625rem/1.4 var(--font-mono); letter-spacing: .1em; text-transform: uppercase; }
+    .doc-label { color: var(--text-secondary); font: 600 .625rem/1.4 var(--font-mono); letter-spacing: .1em; text-transform: uppercase; }
     .doc-title { margin-top: 4px; font-size: .875rem; font-weight: 650; }
     .req { margin-top: 10px; color: var(--text-secondary); font-size: .75rem; line-height: 1.5; }
     .req b { color: var(--accent-soft-text); font-weight: 600; }
@@ -324,13 +321,13 @@ const IMPORT_CHECKS = ['Contact details', 'Experience', 'Education', 'Skills'];
     .keywords { justify-content: flex-start; }
     .keywords .kw { flex: 1; }
     .kw { display: grid; grid-auto-rows: minmax(30px, 1fr); gap: 8px; margin: 0; padding: 0; list-style: none; }
-    .kw li { display: flex; align-items: center; gap: 8px; padding: 4px 14px 4px 10px; border-radius: 10px; background: color-mix(in srgb, var(--white) 14%, var(--primary-700)); color: var(--white); font-size: .8125rem; font-weight: 600; }
+    .kw li { display: flex; align-items: center; gap: 8px; padding: 4px 14px 4px 10px; border-radius: 10px; background: var(--primary-700); color: var(--white); font-size: .8125rem; font-weight: 600; }
     .kw svg { width: 14px; height: 14px; padding: 2px; border-radius: 50%; background: var(--white); color: var(--primary-700); stroke-width: 3; }
-    .kw .missing { padding-left: 14px; border: 1px dashed color-mix(in srgb, var(--white) 55%, transparent); background: transparent; color: color-mix(in srgb, var(--white) 85%, var(--primary-600)); }
+    .kw .missing { padding-left: 14px; border: 1px dashed var(--primary-200); background: transparent; color: var(--white); }
 
     /* 04 Rewrite */
     .rewrite p { font-size: .8125rem; line-height: 1.5; }
-    .old { color: var(--text-muted); }
+    .old { color: var(--text-secondary); }
     .old span { position: relative; }
     .old span::after { content: ''; position: absolute; left: 0; right: 0; top: 52%; height: 1.5px; background: currentColor; transform-origin: left; }
     .new { margin-top: 10px; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); color: var(--text); font-weight: 600; }
@@ -354,7 +351,7 @@ const IMPORT_CHECKS = ['Contact details', 'Experience', 'Education', 'Skills'];
     .de-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
     .toggle { position: relative; display: inline-grid; grid-template-columns: 1fr 1fr; padding: 3px; border: 1px solid var(--border); border-radius: 999px; background: var(--bg); font: 700 .75rem/1 var(--font-mono); }
     .toggle .en, .toggle .de { position: relative; z-index: 1; padding: 6px 12px; text-align: center; }
-    .toggle .en { color: var(--text-muted); }
+    .toggle .en { color: var(--text-secondary); }
     .toggle .de { color: var(--button-text); }
     .knob { position: absolute; top: 3px; bottom: 3px; left: 50%; width: calc(50% - 3px); border-radius: 999px; background: var(--button-bg); }
     .chip { padding: 5px 12px; border-radius: 999px; background: var(--accent-soft); color: var(--accent-soft-text); font-size: .8125rem; font-weight: 600; }
@@ -376,9 +373,9 @@ const IMPORT_CHECKS = ['Contact details', 'Experience', 'Education', 'Skills'];
 
     /* Hover and in-view animations; reduced motion keeps the final state above. */
     @media (prefers-reduced-motion: no-preference) {
-      .card { transition: border-color .2s, transform .2s; }
-      .card:hover { border-color: var(--border-strong); transform: translateY(-2px); }
-      .blue:hover { border-color: var(--primary-300); }
+      .card { transition: border-color .2s, transform .2s, box-shadow .2s; }
+      .card:hover { border-color: var(--border-strong); box-shadow: var(--shadow-lg); transform: translateY(-2px); }
+      .blue:hover { border-color: var(--primary-700); }
 
       .match b, .hl mark { transition: opacity .5s 1s, background-color .5s 1s; }
       .hl-2 mark { transition-delay: 1.3s; }
@@ -419,7 +416,7 @@ const IMPORT_CHECKS = ['Contact details', 'Experience', 'Education', 'Skills'];
       .toggle .en, .toggle .de { transition: color .3s .55s; }
       .card:not(.play) .knob { left: 3px; }
       .card:not(.play) .toggle .en { color: var(--button-text); }
-      .card:not(.play) .toggle .de { color: var(--text-muted); }
+      .card:not(.play) .toggle .de { color: var(--text-secondary); }
       .chip { transition: opacity .4s, transform .4s; transition-delay: calc(.9s + var(--i) * .2s); }
       .card:not(.play) .chip { opacity: 0; transform: translateY(4px); }
 
