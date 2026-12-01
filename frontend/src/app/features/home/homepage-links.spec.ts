@@ -83,7 +83,7 @@ describe('Homepage links', () => {
       Array.from(root.querySelectorAll('a'))
         .filter((a) => text(a).startsWith(label))
         .map((a) => a.getAttribute('href'));
-    expect(hrefOf('Try it free')).toEqual(['/check']);
+    expect(hrefOf('Start free')).toEqual(['/check', '/check']);
     expect(hrefOf('Or check your CV for free')).toEqual(['/check', '/check']);
     expect(hrefOf('Score my CV')).toEqual(['/check']);
     expect(hrefOf('Get started for free')).toEqual(['/check']);
@@ -100,7 +100,7 @@ describe('Homepage links', () => {
     expect(root.querySelectorAll('app-how-it-works .example-badge').length).toBe(3);
   });
 
-  it('shows the avatar menu instead of Log in / Try it free once signed in', async () => {
+  it('shows the avatar menu instead of Log in / Start free once signed in', async () => {
     const fixture = TestBed.createComponent(App);
     await TestBed.inject(Router).navigateByUrl('/');
     fixture.detectChanges();
@@ -111,7 +111,7 @@ describe('Homepage links', () => {
     fixture.detectChanges();
     expect(header().querySelector('.avatar')).not.toBeNull();
     expect(text(header())).not.toContain('Log in');
-    expect(text(header())).not.toContain('Try it free');
+    expect(text(header())).not.toContain('Start free');
     expect(text(fixture.nativeElement.querySelector('app-site-footer'))).toContain('Dashboard');
   });
 });

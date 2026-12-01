@@ -72,7 +72,7 @@ interface FooterLink {
   `,
   styles: `
     .site-footer { border-top: 1px solid var(--border); background: var(--surface); }
-    .inner { width: min(1184px, 100%); margin-inline: auto; padding: 64px var(--space-6) var(--space-6); }
+    .inner { width: 100%; max-width: var(--container); margin-inline: auto; padding: 64px var(--gutter) var(--space-6); }
     .top { display: grid; grid-template-columns: minmax(0, 1.6fr) repeat(3, minmax(0, 1fr)); gap: var(--space-6) 48px; padding-bottom: 48px; }
     .brand-col { display: grid; align-content: start; gap: var(--space-3); max-width: 280px; }
     .brand { display: inline-flex; align-items: center; gap: 10px; width: fit-content; color: var(--text); font-weight: 700; text-decoration: none; }
@@ -91,7 +91,7 @@ interface FooterLink {
       .brand-col { grid-column: 1 / -1; }
     }
     @media (max-width: 560px) {
-      .inner { padding: 48px var(--space-4) var(--space-5); }
+      .inner { padding-block: 48px var(--space-5); }
       .top { grid-template-columns: 1fr; gap: var(--space-5); padding-bottom: 32px; }
       .bottom { flex-direction: column; align-items: flex-start; }
     }

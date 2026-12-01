@@ -32,7 +32,7 @@ import { WhySection } from './why-section';
     </div>
   `,
   styles: `
-    .home { display: grid; gap: 120px; max-width: 1120px; margin-inline: auto; padding-bottom: 120px; }
+    .home { display: grid; gap: 120px; padding-bottom: 120px; }
     .home > * { min-width: 0; }
     .templates-placeholder { min-height: 720px; }
     @media (max-width: 640px) { .home { gap: 72px; padding-bottom: 72px; } }

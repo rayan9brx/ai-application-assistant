@@ -1,19 +1,21 @@
-<section class="hero" aria-labelledby="page-title">
-  <div class="copy">
-    <h1 id="page-title">Get more interviews with a CV made for every job</h1>
-    <p class="lede">
-      Paste a job ad. Rezumo rewrites your CV to match it, shows your ATS score, and gives you a ready
-      PDF in one minute.
-    </p>
-    <div class="actions" id="get-started">
-      <a class="cta" [href]="tailorHref()">Tailor my CV for free</a>
-      <a class="secondary" [href]="checkHref()">Check my CV score <span aria-hidden="true">→</span></a>
+<section class="hero-box" aria-labelledby="page-title">
+  <div class="hero">
+    <div class="copy">
+      <h1 id="page-title">Get more interviews with a CV made for every job</h1>
+      <p class="lede">
+        Paste a job ad. Rezumo rewrites your CV to match it, shows your ATS score, and gives you a ready
+        PDF in one minute.
+      </p>
+      <div class="actions" id="get-started">
+        <a class="cta" [href]="tailorHref()">Tailor my CV for free</a>
+        <a class="secondary" [href]="checkHref()">Check my CV score <span aria-hidden="true">→</span></a>
+      </div>
+      <ul class="trust" role="list">
+        @for (item of trust; track item) {
+          <li><svg appCheckIcon></svg>{{ item }}</li>
+        }
+      </ul>
     </div>
-    <ul class="trust" role="list">
-      @for (item of trust; track item) {
-        <li><svg appCheckIcon></svg>{{ item }}</li>
-      }
-    </ul>
+    <app-hero-visual class="visual" />
   </div>
-  <app-hero-visual class="visual" />
 </section>

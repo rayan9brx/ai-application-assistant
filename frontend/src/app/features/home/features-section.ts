@@ -241,12 +241,10 @@ const IMPORT_CHECKS = ['Contact details', 'Experience', 'Education', 'Skills'];
     </section>
   `,
   styles: `
-    :host { display: block; margin-inline: calc(50% - 50vw); padding: 24px 48px; }
+    :host { display: block; }
     .box {
       --line: color-mix(in srgb, var(--text) 8%, var(--surface));
       --line-strong: color-mix(in srgb, var(--text) 18%, var(--surface));
-      max-width: 1200px;
-      margin-inline: auto;
       padding: 64px;
       border-radius: 24px;
       background: var(--section-tint);
@@ -429,7 +427,6 @@ const IMPORT_CHECKS = ['Contact details', 'Experience', 'Education', 'Skills'];
       .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     @media (max-width: 640px) {
-      :host { padding: 16px 24px; }
       .box { padding: 32px; }
       .head { margin-bottom: 32px; }
       .head-side .cta { width: 100%; }

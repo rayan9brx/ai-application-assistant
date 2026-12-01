@@ -1,7 +1,10 @@
-:host { display: block; }
-.hero { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); align-items: center; gap: 56px; padding-top: 72px; }
+/* A full-width rounded box, 12px from the screen edges (50cqw = half the app-shell width). */
+:host { display: block; margin: 12px calc(50% - 50cqw + 12px) 0; }
+.hero-box { padding-block: 72px; border: 1px solid var(--border); border-radius: 28px; background: linear-gradient(180deg, var(--section-tint), var(--bg)); }
+/* Inside the box, content lines up with the site container (the box itself is 12px in). */
+.hero { display: grid; grid-template-columns: minmax(0, 11fr) minmax(0, 9fr); align-items: center; gap: 56px; max-width: calc(var(--container) - 24px); margin-inline: auto; padding-inline: max(20px, calc(var(--gutter) - 12px)); }
 .copy { display: flex; flex-direction: column; align-items: flex-start; }
-h1 { max-width: 16ch; margin-top: 20px; color: var(--text); font-size: clamp(2.25rem, 4.6vw, 3.4rem); font-weight: 700; line-height: 1.05; letter-spacing: -.045em; text-wrap: balance; }
+h1 { max-width: 16ch; color: var(--text); font-size: clamp(2.25rem, 4.6vw, 3.4rem); font-weight: 700; line-height: 1.05; letter-spacing: -.045em; text-wrap: balance; }
 .lede { max-width: 520px; margin-top: 20px; color: var(--text-secondary); font-size: var(--text-lg); line-height: 1.55; text-wrap: pretty; }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; margin-top: 32px; }
 .secondary { color: var(--accent); font-size: var(--text-base); font-weight: 600; text-decoration: none; }
@@ -10,14 +13,15 @@ h1 { max-width: 16ch; margin-top: 20px; color: var(--text); font-size: clamp(2.2
 .trust li { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
 .trust svg { width: 16px; height: 16px; fill: none; stroke: var(--success-text); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 @media (max-width: 900px) {
-  .hero { grid-template-columns: minmax(0, 1fr); gap: 48px; padding-top: 48px; }
+  .hero { grid-template-columns: minmax(0, 1fr); gap: 48px; }
+  .hero-box { padding-block: 56px; }
   .lede { font-size: 1.0625rem; }
   .visual { max-width: 560px; width: 100%; margin-inline: auto; }
 }
-/* One line on wide screens (it may run into the column gap); wraps where the columns get narrow. */
-@media (max-width: 1100px) { .trust { flex-wrap: wrap; } }
+/* One line on desktop; wraps where the text column gets too narrow for it. */
+@media (max-width: 1180px) { .trust { flex-wrap: wrap; } }
 @media (max-width: 520px) {
-  .hero { padding-top: 32px; }
+  .hero-box { padding-block: 40px; border-radius: 24px; }
   h1 { font-size: 2.125rem; }
   .actions .cta { width: 100%; }
 }

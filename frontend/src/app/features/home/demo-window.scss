@@ -9,7 +9,7 @@
 
 
 /* ---------- Window frame ---------- */
-.window { max-width: 1200px; margin-inline: auto; overflow: hidden; border: 1px solid var(--border); border-radius: 16px; background: var(--frame); box-shadow: 0 48px 96px -28px color-mix(in srgb, var(--text) 28%, transparent), 0 14px 32px -14px color-mix(in srgb, var(--text) 14%, transparent); }
+.window { overflow: hidden; border: 1px solid var(--border); border-radius: 16px; background: var(--frame); box-shadow: 0 48px 96px -28px color-mix(in srgb, var(--text) 28%, transparent), 0 14px 32px -14px color-mix(in srgb, var(--text) 14%, transparent); }
 .titlebar { display: flex; align-items: flex-end; gap: 14px; padding: 10px 12px 0 16px; }
 .lights { flex: none; align-self: center; padding-bottom: 2px; }
 
