@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 import { BeforeAfterSection } from './before-after-section';
 import { FaqSection } from './faq-section';
+import { FinalCta } from './final-cta';
 import { FeaturesSection } from './features-section';
 import { Hero } from './hero';
 import { HowItWorks } from './how-it-works';
@@ -14,7 +15,7 @@ import { WhySection } from './why-section';
  */
 @Component({
   selector: 'app-home-page',
-  imports: [BeforeAfterSection, FaqSection, FeaturesSection, Hero, HowItWorks, ProblemSection, TemplatesSection, WhySection],
+  imports: [BeforeAfterSection, FaqSection, FeaturesSection, FinalCta, Hero, HowItWorks, ProblemSection, TemplatesSection, WhySection],
   template: `
     <div class="home">
       <app-hero />
@@ -29,6 +30,7 @@ import { WhySection } from './why-section';
         <div class="templates-placeholder" aria-hidden="true"></div>
       }
       <app-faq-section />
+      <app-final-cta />
     </div>
   `,
   styles: `
