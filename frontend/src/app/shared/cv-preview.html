@@ -26,6 +26,9 @@
         <li>
           @if (bullet.flagged) {
             <mark><span class="sr-only">Flagged line: </span>{{ bullet.text }}</mark>
+            @if (bullet.note) {
+              <span class="note"><span class="sr-only">Reason: </span>{{ bullet.note }}</span>
+            }
           } @else {
             {{ bullet.text }}
           }

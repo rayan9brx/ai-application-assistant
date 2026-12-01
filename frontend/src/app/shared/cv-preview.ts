@@ -4,6 +4,8 @@ export interface CvBullet {
   text: string;
   /** Highlighted as a weak or problematic line. */
   flagged?: boolean;
+  /** Short reason shown in the page margin next to a flagged line. */
+  note?: string;
 }
 
 export interface CvRole {

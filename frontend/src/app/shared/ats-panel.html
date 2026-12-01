@@ -5,10 +5,19 @@
     <div class="platforms">
       <ul role="list" aria-label="Common ATS platforms">
         @for (name of r.platforms; track name) {
-          <li>{{ name }}</li>
+          <li>
+            @if (logo(name); as src) {
+              <img [src]="src" [alt]="name" height="24" />
+            } @else {
+              {{ name }}
+            }
+          </li>
         }
       </ul>
-      <p class="platforms-caption">Works with CVs sent to common ATS platforms</p>
+      <p class="platforms-caption">
+        Works with CVs sent to common ATS platforms. Logos are trademarks of their owners. Rezumo is not
+        affiliated with them.
+      </p>
     </div>
 
     <div class="ats-inner">
@@ -23,10 +32,10 @@
           app-cv-preview
           class="cv"
           [class.failed]="!r.passed"
-          aria-label="Fictional sample CV"
+          aria-label="Example CV"
           [cv]="cv()"
-          caption="Fictional CV"
         ></article>
+        <span class="page-tag" aria-hidden="true">Example</span>
       </figure>
 
       <div class="results">

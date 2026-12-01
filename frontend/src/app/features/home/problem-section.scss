@@ -3,6 +3,8 @@
 .copy { display: grid; justify-items: start; gap: 16px; }
 .section-title { max-width: 16ch; font-size: clamp(1.75rem, 3.2vw, 2.4rem); }
 .text { color: var(--text-secondary); font-size: var(--text-lg); line-height: 1.55; text-wrap: pretty; }
+.check-link { color: var(--accent); font-weight: 600; text-decoration: none; }
+.check-link:hover { color: var(--accent-hover); text-decoration: underline; }
 .panel-wrap { min-width: 0; }
 /* The panel's tab sits above it; drop that offset next to the text. */
 .panel-wrap ::ng-deep .ats { margin-top: 20px; }

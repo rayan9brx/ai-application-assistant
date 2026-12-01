@@ -27,6 +27,12 @@ export interface AtsResult {
 
 const COUNT_MS = 1100;
 
+/**
+ * Official logos (SVG in public/logos/ats/), by platform name. A platform without one is shown
+ * as its name in plain text.
+ */
+const PLATFORM_LOGOS: Readonly<Record<string, string>> = {};
+
 @Component({
   selector: 'app-ats-panel',
   imports: [CvPreview, ParsedFieldRow, SkillPill],
@@ -43,6 +49,10 @@ export class AtsPanel {
   readonly shownMatch = computed(() => (this.done() ? this.result().match : this.counted()));
   readonly revealed = this.done.asReadonly();
   readonly tone = computed(() => scoreTone(this.result().match));
+
+  logo(name: string): string | undefined {
+    return PLATFORM_LOGOS[name];
+  }
 
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   private frame = 0;

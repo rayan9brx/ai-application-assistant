@@ -1,12 +1,9 @@
 <section id="problem" class="problem" aria-labelledby="problem-heading">
   <div class="copy">
     <p class="pill-badge">Why it matters</p>
-    <h2 class="section-title" id="problem-heading">Most companies use software to filter CVs before a human reads them.</h2>
-    <p class="text">
-      This software, an Applicant Tracking System (ATS), reads your CV as text. If keywords from the
-      job ad are missing or it can’t parse your layout, your CV may never reach a recruiter, and you
-      get no feedback.
-    </p>
+    <h2 class="section-title" id="problem-heading">Most CVs are filtered out before a human sees them.</h2>
+    <p class="text">An ATS reads your CV as text. Missing keywords or a messy layout, and you’re out.</p>
+    <a class="check-link" [href]="checkHref()">Check my CV for free <span aria-hidden="true">→</span></a>
   </div>
   <div class="panel-wrap">
     @defer (on viewport) {
