@@ -57,13 +57,13 @@ const ADDED = ['React', 'Scrum', 'CI/CD'];
           <span class="line w70"></span>
         </div>
       </div>
-      <span class="example-badge badge">Example</span>
+      <p class="note" aria-hidden="true">Example</p>
     </figure>
   `,
   styles: `
     :host { display: block; }
     .visual { position: relative; margin: 0; }
-    .badge { position: absolute; top: -10px; right: 0; background: var(--surface); color: var(--text-secondary); opacity: 1; }
+    .note { margin-top: 16px; color: var(--text-secondary); font-size: .75rem; text-align: center; }
     .cards { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); align-items: center; gap: 0; }
     .card { padding: 20px; border: 1px solid var(--border); border-radius: 18px; background: var(--surface); box-shadow: var(--shadow-lg); }
     .job { margin-right: -28px; transform: rotate(-2deg); }

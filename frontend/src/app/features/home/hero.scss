@@ -6,14 +6,16 @@ h1 { max-width: 16ch; margin-top: 20px; color: var(--text); font-size: clamp(2.2
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; margin-top: 32px; }
 .secondary { color: var(--accent); font-size: var(--text-base); font-weight: 600; text-decoration: none; }
 .secondary:hover { color: var(--accent-hover); text-decoration: underline; }
-.trust { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 28px 0 0; padding: 0; list-style: none; color: var(--text-secondary); font-size: var(--text-sm); }
-.trust li { display: inline-flex; align-items: center; gap: 6px; }
+.trust { display: flex; flex-wrap: nowrap; gap: 8px 20px; margin: 28px 0 0; padding: 0; list-style: none; color: var(--text-secondary); font-size: .875rem; }
+.trust li { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
 .trust svg { width: 16px; height: 16px; fill: none; stroke: var(--success-text); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 @media (max-width: 900px) {
   .hero { grid-template-columns: minmax(0, 1fr); gap: 48px; padding-top: 48px; }
   .lede { font-size: 1.0625rem; }
   .visual { max-width: 560px; width: 100%; margin-inline: auto; }
 }
+/* One line on wide screens (it may run into the column gap); wraps where the columns get narrow. */
+@media (max-width: 1100px) { .trust { flex-wrap: wrap; } }
 @media (max-width: 520px) {
   .hero { padding-top: 32px; }
   h1 { font-size: 2.125rem; }
