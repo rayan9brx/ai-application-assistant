@@ -26,6 +26,9 @@
   --primary-900: #1E3A8A;
   --white: #FFFFFF;
   --black: #000000;
+  /* Navy for the homepage's dark feature band. */
+  --navy-950: #0B1220;
+  --navy-900: #131C2E;
   /* CV accent swatches (user content, independent of the app theme). */
   --cv-indigo: #5B4FD6;
   --cv-navy: #282366;
@@ -33,6 +36,7 @@
   --cv-link: #0563C1;
   /* The Classic CV template's font: self-hosted Carlito, metric-compatible with Calibri. */
   --font-cv-classic: Carlito, Calibri, Arial, sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace;
 
   --danger: #DC2626;
   --warning: #D97706;
@@ -134,7 +138,7 @@
   color: var(--text);
 }
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; background: var(--bg); }
+html { scroll-behavior: smooth; background: var(--bg); overflow-x: clip; }
 body { margin: 0; background: var(--bg); color: var(--text); font: var(--text-base)/1.65 var(--font); }
 p, h1, h2, h3 { margin: 0; }
 h1, h2, h3 { line-height: 1.3; font-weight: 650; }
