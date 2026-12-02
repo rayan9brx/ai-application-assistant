@@ -73,6 +73,10 @@
   --border: #E2E8F0;
   /* Soft blue tint for feature boxes on the light page (toolkit, pricing CTA). */
   --section-tint: #EEF3FB;
+  /* Homepage hero box: soft blue gradient, border and glow behind the cards. */
+  --hero-from: #E6EEFB;
+  --hero-to: #F2F6FD;
+  --hero-border: #D9E3F5;
   --text: #0F172A;
   --text-secondary: #64748B;
   --text-muted: #94A3B8;
@@ -95,6 +99,8 @@
   --shadow-color: color-mix(in srgb, var(--text) 8%, transparent);
   --shadow: 0 1px 3px color-mix(in srgb, var(--text) 6%, transparent);
   --shadow-lg: 0 20px 48px color-mix(in srgb, var(--text) 12%, transparent);
+  --shadow-card: 0 12px 32px color-mix(in srgb, var(--text) 10%, transparent);
+  --hero-glow: color-mix(in srgb, var(--primary-600) 10%, transparent);
   /* Scores: 0–39 low, 40–79 mid, 80–100 high (score-tone.ts decides which). */
   --score-low: var(--danger);
   --score-mid: var(--warning);
@@ -130,6 +136,11 @@
   --shadow-color: color-mix(in srgb, var(--black) 40%, transparent);
   --shadow: 0 4px 20px var(--shadow-color);
   --shadow-lg: 0 24px 60px color-mix(in srgb, var(--black) 45%, transparent);
+  --shadow-card: 0 12px 32px color-mix(in srgb, var(--black) 40%, transparent);
+  --hero-from: color-mix(in srgb, var(--primary-400) 10%, var(--bg));
+  --hero-to: color-mix(in srgb, var(--primary-400) 4%, var(--bg));
+  --hero-border: var(--border);
+  --hero-glow: color-mix(in srgb, var(--primary-400) 12%, transparent);
   /* Status pills stay readable on dark surfaces: tinted backgrounds, light text. */
   --danger-bg: color-mix(in srgb, var(--danger) 18%, var(--surface));
   --danger-text: color-mix(in srgb, var(--danger) 45%, var(--text));

@@ -1,6 +1,6 @@
 /* A full-width rounded box, 12px from the screen edges (50cqw = half the app-shell width). */
 :host { display: block; margin: 12px calc(50% - 50cqw + 12px) 0; }
-.hero-box { padding-block: 72px; border: 1px solid var(--border); border-radius: 28px; background: linear-gradient(180deg, var(--section-tint), var(--bg)); }
+.hero-box { padding: 72px 64px; border: 1px solid var(--hero-border); border-radius: 28px; background: radial-gradient(circle at 75% 40%, var(--hero-glow), transparent 60%), linear-gradient(135deg, var(--hero-from), var(--hero-to)); }
 /* Inside the box, content lines up with the site container (the box itself is 12px in). */
 .hero { display: grid; grid-template-columns: minmax(0, 11fr) minmax(0, 9fr); align-items: center; gap: 56px; max-width: calc(var(--container) - 24px); margin-inline: auto; padding-inline: max(20px, calc(var(--gutter) - 12px)); }
 .copy { display: flex; flex-direction: column; align-items: flex-start; }
@@ -21,7 +21,7 @@ h1 { max-width: 16ch; color: var(--text); font-size: clamp(2.25rem, 4.6vw, 3.4re
 /* One line on desktop; wraps where the text column gets too narrow for it. */
 @media (max-width: 1180px) { .trust { flex-wrap: wrap; } }
 @media (max-width: 520px) {
-  .hero-box { padding-block: 40px; border-radius: 24px; }
+  .hero-box { padding: 40px 24px; border-radius: 24px; }
   h1 { font-size: 2.125rem; }
   .actions .cta { width: 100%; }
 }
