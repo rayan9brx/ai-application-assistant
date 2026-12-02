@@ -2,38 +2,37 @@
 :host { display: block; padding-bottom: var(--space-7); }
 
 // Lines run the full window width (border-image outset paints past the box without scrolling).
-.hero { display: grid; justify-items: start; gap: var(--space-4); margin-bottom: var(--space-7); padding-block: var(--space-7);
+.hero { display: grid; justify-items: start; gap: var(--space-4); margin-bottom: var(--space-7); padding-block: var(--section-pad);
   border-block: 1px solid var(--border); border-image: linear-gradient(var(--border), var(--border)) 1 / 1px 0 / 0 100vw; }
-.hero-title { font-size: clamp(2.25rem, 6vw, 3.5rem); font-weight: 700; line-height: 1.05; letter-spacing: -2px; }
+.hero-title { font-size: var(--fs-display); font-weight: 700; line-height: 1.05; letter-spacing: -.02em; }
 
 .body { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: var(--space-7); width: min(1100px, 100%); margin-inline: auto; }
 .sidebar { position: sticky; top: 88px; align-self: start; display: grid; gap: var(--space-6); max-height: calc(100vh - 112px); overflow-y: auto; padding-bottom: var(--space-2); }
-.label { margin: 0 0 var(--space-2) 12px; color: var(--text-secondary); font-size: 12px; font-weight: 600; letter-spacing: .4px; text-transform: uppercase; }
+.label { margin: 0 0 var(--space-2) 12px; color: var(--text-secondary); font-size: var(--fs-caption); font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
 .pages, .toc { margin: 0; padding: 0; list-style: none; }
 .pages { display: grid; gap: 2px; }
-.page-link { display: block; padding: 8px 12px; border-radius: var(--radius-sm); color: var(--text-secondary); font-size: var(--text-sm); font-weight: 600; text-decoration: none; transition: background-color .15s, color .15s; }
+.page-link { display: block; padding: 8px 12px; border-radius: var(--radius-sm); color: var(--text-secondary); font-size: var(--fs-small); font-weight: 600; text-decoration: none; transition: background-color .15s, color .15s; }
 .page-link:hover { color: var(--text); }
 .page-link.active { background: var(--accent-soft); color: var(--accent); }
 .toc { display: grid; gap: 1px; margin: 6px 0 8px 12px; padding-left: 10px; border-left: 1px solid var(--border); }
-.toc a { display: block; margin-left: -11px; padding: 5px 10px; border-left: 2px solid transparent; color: var(--text-secondary); font-size: 13px; line-height: 1.4; text-decoration: none; }
+.toc a { display: block; margin-left: -11px; padding: 5px 10px; border-left: 2px solid transparent; color: var(--text-secondary); font-size: var(--fs-small); line-height: 1.4; text-decoration: none; }
 .toc a:hover { color: var(--text); }
 .toc a.current { border-left-color: var(--accent); color: var(--accent); font-weight: 600; }
 
-.cta-card { display: grid; justify-items: center; gap: var(--space-3); padding: var(--space-5) var(--space-4); border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow); text-align: center; }
+.cta-card { display: grid; justify-items: center; gap: var(--space-3); padding: var(--space-5) var(--space-4); border: 1px solid var(--border); border-radius: var(--radius-card); background: var(--surface); box-shadow: var(--shadow-sm); text-align: center; }
 // ScoreGauge is drawn for dark cards; give it dark text and a white knob ring here.
 .gauge { width: 150px; }
-.verdict { margin-top: -2px; color: var(--warning-text); font-size: 12px; font-weight: 650; }
-.cta-text { font-size: var(--text-sm); font-weight: 600; line-height: 1.45; }
+.verdict { margin-top: -2px; color: var(--warning-text); font-size: var(--fs-caption); font-weight: 600; }
+.cta-text { font-size: var(--fs-small); font-weight: 600; line-height: 1.45; }
 
 .tabs { display: none; }
 
 @media (max-width: 860px) {
-  .hero { margin-bottom: var(--space-4); padding-block: var(--space-6); }
-  .hero-title { letter-spacing: -1.2px; }
+  .hero { margin-bottom: var(--space-4); }
   .body { grid-template-columns: minmax(0, 1fr); }
   .sidebar { display: none; }
   .tabs { display: flex; gap: var(--space-1); margin-bottom: var(--space-5); padding: 4px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); }
-  .tabs a { flex: 1; padding: 8px 10px; border-radius: 999px; color: var(--text-secondary); font-size: var(--text-sm); font-weight: 600; text-align: center; text-decoration: none; }
+  .tabs a { flex: 1; padding: 8px 10px; border-radius: 999px; color: var(--text-secondary); font-size: var(--fs-small); font-weight: 600; text-align: center; text-decoration: none; }
   .tabs a.active { background: var(--accent-soft); color: var(--accent); }
 }
 @media (prefers-reduced-motion: reduce) {

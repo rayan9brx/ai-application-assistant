@@ -46,12 +46,12 @@ const REASONS = [
   `,
   styles: `
     :host { display: block; }
-    .cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; margin: 0; padding: 0; list-style: none; }
-    .card { padding: 24px; border: 1px solid var(--border); border-radius: 20px; background: var(--surface); box-shadow: var(--shadow); }
-    .icon { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: var(--accent-soft); }
+    .cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-5); margin: 0; padding: 0; list-style: none; }
+    .card { padding: 24px; border: 1px solid var(--border); border-radius: var(--radius-card); background: var(--surface); box-shadow: var(--shadow-sm); }
+    .icon { display: grid; place-items: center; width: 44px; height: 44px; border-radius: var(--radius-sm); background: var(--accent-soft); }
     .icon svg { width: 22px; height: 22px; fill: none; stroke: var(--accent); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-    h3 { margin-top: 16px; font-size: 1.0625rem; letter-spacing: -.01em; }
-    p { margin-top: 6px; color: var(--text-secondary); font-size: var(--text-sm); line-height: 1.55; }
+    h3 { margin-top: var(--space-4); font-size: var(--fs-h3); font-weight: 600; }
+    p { margin-top: 6px; color: var(--text-secondary); font-size: var(--fs-small); line-height: 1.6; }
     @media (max-width: 1000px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     @media (max-width: 560px) { .cards { grid-template-columns: minmax(0, 1fr); } }
   `,

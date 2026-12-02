@@ -15,7 +15,7 @@ export const useExamplePath = (slug: string) => `${CHECK_HREF}?example=${slug}`;
   template: `
     <section aria-labelledby="examples-title">
       <header class="intro">
-        <p class="pill-badge">Examples</p>
+        <p class="eyebrow">Examples</p>
         <h1 id="examples-title">CV examples that get interviews</h1>
         <p class="lede">
           Three strong CVs for jobs in Germany, each in one of our templates. The people are

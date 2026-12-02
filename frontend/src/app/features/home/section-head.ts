@@ -1,20 +1,19 @@
 import { Component, input } from '@angular/core';
 
-/** The same pill + headline (+ optional line) above every homepage section. */
+/** The same header above every homepage section: eyebrow → h2 → optional body-lg line. */
 @Component({
   selector: 'app-section-head',
   template: `
-    <p class="pill-badge">{{ pill() }}</p>
+    <p class="eyebrow">{{ pill() }}</p>
     @if (title()) {
       <h2 class="section-title" [id]="headingId()">{{ title() }}</h2>
     }
     <ng-content />
   `,
   styles: `
-    :host { display: grid; justify-items: center; gap: 16px; margin-bottom: 48px; text-align: center; }
-    .section-title { max-width: 22ch; }
-    :host ::ng-deep p:not(.pill-badge) { max-width: 60ch; color: var(--text-secondary); font-size: var(--text-lg); line-height: 1.55; text-wrap: pretty; }
-    @media (max-width: 640px) { :host { margin-bottom: 32px; } }
+    :host { display: grid; justify-items: center; gap: var(--section-head-gap); margin-bottom: var(--space-7); text-align: center; }
+    :host ::ng-deep p:not(.eyebrow) { max-width: var(--section-lede-width); color: var(--text-secondary); font-size: var(--fs-body-lg); line-height: 1.6; text-wrap: pretty; }
+    @media (max-width: 640px) { :host { margin-bottom: var(--space-6); } }
   `,
 })
 export class SectionHead {

@@ -63,25 +63,25 @@ const ADDED = ['React', 'Scrum', 'CI/CD'];
     :host { display: block; }
     .visual { position: relative; margin: 0; }
     .cards { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); align-items: center; gap: 0; }
-    .card { padding: 24px; border: 1px solid var(--border); border-radius: 20px; background: var(--surface); box-shadow: var(--shadow-card); }
+    .card { padding: 24px; border: 1px solid var(--border); border-radius: var(--radius-card); background: var(--surface); box-shadow: var(--shadow-md); }
     .job { margin-right: -28px; transform: rotate(-2deg); }
     .cv { position: relative; z-index: 1; padding: 28px; color: var(--text); }
-    .label { display: inline-flex; padding: 2px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent-soft-text); font-size: .6875rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; }
-    .job-title { margin-top: 12px; font-size: 1.0625rem; font-weight: 650; line-height: 1.3; }
-    .meta { color: var(--text-secondary); font-size: .75rem; }
-    .req { margin-top: 14px; color: var(--text-secondary); font-size: .75rem; font-weight: 600; }
-    ul { display: grid; gap: 8px; margin: 10px 0 0; padding: 0; list-style: none; font-size: .8125rem; color: var(--text-secondary); }
+    .label { display: inline-flex; padding: 2px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent-soft-text); font-size: var(--fs-caption); font-weight: 700; text-transform: uppercase; letter-spacing: .05em; }
+    .job-title { margin-top: 12px; font-size: var(--fs-body); font-weight: 600; line-height: 1.3; }
+    .meta { color: var(--text-secondary); font-size: var(--fs-caption); }
+    .req { margin-top: 14px; color: var(--text-secondary); font-size: var(--fs-caption); font-weight: 600; }
+    ul { display: grid; gap: 8px; margin: 10px 0 0; padding: 0; list-style: none; font-size: var(--fs-small); color: var(--text-secondary); }
     li { display: flex; align-items: center; gap: 8px; }
-    li b { color: var(--text); font-weight: 650; }
+    li b { color: var(--text); font-weight: 600; }
     .dot { flex: none; width: 5px; height: 5px; border-radius: 50%; background: var(--border-strong); }
     .cv-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 14px; margin-bottom: 14px; border-bottom: 1px solid var(--border); }
-    .cv-name { font-size: 1.1875rem; font-weight: 700; letter-spacing: -.02em; }
+    .cv-name { font-size: var(--fs-body-lg); font-weight: 700; letter-spacing: -.02em; }
     .ring { --ring-font: 19px; --ring-stroke: 3.4; flex: none; width: 76px; height: 76px; }
     .line { display: block; height: 8px; margin-top: 10px; border-radius: 4px; background: var(--surface-raised); }
     .w90 { width: 90%; } .w75 { width: 75%; } .w82 { width: 82%; } .w60 { width: 60%; } .w70 { width: 70%; }
-    .cv-section { margin-top: 16px; color: var(--text-secondary); font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; }
+    .cv-section { margin-top: 16px; color: var(--text-secondary); font-size: var(--fs-caption); font-weight: 700; text-transform: uppercase; letter-spacing: .05em; }
     .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 6px; }
-    .chip { padding: 4px 11px; border-radius: 999px; font-size: .8125rem; font-weight: 600; }
+    .chip { padding: 4px 11px; border-radius: 999px; font-size: var(--fs-small); font-weight: 600; }
     .chip.base { background: var(--surface-raised); color: var(--text-secondary); }
     .chip.added { background: var(--success-bg); color: var(--success-text); opacity: 0; transform: scale(.8); transition: opacity .35s ease, transform .35s cubic-bezier(.3, 1.5, .5, 1); }
     .chip.added.on { opacity: 1; transform: none; }

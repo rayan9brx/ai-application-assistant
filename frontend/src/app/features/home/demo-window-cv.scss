@@ -3,7 +3,7 @@
 .paper { position: relative; width: 100%; max-width: 560px; min-height: 0; overflow: hidden; padding: 30px 36px 0; border-radius: 3px 3px 0 0; background: var(--surface); color: var(--text); box-shadow: 0 0 0 1px color-mix(in srgb, var(--text) 6%, transparent), 0 12px 32px -12px color-mix(in srgb, var(--text) 22%, transparent); font-size: 9.5px; line-height: 1.4; }
 .paper::after { content: ''; position: absolute; right: 0; bottom: 0; left: 0; z-index: 3; height: 72px; background: linear-gradient(color-mix(in srgb, var(--surface) 0%, transparent), var(--surface) 85%); pointer-events: none; }
 .paper p { margin: 0; }
-.paper b { color: var(--text); font-weight: 650; }
+.paper b { color: var(--text); font-weight: 600; }
 .cv-header { margin-bottom: 10px; text-align: center; }
 .cv-name { color: var(--text); font-size: 16px; font-weight: 700; letter-spacing: .03em; line-height: 1.2; }
 .cv-contact { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 5px; margin-top: 3px !important; color: var(--text-secondary); font-size: 8.5px; }

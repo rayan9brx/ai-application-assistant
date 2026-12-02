@@ -57,27 +57,25 @@ const CATEGORIES: readonly Category[] = [
             <li><a class="pill" [href]="examplesHref + '?category=' + c.slug">{{ c.label }}</a></li>
           }
         </ul>
-        <a class="browse" [href]="examplesHref">Browse all examples <span aria-hidden="true">→</span></a>
+        <a class="text-link" [href]="examplesHref">Browse all examples <span aria-hidden="true">→</span></a>
       </div>
     </section>
   `,
   styles: `
     :host { display: block; }
     .templates { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
-    .template { display: block; overflow: hidden; border: 1px solid var(--border); border-radius: 16px; background: var(--surface); color: var(--text); text-decoration: none; transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease; }
-    .template:hover { border-color: var(--accent); color: var(--text); box-shadow: var(--shadow); transform: translateY(-2px); }
+    .template { display: block; overflow: hidden; border: 1px solid var(--border); border-radius: var(--radius-card); background: var(--surface); color: var(--text); text-decoration: none; transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease; }
+    .template:hover { border-color: var(--accent); color: var(--text); box-shadow: var(--shadow-sm); transform: translateY(-2px); }
     .thumb { border-bottom: 1px solid var(--border); pointer-events: none; }
     .foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 12px; }
-    .name { font-weight: 650; }
-    .recommended { padding: 2px 8px; border-radius: 999px; background: var(--success-bg); color: var(--success-text); font-size: .6875rem; font-weight: 700; }
+    .name { font-weight: 600; }
+    .recommended { padding: 2px 8px; border-radius: 999px; background: var(--success-bg); color: var(--success-text); font-size: var(--fs-caption); font-weight: 700; }
 
-    .examples { display: grid; justify-items: center; gap: 16px; margin-top: 48px; text-align: center; }
-    h3 { font-size: var(--text-base); color: var(--text-secondary); }
+    .examples { display: grid; justify-items: center; gap: var(--space-4); margin-top: var(--space-7); text-align: center; }
+    h3 { font-size: var(--fs-h3); font-weight: 600; color: var(--text); }
     .pills { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; max-width: 880px; margin: 0; padding: 0; list-style: none; }
-    .pill { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 6px 14px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); color: var(--text); font-size: var(--text-sm); font-weight: 600; text-decoration: none; }
+    .pill { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 6px 14px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); color: var(--text); font-size: var(--fs-small); font-weight: 600; text-decoration: none; }
     a.pill:hover { border-color: var(--accent); background: var(--accent-soft); color: var(--text); }
-    .browse { color: var(--accent); font-weight: 600; text-decoration: none; }
-    .browse:hover { text-decoration: underline; }
 
     @media (prefers-reduced-motion: reduce) { .template:hover { transform: none; } }
     /* Phones and tablets: one swipeable row instead of tiny cards. */

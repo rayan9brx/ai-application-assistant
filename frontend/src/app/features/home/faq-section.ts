@@ -51,8 +51,8 @@ const HOME_FAQ: readonly FaqItem[] = [
   template: `
     <section class="faq" id="faq" aria-labelledby="faq-title">
       <div class="faq-intro">
-        <p class="faq-label">FAQ</p>
-        <h2 id="faq-title" class="faq-title">Questions, answered.</h2>
+        <p class="eyebrow faq-label">FAQ</p>
+        <h2 id="faq-title" class="section-title faq-title">Questions, answered.</h2>
         <p class="faq-contact">Still unsure? <a href="mailto:brx.rayan@gmail.com">Email us.</a></p>
       </div>
 
@@ -91,13 +91,13 @@ const HOME_FAQ: readonly FaqItem[] = [
     :host { display: block; }
     .faq {
       display: grid; grid-template-columns: minmax(0, 30fr) minmax(0, 70fr); gap: 64px; align-items: start;
-      width: 100%; max-width: var(--container); margin-inline: auto; padding: 80px var(--gutter);
+      width: 100%; max-width: var(--container); margin-inline: auto; padding: 0 var(--gutter);
     }
     .faq-intro { position: sticky; top: 96px; }
-    .faq-label { margin: 0 0 16px; font-size: .8125rem; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--text-secondary); }
-    .faq-title { margin: 0; font-size: 2.75rem; font-weight: 400; line-height: 1.05; letter-spacing: -.03em; color: var(--text); }
-    .faq-contact { margin: 20px 0 0; font-size: .9375rem; color: var(--text-secondary); }
-    .faq-contact a { color: var(--primary-600); text-decoration: none; }
+    .faq-label { margin-bottom: var(--section-head-gap); }
+    .faq-title { color: var(--text); }
+    .faq-contact { margin: var(--section-head-gap) 0 0; font-size: var(--fs-body-lg); color: var(--text-secondary); }
+    .faq-contact a { color: var(--accent); font-weight: 600; text-decoration: none; }
     .faq-contact a:hover { text-decoration: underline; text-underline-offset: 3px; }
     .faq-list { border-top: 1px solid var(--text); }
     .faq-item { border-bottom: 1px solid var(--border); }
@@ -105,9 +105,9 @@ const HOME_FAQ: readonly FaqItem[] = [
     .faq-q {
       display: flex; align-items: center; justify-content: space-between; gap: 24px;
       width: 100%; padding: 18px 0; border: 0; background: none; cursor: pointer;
-      font: inherit; font-size: 1.0625rem; font-weight: 400; line-height: 1.3; text-align: left; color: var(--text);
+      font: inherit; font-size: var(--fs-body); font-weight: 500; line-height: 1.4; text-align: left; color: var(--text);
     }
-    .faq-q:focus-visible { outline: 2px solid var(--primary-600); outline-offset: 4px; border-radius: 4px; }
+    .faq-q:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 4px; border-radius: var(--radius-sm); }
     .faq-icon { position: relative; flex: none; width: 18px; height: 18px; }
     .faq-icon::before, .faq-icon::after {
       content: ''; position: absolute; top: 50%; left: 0; width: 100%; height: 1.5px; margin-top: -.75px;
@@ -120,14 +120,13 @@ const HOME_FAQ: readonly FaqItem[] = [
     .faq-a-inner { overflow: hidden; }
     .faq-a p {
       max-width: 640px; margin: 0; padding: 0 0 18px;
-      font-size: .9375rem; line-height: 1.6; color: var(--text-secondary);
+      font-size: var(--fs-body); line-height: 1.6; color: var(--text-secondary);
       opacity: 0; transition: opacity .3s ease;
     }
     .open .faq-a p { opacity: 1; }
     @media (max-width: 900px) {
-      .faq { grid-template-columns: 1fr; gap: 32px; padding-block: 56px; }
+      .faq { grid-template-columns: 1fr; gap: var(--space-6); }
       .faq-intro { position: static; }
-      .faq-title { font-size: 2rem; }
     }
     @media (prefers-reduced-motion: reduce) {
       .faq-a, .faq-a p, .faq-icon::before, .faq-icon::after { transition: none; }
