@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { CvApi } from '../../core/cv-api';
 import { CvFlow } from '../../core/cv-flow';
 import {
@@ -13,37 +14,38 @@ import {
 /** Settings → Job preferences: the onboarding answers, editable. */
 @Component({
   selector: 'app-job-preferences',
+  imports: [TranslocoPipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     @if (loading()) {
-      <p class="help" role="status">Loading…</p>
+      <p class="help" role="status">{{ 'settings.loading' | transloco }}</p>
     } @else {
       <form (submit)="save($event)" novalidate>
-        <p class="help">We use these to tailor suggestions and, soon, job matches.</p>
+        <p class="help">{{ 'settings.prefs.intro' | transloco }}</p>
         @for (s of steps; track s.field) {
           @if (s.kind === 'chips') {
             <div class="question">
-              <label class="q-title" for="pref-location">{{ s.short }}</label>
+              <label class="q-title" for="pref-location">{{ 'onboarding.' + s.field + '.short' | transloco }}</label>
               <div class="chips">
                 @for (l of answers().locations; track l) {
                   <span class="chip">{{ l }}
-                    <button type="button" [attr.aria-label]="'Remove ' + l" (click)="removeLocation(l)">×</button>
+                    <button type="button" [attr.aria-label]="'onboarding.remove' | transloco: { name: l }" (click)="removeLocation(l)">×</button>
                   </span>
                 }
               </div>
               <input id="pref-location" type="text" autocomplete="off" maxlength="60"
-                placeholder="Add a city or Remote and press Enter" [value]="locationText()"
+                [placeholder]="'settings.prefs.locationPlaceholder' | transloco" [value]="locationText()"
                 (input)="locationText.set(value($event))" (keydown.enter)="addLocation($event)" />
             </div>
           } @else {
             <fieldset class="question">
-              <legend class="q-title">{{ s.short }}</legend>
+              <legend class="q-title">{{ 'onboarding.' + s.field + '.short' | transloco }}</legend>
               <div class="options">
                 @for (o of optionsOf(s); track o.key) {
-                  <label class="option" [class.selected]="picked(s, o.key)" [title]="o.sub ?? ''">
+                  <label class="option" [class.selected]="picked(s, o.key)" [title]="o.sub ? ('onboarding.' + s.field + '.o.' + o.key + '.sub' | transloco) : ''">
                     <input [type]="s.kind === 'multi' ? 'checkbox' : 'radio'" [name]="'pref-' + s.field"
                       [value]="o.key" [checked]="picked(s, o.key)" (change)="choose(s, o.key)" />
-                    {{ o.label }}
+                    {{ 'onboarding.' + s.field + '.o.' + o.key + '.label' | transloco }}
                   </label>
                 }
               </div>
@@ -51,13 +53,13 @@ import {
           }
         }
         @if (state().error) {
-          <p class="error" role="alert">{{ state().error }}</p>
+          <p class="error" role="alert">{{ state().error! | transloco }}</p>
         }
         @if (state().done) {
-          <p class="notice" role="status">Your job preferences are saved.</p>
+          <p class="notice" role="status">{{ 'settings.prefs.saved' | transloco }}</p>
         }
         <button class="cta cta-small" type="submit" [disabled]="state().busy">
-          {{ state().busy ? 'Saving…' : 'Save preferences' }}
+          {{ (state().busy ? 'settings.saving' : 'settings.prefs.save') | transloco }}
         </button>
       </form>
     }
@@ -104,7 +106,7 @@ export class JobPreferences {
       },
       (error) => {
         this.loading.set(false);
-        this.state.set({ error: CvFlow.message(error, 'Your job preferences couldn’t be loaded.') });
+        this.state.set({ error: CvFlow.message(error, 'settings.prefs.errors.load') });
       },
     );
   }
@@ -160,7 +162,7 @@ export class JobPreferences {
       this.answers.set(saved.answers);
       this.state.set({ done: true });
     } catch (error) {
-      this.state.set({ error: CvFlow.message(error, 'Saving your job preferences failed.') });
+      this.state.set({ error: CvFlow.message(error, 'settings.prefs.errors.save') });
     }
   }
 

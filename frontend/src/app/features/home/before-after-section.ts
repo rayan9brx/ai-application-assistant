@@ -1,4 +1,5 @@
 import { Component, signal } from '@angular/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { BulletRewriteMock } from './bullet-rewrite-mock';
 import { Reveal } from './reveal';
 import { SectionHead } from './section-head';
@@ -6,11 +7,11 @@ import { SectionHead } from './section-head';
 /** One bullet point before and after Rezumo's rewrite. */
 @Component({
   selector: 'app-before-after-section',
-  imports: [BulletRewriteMock, Reveal, SectionHead],
+  imports: [BulletRewriteMock, Reveal, SectionHead, TranslocoPipe],
   template: `
     <section aria-labelledby="before-after-title">
-      <app-section-head pill="Before / after" title="From a vague duty to a clear result" headingId="before-after-title">
-        <p>Rezumo turns weak bullet points into concrete achievements, using only what you tell it.</p>
+      <app-section-head [pill]="'home.beforeAfter.pill' | transloco" [title]="'home.beforeAfter.title' | transloco" headingId="before-after-title">
+        <p>{{ 'home.beforeAfter.text' | transloco }}</p>
       </app-section-head>
       <div class="mock-wrap" appReveal (revealed)="start($event)">
         @defer (on viewport) {

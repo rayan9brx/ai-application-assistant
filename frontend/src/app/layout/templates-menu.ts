@@ -1,4 +1,6 @@
 import { Component } from '@angular/core';
+import { TranslocoPipe } from '@jsverse/transloco';
+import { LocalizePath } from '../core/i18n';
 import {
   COVER_LETTER_EXAMPLES_HREF,
   CV_TEMPLATES,
@@ -15,15 +17,15 @@ import { TemplateIcon } from '../shared/template-icon';
 export const EXAMPLE_MENU_ITEMS: readonly MenuItemConfig[] = [
   {
     slug: 'cv-examples',
-    title: 'CV Examples',
-    description: 'Get inspired by strong CVs',
+    title: 'menu.items.cv-examples.title',
+    description: 'menu.items.cv-examples.description',
     href: EXAMPLES_HREF,
     public: true,
   },
   {
     slug: 'cover-letter-examples',
-    title: 'Cover Letter Examples',
-    description: 'Effective cover letter samples',
+    title: 'menu.items.cover-letter-examples.title',
+    description: 'menu.items.cover-letter-examples.description',
     href: COVER_LETTER_EXAMPLES_HREF,
     soon: true,
   },
@@ -35,7 +37,7 @@ export const EXAMPLE_MENU_ITEMS: readonly MenuItemConfig[] = [
  */
 @Component({
   selector: 'app-templates-menu',
-  imports: [CvSheet, MenuItem, TemplateIcon],
+  imports: [CvSheet, LocalizePath, MenuItem, TemplateIcon, TranslocoPipe],
   template: `
     <button
       #trigger
@@ -46,7 +48,7 @@ export const EXAMPLE_MENU_ITEMS: readonly MenuItemConfig[] = [
       (click)="toggle()"
       (keydown)="triggerKey($event)"
     >
-      Templates
+      {{ 'nav.templates' | transloco }}
       <svg class="chevron" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" /></svg>
     </button>
 
@@ -62,13 +64,13 @@ export const EXAMPLE_MENU_ITEMS: readonly MenuItemConfig[] = [
     >
       <div class="column">
         <div class="column-head">
-          <p class="label" [id]="panelId + '-templates'">CV templates</p>
-          <a class="view-all" [href]="templatesHref">View all <span aria-hidden="true">›</span></a>
+          <p class="label" [id]="panelId + '-templates'">{{ 'nav.cvTemplates' | transloco }}</p>
+          <a class="view-all" [href]="templatesHref | lp">{{ 'common.viewAll' | transloco }} <span aria-hidden="true">›</span></a>
         </div>
         <ul class="cards" role="list" [attr.aria-labelledby]="panelId + '-templates'">
           @for (template of templates; track template.id) {
             <li>
-              <a class="card" [href]="templatesHref + '#' + template.id">
+              <a class="card" [href]="templatesHref + '#' + template.id | lp">
                 @if (variant() === 'dropdown') {
                   <app-cv-sheet
                     class="thumb"
@@ -81,8 +83,8 @@ export const EXAMPLE_MENU_ITEMS: readonly MenuItemConfig[] = [
                 <span class="card-foot">
                   <app-template-icon [template]="template.id" />
                   <span class="card-text">
-                    <span class="card-name">{{ template.name }}</span>
-                    <span class="card-tagline">{{ template.tagline }}</span>
+                    <span class="card-name">{{ template.name | transloco }}</span>
+                    <span class="card-tagline">{{ template.tagline | transloco }}</span>
                   </span>
                 </span>
               </a>
@@ -92,7 +94,7 @@ export const EXAMPLE_MENU_ITEMS: readonly MenuItemConfig[] = [
       </div>
       <div class="column">
         <div class="column-head">
-          <p class="label" [id]="panelId + '-examples'">Examples</p>
+          <p class="label" [id]="panelId + '-examples'">{{ 'nav.examples' | transloco }}</p>
         </div>
         <ul role="list" [attr.aria-labelledby]="panelId + '-examples'">
           @for (item of examples; track item.slug) {

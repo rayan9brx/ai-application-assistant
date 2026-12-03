@@ -1,4 +1,5 @@
 import { NgTemplateOutlet } from '@angular/common';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { Component, ElementRef, HostListener, effect, inject, signal, untracked } from '@angular/core';
 import {
   BuilderContact,
@@ -28,7 +29,7 @@ interface Proposal {
 /** Contact details and the CV sections as an accordion, with entries, bullets and AI rewrites. */
 @Component({
   selector: 'app-content-editor',
-  imports: [NgTemplateOutlet],
+  imports: [NgTemplateOutlet, TranslocoPipe],
   templateUrl: './content-editor.html',
   styleUrls: ['./builder-panels.scss', './content-editor.scss'],
 })
@@ -43,11 +44,11 @@ export class ContentEditor {
   readonly proposals = signal<Record<string, Proposal>>({});
   readonly maxExtraLinks = MAX_EXTRA_LINKS;
   readonly contactFields: { key: ContactField; label: string; type: string; placeholder: string }[] = [
-    { key: 'name', label: 'Full name', type: 'text', placeholder: 'Jonas Weber' },
-    { key: 'email', label: 'Email', type: 'email', placeholder: 'you@example.com' },
-    { key: 'phone', label: 'Phone', type: 'tel', placeholder: '+49 40 5550 1234' },
-    { key: 'location', label: 'Location', type: 'text', placeholder: 'Hamburg, Germany' },
-    { key: 'links', label: 'Links', type: 'text', placeholder: 'linkedin.com/in/…, github.com/…' },
+    { key: 'name', label: 'builder.editor.contact.name', type: 'text', placeholder: 'builder.editor.contactPlaceholders.name' },
+    { key: 'email', label: 'builder.editor.contact.email', type: 'email', placeholder: 'builder.editor.contactPlaceholders.email' },
+    { key: 'phone', label: 'builder.editor.contact.phone', type: 'tel', placeholder: 'builder.editor.contactPlaceholders.phone' },
+    { key: 'location', label: 'builder.editor.contact.location', type: 'text', placeholder: 'builder.editor.contactPlaceholders.location' },
+    { key: 'links', label: 'builder.editor.contact.links', type: 'text', placeholder: 'builder.editor.contactPlaceholders.links' },
   ];
 
   constructor() {
@@ -321,10 +322,10 @@ export class ContentEditor {
         .map((l) => l.replace(/^\s*[-•*–▪●]\s+/, '').trim())
         .filter((l) => l && l.toUpperCase() !== l)
         .join(' ');
-      if (!text || text === line.trim()) this.setProposal(key, { busy: false, error: 'No better version found — this line already reads well.' });
+      if (!text || text === line.trim()) this.setProposal(key, { busy: false, error: 'builder.editor.noBetter' });
       else this.setProposal(key, { busy: false, fix, text });
     } catch (error) {
-      this.setProposal(key, { busy: false, error: CvFlow.message(error, 'The AI rewrite failed. Please try again.') });
+      this.setProposal(key, { busy: false, error: CvFlow.message(error, 'builder.editor.rewriteFailed') });
     }
   }
 

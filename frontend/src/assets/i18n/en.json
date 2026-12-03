@@ -1,0 +1,1855 @@
+{
+  "lang": {
+    "label": "Language"
+  },
+  "langBanner": {
+    "label": "Language",
+    "text": "Diese Seite gibt es auch auf Deutsch →",
+    "close": "Hinweis schließen"
+  },
+  "common": {
+    "skipToContent": "Skip to main content",
+    "soon": "Soon",
+    "new": "New",
+    "viewAll": "View all",
+    "dashboard": "Dashboard",
+    "admin": "Admin",
+    "settings": "Settings",
+    "logIn": "Log in",
+    "logOut": "Log out",
+    "startFree": "Start free",
+    "home": "{{name}} home",
+    "close": "Close",
+    "cancel": "Cancel",
+    "save": "Save",
+    "saving": "Saving…",
+    "delete": "Delete",
+    "back": "Back",
+    "next": "Next",
+    "loading": "Loading…",
+    "retry": "Try again",
+    "or": "or",
+    "free": "Free"
+  },
+  "nav": {
+    "main": "Main navigation",
+    "features": "Features",
+    "whyAts": "Why ATS matters",
+    "pricing": "Pricing",
+    "services": "Services",
+    "templates": "Templates",
+    "cvTemplates": "CV templates",
+    "examples": "Examples",
+    "accountMenu": "Account menu for {{name}}",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu"
+  },
+  "menu": {
+    "columns": {
+      "cv": "CV Tools",
+      "additional": "Additional Tools"
+    },
+    "items": {
+      "ai-cv-builder": {
+        "title": "AI CV Builder",
+        "description": "Smart CV creation"
+      },
+      "ai-cv-agent": {
+        "title": "AI CV Agent",
+        "description": "Our new AI CV experience"
+      },
+      "cv-checker": {
+        "title": "CV Checker",
+        "description": "Get instant feedback"
+      },
+      "cv-keyword-scanner": {
+        "title": "CV Keyword Scanner",
+        "description": "Target your application"
+      },
+      "cv-bullet-point-writer": {
+        "title": "CV Bullet Point Writer",
+        "description": "Stronger CV content"
+      },
+      "cv-summary-generator": {
+        "title": "CV Summary Generator",
+        "description": "Create a CV summary"
+      },
+      "cover-letter-generator": {
+        "title": "Cover Letter Generator",
+        "description": "Personalized cover letters"
+      },
+      "resignation-letter-generator": {
+        "title": "Resignation Letter Generator",
+        "description": "Leave on good terms"
+      },
+      "job-search": {
+        "title": "Job Search",
+        "description": "Discover new opportunities"
+      },
+      "ai-interview": {
+        "title": "AI Interview",
+        "description": "Practice your answers"
+      },
+      "cv-examples": {
+        "title": "CV Examples",
+        "description": "Get inspired by strong CVs"
+      },
+      "cover-letter-examples": {
+        "title": "Cover Letter Examples",
+        "description": "Effective cover letter samples"
+      }
+    }
+  },
+  "cvTemplates": {
+    "classic": {
+      "name": "Classic",
+      "label": "Classic (recommended)",
+      "tagline": "Calibri-style, black and white, one column",
+      "description": "The standard German-style CV: Carlito (Calibri) font, black text, bold headings over a thin rule and dates on the right. Built for applicant tracking systems."
+    },
+    "simple": {
+      "name": "Simple",
+      "tagline": "Clean, classic, single column",
+      "description": "A classic layout with clear black headings. Works for every industry and every applicant tracking system."
+    },
+    "modern": {
+      "name": "Modern",
+      "tagline": "Accent color headings, clear sections",
+      "description": "Your name and section headings in an accent color, with ruled sections that make the CV easy to scan."
+    },
+    "compact": {
+      "name": "Compact",
+      "tagline": "Fits more content on one page",
+      "description": "Tighter margins and spacing, so more experience fits on one page without looking crowded."
+    },
+    "creative": {
+      "name": "Creative",
+      "tagline": "A colored top bar, still ATS-friendly",
+      "description": "A colored bar with your name and contact details. Everything stays real text in one column."
+    },
+    "tags": {
+      "atsFriendly": "ATS-friendly",
+      "onePage": "1 page",
+      "oneToTwoPages": "1–2 pages",
+      "recommended": "Recommended",
+      "classic": "Classic",
+      "accentColor": "Accent color",
+      "dense": "Dense",
+      "colorBar": "Color bar"
+    }
+  },
+  "footer": {
+    "tagline": "Tailor your CV to every job, made for jobs in Germany.",
+    "product": "Product",
+    "resources": "Resources",
+    "company": "Company",
+    "legal": "Legal",
+    "tailorCv": "Tailor your CV",
+    "atsChecker": "ATS CV checker",
+    "cvBuilder": "CV builder",
+    "templates": "Templates",
+    "vsChatgpt": "Rezumo vs ChatGPT",
+    "pricing": "Pricing",
+    "faq": "FAQ",
+    "contact": "Contact",
+    "imprint": "Imprint",
+    "privacy": "Privacy",
+    "terms": "Terms",
+    "madeIn": "Made in Magdeburg",
+    "beta": "Free beta"
+  },
+  "shell": {
+    "app": "App",
+    "dashboardHome": "{{name}} dashboard",
+    "newCv": "New CV",
+    "mainNav": "Main",
+    "usage": "Your usage",
+    "upgrade": "Upgrade",
+    "legal": "Legal",
+    "backToApp": "Back to app",
+    "notifications": "Notifications",
+    "noNotifications": "No notifications yet",
+    "jobPreferences": "Job preferences",
+    "theme": "Theme",
+    "themes": {
+      "light": "Light",
+      "dark": "Dark",
+      "system": "System"
+    },
+    "nav": {
+      "dashboard": "Dashboard",
+      "tailor": "Tailor to job",
+      "documents": "My Documents",
+      "check": "CV Checker",
+      "fixes": "AI Fixes"
+    },
+    "meters": {
+      "cvs": "CVs",
+      "aiUses": "AI uses this month"
+    }
+  },
+  "home": {
+    "hero": {
+      "title": "Get more interviews with a CV made for every job",
+      "lede": "Paste a job ad. Rezumo rewrites your CV to match it, shows your ATS score, and gives you a ready PDF in one minute.",
+      "ctaTailor": "Tailor my CV for free",
+      "ctaCheck": "Check my CV score",
+      "trust": {
+        "0": "Free to start",
+        "1": "No credit card",
+        "2": "Data stored in the EU",
+        "3": "English & German CVs"
+      }
+    },
+    "problem": {
+      "eyebrow": "Why it matters",
+      "title": "Most CVs are filtered out before a human sees them.",
+      "text": "An ATS reads your CV as text. Missing keywords or a messy layout, and you’re out.",
+      "cta": "Check my CV for free"
+    },
+    "features": {
+      "eyebrow": "The whole toolkit",
+      "title": "Everything you need to get the interview.",
+      "side": "Rezumo tailors, scores and fixes your CV for every job.",
+      "tailor": {
+        "num": "01 · Tailor to job",
+        "title": "Tailor your CV to any job.",
+        "desc": "Paste a job ad. Review every change before it’s saved.",
+        "caption": "Example: the match score rises from {{before}} to {{after}} after tailoring, with 3 changes to review.",
+        "jobAd": "Job ad",
+        "jobTitle": "Frontend Developer",
+        "requires": "Requires <b>React</b>, <b>TypeScript</b> and <b>REST APIs</b>",
+        "yourCv": "Your CV",
+        "line1": "Built UIs in <mark>React</mark> and <mark>TypeScript</mark>",
+        "line2": "Connected <mark>REST APIs</mark> to the dashboard",
+        "changes": "3 changes",
+        "accept": "Accept",
+        "reject": "Reject"
+      },
+      "ats": {
+        "num": "02 · ATS score",
+        "title": "Know your score before you apply.",
+        "desc": "See what helps and what hurts your CV.",
+        "caption": "Example: an ATS score of {{score}} with a breakdown for content, format, keywords and impact.",
+        "bars": {
+          "content": "Content",
+          "format": "Format",
+          "keywords": "Keywords",
+          "impact": "Impact"
+        }
+      },
+      "keywords": {
+        "num": "03 · Keywords",
+        "title": "Every keyword the job asks for.",
+        "desc": "Missing keywords, added where they fit.",
+        "caption": "Example: keywords from a job ad found in the CV, with {{count}} still missing."
+      },
+      "rewrite": {
+        "num": "04 · Rewrite",
+        "title": "Weak bullets, rewritten.",
+        "desc": "Clear, specific and measurable.",
+        "caption": "Example: “{{before}}” becomes “{{after}}”.",
+        "before": "Helped with website updates",
+        "after": "Redesigned 12 landing pages in React",
+        "impact": "+ Impact"
+      },
+      "import": {
+        "num": "05 · Import",
+        "title": "Start from your old CV.",
+        "desc": "Upload a PDF or Word file. We fill in the rest.",
+        "caption": "Example: an old CV imported, with contact details, experience, education and skills found.",
+        "file": "old-cv.pdf",
+        "imported": "Imported",
+        "checks": {
+          "0": "Contact details",
+          "1": "Experience",
+          "2": "Education",
+          "3": "Skills"
+        }
+      },
+      "export": {
+        "num": "06 · Export",
+        "title": "A clean, ATS-friendly PDF.",
+        "desc": "Ready to send, no watermark.",
+        "caption": "Example: a CV downloaded as an ATS-friendly PDF.",
+        "file": "cv-frontend.pdf"
+      },
+      "germany": {
+        "num": "07 · Germany",
+        "title": "Made for jobs in Germany.",
+        "desc": "German and English CVs, Werkstudent and internship ready.",
+        "caption": "Example: switch the CV between English and German, with Lebenslauf and Werkstudent options."
+      },
+      "privacy": {
+        "num": "08 · Privacy",
+        "title": "Your data stays in the EU.",
+        "desc": "Delete your account and data in one click.",
+        "caption": "Example: data stored in the EU, with one button to delete everything.",
+        "delete": "Delete everything"
+      },
+      "soon": {
+        "num": "09 · Coming soon",
+        "coverTitle": "Cover letters in seconds",
+        "coverDesc": "A letter written for the job ad, from your CV.",
+        "trackerTitle": "Application tracker",
+        "trackerDesc": "Every application and its CV in one place."
+      },
+      "note": "Examples only. Not real user data."
+    },
+    "how": {
+      "pill": "How it works",
+      "title": "A CV made for every job, in three steps",
+      "step": "Step {{n}}: ",
+      "steps": {
+        "0": {
+          "title": "Upload your CV",
+          "text": "PDF or Word. Get your ATS score in seconds."
+        },
+        "1": {
+          "title": "Paste the job ad",
+          "text": "Paste the text or a link. See your match score and the keywords that matter."
+        },
+        "2": {
+          "title": "Review changes & download",
+          "text": "Accept or reject every change, then download an ATS-friendly PDF."
+        }
+      },
+      "tailorCaption": "Example only: the CV matches the job ad {{match}}% after tailoring.",
+      "jobAd": "Job ad",
+      "example": "Example",
+      "match": "{{match}}% match",
+      "atsFriendly": "ATS-friendly"
+    },
+    "why": {
+      "pill": "Why Rezumo",
+      "title": "Built for job seekers in Germany",
+      "reasons": {
+        "0": {
+          "title": "German CV standards",
+          "text": "Tabular Lebenslauf, German and English, Werkstudent and internship ready."
+        },
+        "1": {
+          "title": "Honest pricing",
+          "text": "No hidden trial that turns into a subscription. Cancel anytime."
+        },
+        "2": {
+          "title": "Privacy first",
+          "text": "Your data stays in the EU. Delete everything with one click."
+        },
+        "3": {
+          "title": "More than ChatGPT",
+          "text": "ATS score, fixes and a ready PDF in one place, no prompts needed."
+        }
+      }
+    },
+    "templates": {
+      "pill": "Templates",
+      "title": "Professional templates that pass ATS",
+      "recommended": "Recommended",
+      "byRole": "CV examples by role",
+      "browseAll": "Browse all examples",
+      "categories": {
+        "software-development": "Software Development",
+        "data-analytics": "Data & Analytics",
+        "working-student": "Working Student (Werkstudent)",
+        "it-support": "IT Support",
+        "design-ux": "Design & UX",
+        "marketing": "Marketing",
+        "sales": "Sales",
+        "finance": "Finance",
+        "hr": "HR",
+        "project-management": "Project Management",
+        "customer-service": "Customer Service",
+        "internship": "Internship"
+      }
+    },
+    "beforeAfter": {
+      "pill": "Before / after",
+      "title": "From a vague duty to a clear result",
+      "text": "Rezumo turns weak bullet points into concrete achievements, using only what you tell it."
+    },
+    "faq": {
+      "label": "FAQ",
+      "title": "Questions, answered.",
+      "unsure": "Still unsure?",
+      "email": "Email us.",
+      "items": {
+        "0": {
+          "question": "What does Rezumo do?",
+          "answer": "You paste a job ad and upload your CV. Rezumo shows your match score, finds missing keywords, and rewrites your CV to fit the job. You review every change and download a clean PDF."
+        },
+        "1": {
+          "question": "Is Rezumo free?",
+          "answer": "Yes. Rezumo is in free beta, and all features are free right now. No credit card needed."
+        },
+        "2": {
+          "question": "Will my CV pass applicant tracking systems?",
+          "answer": "Rezumo uses simple, ATS-friendly layouts and checks for missing keywords, so ATS software can read your CV correctly. No tool can guarantee an interview, but you avoid the most common reasons CVs get filtered out."
+        },
+        "3": {
+          "question": "Does the AI make things up?",
+          "answer": "No. Rezumo only rewrites what’s already in your CV. It never adds jobs, skills or numbers you didn’t give it, and you accept or reject every change."
+        },
+        "4": {
+          "question": "How is it different from ChatGPT?",
+          "answer": "ChatGPT gives you text. Rezumo gives you an ATS score, keyword matching, a change-by-change review and a ready PDF in one place, with no prompts to write."
+        },
+        "5": {
+          "question": "Does it work for German CVs?",
+          "answer": "Yes. Rezumo supports German and English CVs, including the tabular Lebenslauf, Werkstudent and internship applications."
+        },
+        "6": {
+          "question": "Is my data private?",
+          "answer": "Your data is stored in the EU. To generate results, your CV text is processed by our AI provider (Anthropic). You can delete your account and all your data at any time."
+        },
+        "7": {
+          "question": "Can I download a PDF or Word file?",
+          "answer": "You can download an ATS-friendly PDF. Word export is coming soon."
+        }
+      }
+    },
+    "finalCta": {
+      "title": "Your next interview starts with a better CV.",
+      "sub": "Tailor your CV to every job in about a minute. Free during beta.",
+      "tailor": "Tailor my CV for free",
+      "pricing": "See pricing",
+      "jobMatch": "Job match",
+      "strong": "Strong",
+      "keywordsMatched": "Keywords matched",
+      "job": "Northwind Labs · Frontend Developer",
+      "example": "Example"
+    },
+    "heroVisual": {
+      "caption": "Example only: after tailoring to a job ad, the CV's ATS score rises from {{from}} to {{to}} and the keywords React, Scrum and CI/CD are added.",
+      "jobAd": "Job ad",
+      "bring": "What you bring",
+      "req1": "3+ years with <b>React</b>",
+      "req2": "Experience in <b>Scrum</b> teams",
+      "req3": "<b>CI/CD</b> pipelines",
+      "req4": "Good English, German a plus",
+      "skills": "Skills"
+    },
+    "atsMock": {
+      "caption": "Example only: the ATS score rises from {{from}}% to {{to}}% once the missing keywords are added.",
+      "title": "ATS score",
+      "example": "Example",
+      "ready": "Ready to apply",
+      "missing": "Keywords missing",
+      "group": "Keywords from the job description"
+    },
+    "rewriteMock": {
+      "head": "Experience · one bullet point",
+      "example": "Example",
+      "before": "Before",
+      "beforeSr": "Before: ",
+      "afterSr": "After: ",
+      "tag": "AI rewrite",
+      "beforeText": "Responsible for website updates",
+      "afterText": "Redesigned 12 landing pages in React, improving load time by 40%"
+    },
+    "sample": {
+      "job": "Frontend Developer (m/w/d)",
+      "file": "CV_Frontend.pdf"
+    }
+  },
+  "ats": {
+    "tab": "Applicant Tracking System",
+    "example": "Example",
+    "platforms": "Common ATS platforms",
+    "platformsCaption": "Works with CVs sent to common ATS platforms. Logos are trademarks of their owners. Rezumo is not affiliated with them.",
+    "caption": "Example only: a fictional CV and a sample ATS result, not your result.",
+    "filtered": "Filtered out by ATS",
+    "exampleCv": "Example CV",
+    "submitted": "Submitted",
+    "passed": "Passed",
+    "failed": "Failed",
+    "matchTitle": "Qualification Match",
+    "matchSub": "Against the job description",
+    "parsedFields": "Parsed Fields",
+    "skillsMatched": "Hard Skills Matched",
+    "missing": "Job Requirements Missing",
+    "problem": "Problem: ",
+    "fields": {
+      "name": "Name",
+      "contact": "Contact Info",
+      "experience": "Experience",
+      "skills": "Skills"
+    },
+    "values": {
+      "detected": "Detected",
+      "positions": "3 positions detected",
+      "bodyText": "Parsed as body text"
+    }
+  },
+  "title": {
+    "home": "Rezumo — Your application workspace",
+    "check": "CV Checker — Rezumo",
+    "tailor": "Tailor your CV to a job — Rezumo",
+    "pricing": "Pricing — Rezumo",
+    "templates": "ATS-friendly CV templates — Rezumo",
+    "examples": "CV examples — Rezumo",
+    "coverLetterExamples": "Cover Letter Examples — Rezumo",
+    "tools": "All tools — Rezumo",
+    "tool": "{{name}} — Rezumo",
+    "tailorGuide": "Tailor your CV to a job description — Rezumo",
+    "atsGuide": "Free ATS CV checker — Rezumo",
+    "vsChatgpt": "Rezumo vs ChatGPT for your CV — Rezumo",
+    "login": "Log in — Rezumo",
+    "signup": "Create your account — Rezumo",
+    "resetPassword": "Reset your password — Rezumo",
+    "imprint": "Imprint (Impressum) — Rezumo",
+    "privacy": "Privacy Policy (Datenschutzerklärung) — Rezumo",
+    "terms": "Terms of Service (AGB) — Rezumo",
+    "dashboard": "Dashboard — Rezumo",
+    "documents": "My Documents — Rezumo",
+    "builder": "CV Builder — Rezumo",
+    "builderNamed": "{{title}} — CV Builder — Rezumo",
+    "coverLetters": "Cover letters — Rezumo",
+    "settings": "Settings — Rezumo",
+    "admin": "Admin — Rezumo"
+  },
+  "seo": {
+    "home": "Rezumo is an AI CV builder for job seekers in Germany. Tailor your CV to any job ad, check it for ATS compatibility and export an ATS-friendly PDF. Free to start.",
+    "pricing": "Rezumo pricing: start free with one CV, an AI CV score and PDF download. Pro adds unlimited AI rewrites and CV tailoring; Lifetime is a one-time payment.",
+    "templates": "ATS-friendly CV templates, including the tabular German Lebenslauf layout. Pick a template, fill it in and export a PDF that applicant tracking systems can read.",
+    "examples": "CV examples that show how a clear, ATS-friendly CV is structured, for jobs in Germany and beyond.",
+    "tools": "All Rezumo tools for your job application: CV Checker, keyword scanner, CV tailoring and more.",
+    "tailorGuide": "Tailor your CV to a job description with AI: paste the job ad, see your match score and missing keywords, and accept or reject every suggested change.",
+    "atsGuide": "Free ATS CV checker: find out how an applicant tracking system reads your CV, get a score and a list of fixes before you apply.",
+    "vsChatgpt": "Rezumo vs ChatGPT for your CV: a factual comparison of what each tool does, from ATS checks and tailoring to templates, PDF export and where data is stored.",
+    "werkstudent": "Lebenslauf für Werkstudentenjobs: Aufbau, was hineingehört und wie du ihn an die Stellenanzeige anpasst, mit ATS-freundlicher PDF-Vorlage.",
+    "imprint": "Imprint (Impressum) of Rezumo: the provider and contact details required by German law.",
+    "privacy": "Privacy policy (Datenschutzerklärung) of Rezumo: what data we process, why, where it is stored and your rights under the GDPR.",
+    "terms": "Terms of Service (AGB) of Rezumo."
+  },
+  "pricing": {
+    "eyebrow": "Pricing",
+    "titleA": "Simple pricing.",
+    "titleB": "No surprises.",
+    "lede": "Start for free and upgrade when you're ready to apply seriously. Cancel anytime.",
+    "plansLabel": "Plans",
+    "compare": "Compare plans",
+    "faqTitle": "Frequently asked questions",
+    "ctaTitle": "Your next interview starts with a better CV",
+    "cta": "Build my CV for free",
+    "billing": {
+      "label": "Billing period",
+      "monthly": "Monthly",
+      "yearly": "Yearly",
+      "save": "Save {{n}}%"
+    },
+    "card": {
+      "features": "{{name}} features",
+      "freeNote": "Free forever, no credit card",
+      "oneTime": "one-time",
+      "onceNote": "Pay once, no subscription",
+      "perMonth": "/month",
+      "billedYearly": "Billed {{total}} per year",
+      "billedMonthly": "Billed monthly"
+    },
+    "table": {
+      "caption": "Feature comparison of all plans",
+      "feature": "Feature",
+      "included": "Included",
+      "notIncluded": "Not included"
+    },
+    "plans": {
+      "free": {
+        "name": "Free",
+        "tagline": "For trying it out",
+        "features": {
+          "0": "1 CV",
+          "1": "AI CV score",
+          "2": "3 AI bullet point rewrites",
+          "3": "Basic templates",
+          "4": "PDF download"
+        },
+        "cta": "Get started"
+      },
+      "pro": {
+        "name": "Pro",
+        "tagline": "For active job seekers",
+        "features": {
+          "0": "Unlimited CVs",
+          "1": "Unlimited AI rewrites & summaries",
+          "2": "ATS keyword scanner",
+          "3": "Tailor CV to any job description",
+          "4": "Cover letter generator",
+          "5": "All premium templates",
+          "6": "PDF & DOCX export"
+        },
+        "highlight": "Most popular",
+        "cta": "Start Pro"
+      },
+      "lifetime": {
+        "name": "Lifetime",
+        "tagline": "Pay once, use forever",
+        "features": {
+          "0": "Everything in Pro",
+          "1": "All future features",
+          "2": "Priority support"
+        },
+        "cta": "Get lifetime access"
+      }
+    },
+    "rows": {
+      "cvs": "CVs",
+      "score": "AI CV score",
+      "rewrites": "AI bullet point rewrites",
+      "summaries": "AI summaries",
+      "scanner": "ATS keyword scanner",
+      "tailor": "Tailor CV to a job description",
+      "coverLetter": "Cover letter generator",
+      "templates": "Templates",
+      "pdf": "PDF download",
+      "docx": "DOCX export",
+      "support": "Priority support",
+      "billing": "Billing"
+    },
+    "values": {
+      "unlimited": "Unlimited",
+      "basic": "Basic",
+      "allPremium": "All premium",
+      "free": "Free",
+      "monthlyOrYearly": "Monthly or yearly",
+      "oneTime": "One-time"
+    },
+    "faq": {
+      "0": {
+        "question": "Can I really use it for free?",
+        "answer": "Yes. The Free plan costs nothing and needs no credit card. It includes one CV, an AI CV score, three AI bullet point rewrites, basic templates and PDF download. Upgrade only if you need more."
+      },
+      "1": {
+        "question": "Can I cancel anytime?",
+        "answer": "Yes. Pro is billed monthly or yearly and you can cancel whenever you like. You keep Pro until the end of the period you already paid for. Lifetime is a single payment, so there is nothing to cancel."
+      },
+      "2": {
+        "question": "Is my data safe?",
+        "answer": "We are building Rezumo to follow the GDPR (DSGVO). When you check your CV, it is sent over an encrypted connection to our server to read the text, and to our AI provider (Anthropic) for the analysis. Without an account, your CV is never stored: your progress stays in your browser on this device. If you save CVs to your account, they are stored securely in the EU and you can delete them, or your whole account, anytime in Settings. We never sell your data."
+      },
+      "3": {
+        "question": "Will my CV pass ATS systems?",
+        "answer": "No tool can guarantee that, because every company configures its ATS differently. Rezumo helps you avoid the common problems, like layouts the ATS cannot read and missing keywords from the job description, so your CV has a much better chance."
+      },
+      "4": {
+        "question": "What's the difference between Pro and Lifetime?",
+        "answer": "Both include every Pro feature. Pro is a subscription you can cancel anytime. Lifetime is a one-time payment that also includes all future features and priority support."
+      },
+      "5": {
+        "question": "Do you offer student discounts?",
+        "answer": "We would like to help students. Contact details for discount requests will be added here soon."
+      }
+    }
+  },
+  "templatesPage": {
+    "eyebrow": "CV Templates",
+    "title": "Discover the best ATS CV templates",
+    "lede": "Every template is built to pass applicant tracking systems: one column of real text with standard headings. Pick a style, make it yours and start in minutes.",
+    "types": "Template types",
+    "customizeAll": "Customize all previews",
+    "customize": "Customize",
+    "accent": "Accent color",
+    "font": "Font",
+    "dividers": "Dividers",
+    "indent": "Indent",
+    "previous": "Previous {{name}} variant",
+    "next": "Next {{name}} variant",
+    "creatingPdf": "Creating PDF…",
+    "downloadPdf": "Download PDF",
+    "pdfError": "The PDF couldn’t be created. Please try again.",
+    "whatYouGet": "What you get",
+    "faqTitle": "Questions about ATS CV templates",
+    "colors": {
+      "indigo": "Indigo",
+      "navy": "Navy",
+      "teal": "Teal",
+      "red": "Red",
+      "amber": "Amber",
+      "charcoal": "Charcoal"
+    },
+    "fonts": {
+      "sans": "Modern sans",
+      "serif": "Classic serif",
+      "arial": "Arial"
+    },
+    "sections": {
+      "classic": {
+        "pill": "Our recommendation",
+        "headline": "Classic CV template",
+        "text": "The standard German-style CV in a Calibri-compatible font: black text, bold headings over a thin rule, dates on the right and small icons in the contact line. Clear for recruiters and every applicant tracking system.",
+        "variants": {
+          "standard": {
+            "name": "Classic",
+            "description": "Fixed black-and-white design; color and font options don’t change it."
+          }
+        }
+      },
+      "simple": {
+        "pill": "Recruiter favorites",
+        "headline": "Simple CV templates",
+        "text": "Classic single-column layouts that recruiters read in seconds. The safe choice for every industry and every applicant tracking system.",
+        "variants": {
+          "classic": {
+            "name": "Classic",
+            "description": "Clear headings over a thin rule: the timeless standard."
+          },
+          "centered": {
+            "name": "Centered",
+            "description": "Name and contact details centered for a formal first impression."
+          },
+          "minimal": {
+            "name": "Minimal",
+            "description": "No rules and more air, so nothing distracts from your content."
+          }
+        }
+      },
+      "modern": {
+        "pill": "Tech & startup ready",
+        "headline": "Modern CV templates",
+        "text": "Accent-colored headings and clearly separated sections that make your CV easy to scan. Made for tech, product and startup roles.",
+        "variants": {
+          "accent": {
+            "name": "Accent rule",
+            "description": "Colored headings over a matching rule."
+          },
+          "tinted": {
+            "name": "Tinted headings",
+            "description": "Headings on a soft tint of your accent color."
+          },
+          "bold": {
+            "name": "Bold header",
+            "description": "A larger name with a strong accent line under your header."
+          }
+        }
+      },
+      "compact": {
+        "pill": "High-density layouts",
+        "headline": "Compact CV templates",
+        "text": "Tight margins and spacing fit more experience on one page without looking crowded. Ideal for long careers and many projects.",
+        "variants": {
+          "dense": {
+            "name": "Dense",
+            "description": "The most content per page, with thin dividers."
+          },
+          "boxed": {
+            "name": "Boxed headings",
+            "description": "Headings on a light band, for quick scanning."
+          }
+        }
+      },
+      "creative": {
+        "pill": "For design & marketing",
+        "headline": "Creative CV templates",
+        "text": "A bold colored bar with your name, while everything below stays one column of real text that applicant tracking systems can read.",
+        "variants": {
+          "bar": {
+            "name": "Color bar",
+            "description": "Your name in a full-width bar of your accent color."
+          },
+          "deep": {
+            "name": "Deep bar",
+            "description": "A darker bar for a confident, premium look."
+          },
+          "strip": {
+            "name": "Thin strip",
+            "description": "A slim color strip, with your name below in your accent color."
+          }
+        }
+      }
+    },
+    "features": {
+      "ats": {
+        "title": "ATS-friendly formats",
+        "text": "One column of real text with standard headings, so every line gets read."
+      },
+      "pdf": {
+        "title": "PDF download",
+        "text": "Download a clean, text-based PDF that looks the same everywhere."
+      },
+      "ai": {
+        "title": "AI-written bullet points",
+        "text": "Turn vague duties into results-focused bullet points in one click."
+      }
+    },
+    "faq": {
+      "0": {
+        "q": "What makes a CV template ATS-friendly?",
+        "a": "Applicant tracking systems read your CV as plain text. ATS-friendly templates use one column, real (selectable) text, standard section headings like “Experience” and “Education”, and no tables, text boxes or images for content. All our templates follow these rules."
+      },
+      "1": {
+        "q": "Do colors and fonts hurt my ATS score?",
+        "a": "No. An ATS ignores colors and reads common fonts without problems. What matters is the structure: text the system can extract in the right order. Color bars and accent headings are fine as long as the content stays real text."
+      },
+      "2": {
+        "q": "Should my CV be one or two pages?",
+        "a": "For students and up to about five years of experience, one page is best. With more experience, two pages are fine. The Compact template helps you fit more on one page without making it hard to read."
+      },
+      "3": {
+        "q": "Can I switch templates later?",
+        "a": "Yes. Your content is saved separately from the design, so you can switch templates in the CV Checker at any time before you download your PDF."
+      }
+    }
+  },
+  "examples": {
+    "eyebrow": "Examples",
+    "title": "CV examples that get interviews",
+    "lede": "Three strong CVs for jobs in Germany, each in one of our templates. The people are fictional; the structure is what recruiters and applicant tracking systems look for.",
+    "template": "{{name}} template",
+    "why": "Why it works",
+    "use": "Use this example",
+    "items": {
+      "frontend-developer": {
+        "role": "Frontend Developer",
+        "city": "Berlin",
+        "why": {
+          "0": "Every bullet starts with a verb and ends with a result, often a number.",
+          "1": "The skills match the words in typical Berlin frontend job ads (React, TypeScript, testing).",
+          "2": "Links to GitHub and a portfolio let recruiters see real work."
+        }
+      },
+      "data-analyst": {
+        "role": "Data Analyst",
+        "city": "Munich",
+        "why": {
+          "0": "The summary says in one sentence what the candidate does and for whom.",
+          "1": "Results are measurable: saved hours, higher accuracy, faster reports.",
+          "2": "A plain, classic layout lets the tools and numbers stand out."
+        }
+      },
+      "it-working-student": {
+        "role": "IT Working Student (Werkstudent)",
+        "city": "Stuttgart",
+        "why": {
+          "0": "Little work experience, so projects and studies get real space.",
+          "1": "The availability (20 hours a week) answers the first question a recruiter asks.",
+          "2": "The compact layout keeps studies, jobs and projects on one page."
+        }
+      }
+    }
+  },
+  "toolsPage": {
+    "title": "All tools",
+    "lede": "Everything Rezumo offers for your CV and job search."
+  },
+  "comingSoon": {
+    "badge": "Coming soon",
+    "title": "This tool",
+    "heading": "{{name}} is on its way",
+    "text": "We're still building this tool. In the meantime, you can check and improve your CV with the CV Checker.",
+    "check": "Check my CV",
+    "allTools": "See all tools",
+    "coverLetterExamples": {
+      "title": "Cover Letter Examples",
+      "description": "Effective cover letter samples"
+    }
+  },
+  "legal": {
+    "imprint": "Imprint (Impressum)",
+    "privacy": "Privacy Policy (Datenschutzerklärung)",
+    "terms": "Terms of Service (AGB)",
+    "eyebrow": "Legal",
+    "hero": "Terms & Privacy",
+    "pagesLabel": "Legal pages",
+    "contents": "Contents",
+    "onThisPage": "On this page",
+    "verdict": "Needs improvement",
+    "ctaText": "Build a CV tailored to your dream job in minutes",
+    "cta": "Try it free",
+    "note": "In case of discrepancies, the German version prevails.",
+    "error": "The text couldn’t be loaded. Please reload the page.",
+    "pages": {
+      "terms": {
+        "label": "Terms of Use",
+        "short": "Terms"
+      },
+      "privacy": {
+        "label": "Privacy Policy",
+        "short": "Privacy"
+      },
+      "imprint": {
+        "label": "Imprint",
+        "short": "Imprint"
+      }
+    }
+  },
+  "auth": {
+    "email": "Your email",
+    "emailShort": "Email",
+    "password": "Your password",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "or": "OR",
+    "google": "Continue with Google",
+    "googleBusy": "Redirecting to Google…",
+    "minChars": "At least {{n}} characters",
+    "minCharsDot": "At least {{n}} characters.",
+    "login": {
+      "title": "Welcome back",
+      "subtitle": "Your saved CVs and scores are waiting.",
+      "returnNote": "Log in to score your CV",
+      "forgot": "Forgot password?",
+      "busy": "Logging in…",
+      "submit": "Log in",
+      "newHere": "New here?",
+      "create": "Create a free account"
+    },
+    "signup": {
+      "title": "Create your Rezumo account",
+      "subtitle": "Free forever. No credit card required.",
+      "returnNote": "Create a free account to score your CV",
+      "confirmSent": "Check your inbox: we sent a confirmation link to {{email}}. Open it on this device to finish signing up.",
+      "busy": "Creating account…",
+      "submit": "Create free account",
+      "agreeA": "By signing up you agree to our",
+      "terms": "Terms",
+      "and": "and",
+      "privacy": "Privacy Policy",
+      "haveAccount": "Already have an account?",
+      "login": "Log in"
+    },
+    "reset": {
+      "newTitle": "Choose a new password",
+      "newLede": "Set a new password for {{email}}.",
+      "newPassword": "New password",
+      "saving": "Saving…",
+      "save": "Save new password",
+      "title": "Reset your password",
+      "lede": "Enter your account’s email and we’ll send you a link to set a new password.",
+      "sent": "If an account exists for {{email}}, a reset link is on its way. Check your inbox.",
+      "sending": "Sending…",
+      "send": "Send reset link",
+      "back": "Back to log in"
+    },
+    "errors": {
+      "missing": "Enter your email and password.",
+      "loginFailed": "Logging in failed. Please try again.",
+      "googleLoginFailed": "Logging in with Google failed. Please try again.",
+      "invalidEmail": "Enter a valid email address.",
+      "shortPassword": "Use a password of at least {{n}} characters.",
+      "signupFailed": "Signing up failed. Please try again.",
+      "googleSignupFailed": "Signing up with Google failed. Please try again.",
+      "sendFailed": "We couldn’t send the link. Please try again.",
+      "saveFailed": "Saving your new password failed. Please try again.",
+      "network": "We can’t reach the sign-in service. Try again.",
+      "invalidCredentials": "The email or password is wrong.",
+      "alreadyRegistered": "An account with this email already exists. Log in instead.",
+      "notConfirmed": "Please confirm your email first: open the link we sent you."
+    },
+    "preview": {
+      "nav": {
+        "dashboard": "Dashboard",
+        "check": "CV Checker",
+        "fixes": "AI Fixes",
+        "tailor": "Tailor to Job"
+      },
+      "myCvs": "My CVs",
+      "sub": "4 CVs · last edited today",
+      "newCv": "Create new CV",
+      "cvs": {
+        "frontend": "Frontend Developer",
+        "werkstudent": "Werkstudent IT",
+        "data": "Data Analyst",
+        "internship": "Internship 2025"
+      },
+      "edited": {
+        "today": "Today",
+        "twoDays": "2 days ago",
+        "lastWeek": "Last week",
+        "threeWeeks": "3 weeks ago"
+      },
+      "keywords": "AI Keyword Matching",
+      "score": "Score"
+    }
+  },
+  "errors": {
+    "offline": "We can’t reach the server. Check your connection and try again.",
+    "fileTooLarge": "Your file must be 5 MB or smaller.",
+    "unreadable": "We couldn’t read this file. Try another one or paste your CV text.",
+    "pdfFailed": "The PDF couldn’t be created. Please try again.",
+    "tailorFailed": "Tailoring failed. Please try again.",
+    "scoreFailed": "Scoring failed. Please try again.",
+    "templateNotSaved": "Your template choice couldn’t be saved.",
+    "saveFailed": "Saving failed. Please try again.",
+    "notPdfOrWord": "“{{name}}” isn’t a PDF or Word (.docx) file.",
+    "over5mb": "“{{name}}” is larger than 5 MB."
+  },
+  "scoreLabels": {
+    "Needs improvement": "Needs improvement",
+    "Good": "Good",
+    "Excellent": "Excellent"
+  },
+  "time": {
+    "justNow": "just now"
+  },
+  "dashboard": {
+    "welcome": "Welcome back 👋",
+    "welcomeName": "Welcome back, {{name}} 👋",
+    "tailorTitle": "Applying for a job?",
+    "tailorText": "Paste the ad and get a tailored CV, with your match score and every change to review.",
+    "tailorGo": "Tailor my CV",
+    "checkTitle": "CV Checker",
+    "checkText": "Get your ATS score in seconds",
+    "newTitle": "Create new CV",
+    "newText": "Build a CV from scratch or upload one",
+    "yourCvs": "Your CVs",
+    "newCv": "+ New CV",
+    "sortBy": "Sort by",
+    "sort": {
+      "edited": "Last edited",
+      "created": "Created",
+      "score": "Score"
+    },
+    "view": "View",
+    "grid": "Grid view",
+    "list": "List view",
+    "uploadText": "Click to upload a CV or drop a file here",
+    "uploadHint": "PDF or Word (.docx), up to 5 MB",
+    "loading": "Loading your CVs…",
+    "first": "Upload your first CV to get your score",
+    "open": "Open {{title}}",
+    "noText": "No text yet",
+    "edited": "edited {{ago}}",
+    "lastScore": "Last score {{score}}",
+    "notScored": "Not scored",
+    "cols": {
+      "name": "Name",
+      "score": "Score",
+      "edited": "Last edited",
+      "created": "Created",
+      "actions": "Actions"
+    },
+    "actionsFor": "Actions for {{title}}",
+    "menu": {
+      "open": "Open",
+      "rename": "Rename",
+      "duplicate": "Duplicate",
+      "history": "Score history",
+      "delete": "Delete"
+    },
+    "renameTitle": "Rename CV",
+    "newName": "New name",
+    "deleteTitle": "Delete “{{title}}”?",
+    "deleteText": "This deletes the CV and its score history. It can’t be undone.",
+    "deleting": "Deleting…",
+    "historyTitle": "Score history",
+    "historyLoading": "Loading history…",
+    "historyEmpty": "No scores saved yet. Open the CV and score it.",
+    "historyList": "Score history, newest first",
+    "errors": {
+      "load": "Your CVs couldn’t be loaded. Please refresh.",
+      "duplicate": "This CV couldn’t be duplicated.",
+      "rename": "This CV couldn’t be renamed.",
+      "delete": "This CV couldn’t be deleted.",
+      "history": "The score history couldn’t be loaded."
+    },
+    "line": {
+      "fallback": "Let’s get your CV ready for your next role.",
+      "roles": "Let’s get your CV ready for {{roles}} roles{{where}}.",
+      "anyRoles": "Let’s get your CV ready for roles{{where}}.",
+      "more": "{{list}} and more",
+      "and": "and",
+      "or": "or",
+      "in": " in {{places}}",
+      "inOrRemote": " in {{places}} or remote",
+      "remote": " you can do remotely",
+      "cv_quality": "Let’s find out how good your CV really is.",
+      "ats": "Let’s get your CV past ATS filters.",
+      "tailor": "Let’s tailor your CV to the job you want.",
+      "job_search": "Let’s get your CV ready for your job search."
+    }
+  },
+  "documents": {
+    "title": "My Documents",
+    "search": "Search documents",
+    "sortName": "Name",
+    "cvs": "CVs",
+    "newCv": "New CV",
+    "newCvText": "Start from an empty CV",
+    "tailoredFor": "Tailored for {{name}}",
+    "aJob": "a job",
+    "match": "{{score}}% match",
+    "downloadPdf": "Download PDF",
+    "noMatch": "No CVs match “{{query}}”.",
+    "coverLetters": "Cover letters",
+    "noLetters": "No cover letters yet"
+  },
+  "check": {
+    "badge": "CV Checker",
+    "reportTitle": "Your CV report",
+    "rescoring": "Re-scoring…",
+    "rescore": "Re-score",
+    "creatingPdf": "Creating PDF…",
+    "downloadPdf": "Download PDF",
+    "downloadPdfNamed": "Download PDF ({{name}})",
+    "saving": "Saving…",
+    "saveChanges": "Save changes",
+    "opening": "Opening…",
+    "editInBuilder": "Edit in CV Builder",
+    "tailorToJob": "Tailor to a job ✨",
+    "startOver": "Start over",
+    "savingAccount": "Saving to your account…",
+    "savedAccount": "Saved to your account. New scores are added to its history.",
+    "goDashboard": "Go to dashboard",
+    "stale": "You changed your CV. Re-score to see your new score.",
+    "fixIssues": "Fix these issues",
+    "noIssues": "No issues found. Nice work.",
+    "cvText": "Your CV text",
+    "cvTextHint": "Edit anything here. Accepted fixes appear in this text, and the PDF is made from it.",
+    "chars": "{{n}} / 30,000 characters",
+    "designTitle": "Template and preview",
+    "designHint": "Pick a template for your PDF. Every template is ATS-friendly: one column of real text with standard headings.",
+    "title": "How strong is your CV?",
+    "lede": "Get your ATS score and see exactly what to fix, in under a minute.",
+    "youAsked": "You asked: “{{text}}”",
+    "hint": {
+      "tailor": "To match your CV to a job, use “Tailor your CV to it” below.",
+      "fix": "You don’t have a saved CV yet. Upload one and we’ll show you what to fix.",
+      "score": "Upload your CV to get your ATS score.",
+      "default": "Start with your score: upload your CV and we’ll show you exactly what to improve."
+    },
+    "removeFile": "Remove file",
+    "drop": "Drop your CV here",
+    "dropSub": "or click to upload · PDF or Word, up to 5 MB",
+    "usePaste": "or paste text instead",
+    "yourCv": "Your CV",
+    "pastePlaceholder": "Paste the full text of your CV",
+    "pasteMore": "Paste at least a few lines of your CV.",
+    "useFile": "or upload a file instead",
+    "tailorLink": "Applying for a specific job? Tailor your CV to it →",
+    "tryAgain": "Try again",
+    "scoreMyCv": "Score my CV ✨",
+    "privacy": "Stored securely in the EU · delete anytime in Settings",
+    "benefits": "What you'll get",
+    "benefit": {
+      "score": "ATS score",
+      "keywords": "Missing keywords",
+      "fixes": "AI fixes"
+    },
+    "savedTitle": "Or check a saved CV",
+    "templateNote": "Template: <strong>{{name}}</strong>. You can change it after scoring.",
+    "seeTemplates": "See all templates",
+    "working": "This usually takes 20–40 seconds. Keep this tab open.",
+    "steps": {
+      "reading": "Reading your CV…",
+      "ats": "Checking ATS compatibility…",
+      "wins": "Looking for quick wins…",
+      "writing": "Writing your suggestions…"
+    },
+    "errors": {
+      "open": "We couldn’t open this CV. Please try again.",
+      "fix": "The AI fix failed. Please try again.",
+      "changed": "This text has changed in your CV. Copy the suggestion and paste it in yourself.",
+      "copy": "Copy failed. Select the text and copy it yourself."
+    },
+    "report": {
+      "title": "Your CV score",
+      "overall": "Overall score {{n}} out of 100: ",
+      "since": "{{d}} since your last score",
+      "same": "Same as your last score",
+      "categories": "Category scores",
+      "outOf": ": {{n}} out of 100",
+      "jobMatch": "Job match",
+      "matched": "Matched keywords",
+      "missing": "Missing keywords",
+      "found": "What the ATS found",
+      "detected": "Detected",
+      "notFound": "Not found",
+      "cat": {
+        "content": "Content",
+        "format": "Format",
+        "optimization": "Optimization",
+        "bestPractices": "Best Practices",
+        "applicationReady": "Application Ready"
+      },
+      "field": {
+        "name": "Name",
+        "contact": "Contact Info",
+        "experience": "Experience",
+        "education": "Education",
+        "skills": "Skills"
+      }
+    },
+    "issue": {
+      "severity": {
+        "high": "high",
+        "medium": "medium",
+        "low": "low"
+      },
+      "priority": " priority",
+      "fixed": "Fixed",
+      "skipped": "Skipped",
+      "writing": "Writing a fix…",
+      "fixAi": "Fix with AI",
+      "suggestion": "AI suggestion",
+      "current": "Current",
+      "suggested": "Suggested",
+      "brackets": "Replace the [bracketed] parts with your real numbers before you send your CV.",
+      "accept": "Accept",
+      "copied": "Copied",
+      "copy": "Copy suggestion",
+      "reject": "Reject",
+      "noMatch": "We couldn’t match this to the exact text in your CV, so copy it in yourself."
+    },
+    "tailor": {
+      "empty": "Your CV already fits this job well; we didn’t find lines worth rewriting.",
+      "applied": "Applied",
+      "rejected": "Rejected",
+      "missing": "This line changed in your CV, so it wasn’t applied.",
+      "notes": "Check these yourself"
+    }
+  },
+  "tailor": {
+    "progress": "Progress",
+    "steps": {
+      "job": "Job ad",
+      "review": "Review",
+      "done": "Done"
+    },
+    "working": "Tailoring your CV…",
+    "work": {
+      "reading": "Reading the job ad",
+      "matching": "Matching your skills",
+      "rewriting": "Rewriting your CV"
+    },
+    "stateDone": "(done)",
+    "stateCurrent": "(in progress)",
+    "workingNote": "About a minute. We only rephrase, reorder and emphasize what’s really in your CV.",
+    "title": "Tailor your CV to a job",
+    "lede": "Paste a job ad. We match your CV to it in about a minute.",
+    "jobAd": "Job ad",
+    "howAdd": "How to add the job ad",
+    "pasteText": "Paste text",
+    "pasteLink": "Paste link",
+    "linkLabel": "Link to the job ad",
+    "linkPlaceholder": "https://company.com/jobs/frontend-developer",
+    "reading": "Reading…",
+    "loadAd": "Load ad",
+    "linkHint": "Works with most job boards and career pages. If a site blocks us, paste the text instead.",
+    "textLabel": "Job ad text",
+    "textPlaceholder": "Paste the whole job ad here: job title, company, responsibilities and requirements.\n\nThe more you paste, the better we can match your CV.",
+    "detectedLabel": "Detected from the ad",
+    "detected": "Detected",
+    "company": "Company",
+    "jobTitle": "Job title",
+    "editChip": "{{label}}: {{value}}. Edit",
+    "using": "Using CV:",
+    "noCv": "No CV yet.",
+    "choose": "Choose a CV",
+    "uploaded": "Uploaded from device",
+    "edited": "edited {{ago}}",
+    "tailoredFor": " · tailored for {{name}}",
+    "aJob": "a job",
+    "uploadNew": "Upload new",
+    "go": "Tailor my CV ✨",
+    "usedAll": "You’ve used all AI uses this month.",
+    "upgrade": "Upgrade for unlimited tailoring",
+    "unchanged": "Your original CV stays unchanged.",
+    "usesLeft": " · Uses 1 AI use, {{n}} left this month",
+    "blocked": {
+      "paste": "Paste a job ad to continue",
+      "more": "Paste a bit more of the job ad to continue",
+      "cv": "Choose or upload a CV to continue"
+    },
+    "reviewTitle": "Review your tailored CV",
+    "jobMatch": "Job match",
+    "matchBefore": "Match before: {{n}}%",
+    "matchAfter": "Match after: {{n}}%",
+    "before": "Before",
+    "after": "After",
+    "added": "+{{n}} keywords added",
+    "addedOne": "+1 keyword added",
+    "acceptToAdd": "Accept changes to add job keywords",
+    "keywordsAdded": "Keywords added",
+    "stillMissing": "Still missing",
+    "onlyIfTrue": "· add only if true",
+    "keywordsMissing": "Keywords still missing",
+    "changes": "Changes",
+    "acceptedOf": "{{a}} of {{n}} accepted",
+    "acceptAll": "Accept all",
+    "beforeSr": "Before: ",
+    "afterSr": "After: ",
+    "conflict": "This line was already changed by another accepted change.",
+    "accepted": "Accepted ✓",
+    "accept": "Accept",
+    "rejected": "Rejected",
+    "reject": "Reject",
+    "noChanges": "No changes needed. Your CV already fits this job well.",
+    "notes": "Notes",
+    "preview": "Live preview of the tailored CV",
+    "back": "← Back",
+    "savesAs": "Saves as",
+    "saving": "Saving…",
+    "saveNew": "Save as new CV",
+    "readyTitle": "Your tailored CV is ready",
+    "savedIn": "Saved in My Documents · estimated job match {{n}}%",
+    "preparing": "Preparing…",
+    "download": "Download PDF",
+    "openBuilder": "Open in builder",
+    "another": "Tailor for another job",
+    "groups": {
+      "title": "Target title",
+      "summary": "Summary",
+      "bullets": "Bullet points",
+      "skills": "Skills order"
+    },
+    "titleNamed": "CV – {{name}}",
+    "titleDefault": "CV – Tailored",
+    "loadedLink": "Loaded from the link. Check that the text is the job ad.",
+    "errors": {
+      "link": "We couldn’t read the job ad from this link. Copy the ad’s text and paste it instead.",
+      "save": "Your CV couldn’t be saved. Please try again."
+    }
+  },
+  "builder": {
+    "label": "CV Builder",
+    "back": "Back to dashboard",
+    "cvTitle": "CV title",
+    "untitled": "Untitled CV",
+    "exporting": "Exporting…",
+    "exportPdf": "Export PDF",
+    "menu": "Menu",
+    "rename": "Rename",
+    "duplicate": "Duplicate",
+    "delete": "Delete",
+    "tools": "Builder tools",
+    "tabs": {
+      "content": "Content Editor",
+      "design": "Designer",
+      "analyze": "Analyzer",
+      "match": "Job Matcher",
+      "cover": "Cover Letter"
+    },
+    "openIssues": "{{n}} open issues",
+    "noJob": "No job description yet",
+    "soon": "Soon",
+    "loading": "Loading your CV…",
+    "preview": "Live preview",
+    "zoom": "Preview zoom",
+    "zoomOut": "Zoom out",
+    "zoomIn": "Zoom in",
+    "fitWidth": "Fit width",
+    "pages": "Your CV is {{n}} pages",
+    "cutHint": "Spacing is already tightened. To fit one page, consider cutting:",
+    "remove": "Remove",
+    "keep": "Keep",
+    "shortenHint": "Spacing is already tightened. Shorten some bullets to fit one page.",
+    "deleteTitle": "Delete this CV?",
+    "deleteText": "“{{title}}” and its score history will be deleted. This can’t be undone.",
+    "cancel": "Cancel",
+    "deleting": "Deleting…",
+    "save": {
+      "saving": "Saving…",
+      "saved": "Saved ✓",
+      "error": "Not saved"
+    },
+    "fit": {
+      "certificate": "Certificate {{name}}",
+      "projectBullet": "Project bullet {{name}}",
+      "skillGroup": "Skill group “{{name}}”",
+      "skillLine": "Skill line {{name}}",
+      "job": "Job {{name}}",
+      "noDate": "No date",
+      "project": "Project",
+      "skills": "Skills"
+    },
+    "contactInfo": "Contact Information",
+    "sections": {
+      "target": "Target Title",
+      "summary": "Professional Summary",
+      "experience": "Work Experience",
+      "education": "Education",
+      "projects": "Projects",
+      "skills": "Skills & Interests",
+      "certifications": "Certificates & Further Training",
+      "awards": "Awards & Scholarships",
+      "volunteering": "Volunteering & Leadership",
+      "publications": "Publications"
+    },
+    "placeholders": {
+      "target": "e.g. Senior Software Engineer",
+      "summary": "Two or three sentences about who you are and what you achieve.",
+      "skills": "Java, Spring Boot, TypeScript…\nLanguages: German (native), English (C1)"
+    },
+    "entry": {
+      "experience": {
+        "title": "Job title",
+        "org": "Company"
+      },
+      "education": {
+        "title": "Degree",
+        "org": "School"
+      },
+      "projects": {
+        "title": "Project",
+        "org": ""
+      },
+      "certifications": {
+        "title": "Certificate",
+        "org": "Issuer"
+      },
+      "awards": {
+        "title": "Award",
+        "org": "Awarded by"
+      },
+      "volunteering": {
+        "title": "Role",
+        "org": "Organisation"
+      },
+      "publications": {
+        "title": "Title",
+        "org": "Publisher"
+      }
+    },
+    "editor": {
+      "yourName": "Your name",
+      "doneContact": "Done editing contact information",
+      "editContact": "Edit contact information",
+      "contact": {
+        "name": "Full name",
+        "email": "Email",
+        "phone": "Phone",
+        "location": "Location",
+        "links": "Links"
+      },
+      "contactPlaceholders": {
+        "location": "Hamburg, Germany",
+        "name": "Jonas Weber",
+        "email": "you@example.com",
+        "phone": "+49 40 5550 1234",
+        "links": "linkedin.com/in/…, github.com/…"
+      },
+      "moreLinks": "More links",
+      "linkLabelPlaceholder": "Portfolio",
+      "linkLabel": "Link {{n}} label",
+      "linkUrl": "Link {{n}} URL",
+      "removeLink": "Remove link {{n}}",
+      "addLink": "+ Add link",
+      "maxLinks": "Up to {{n}} extra links.",
+      "reorder": "Reorder {{label}} (drag, or use the arrow keys)",
+      "dragTitle": "Drag to reorder",
+      "hidden": "Hidden",
+      "addTo": "Add to {{label}}",
+      "options": "{{label}} options",
+      "moveUp": "Move up",
+      "moveDown": "Move down",
+      "showSection": "Show section",
+      "hideSection": "Hide section",
+      "chars": "{{n}} / {{max}} characters",
+      "tooLong": " · Longer than 2 lines on the CV. Keep it to about {{max}} characters.",
+      "entryUp": "Move entry up",
+      "entryDown": "Move entry down",
+      "removeEntry": "Remove entry",
+      "projectTitle": "Project title",
+      "year": "Year",
+      "link": "Link",
+      "optional": "(optional)",
+      "location": "Location",
+      "start": "Start",
+      "end": "End",
+      "present": "Present",
+      "bullets": "Bullet points",
+      "bullet": "Bullet {{n}}",
+      "bulletPlaceholder": "What did you do, and what was the result?",
+      "removeBullet": "Remove bullet {{n}}",
+      "addBullet": "+ Add bullet",
+      "addEntry": "+ Add {{label}}",
+      "brackets": "Replace the [bracketed] part with a real value before you send the CV.",
+      "accept": "Accept",
+      "discard": "Discard",
+      "improving": "Improving…",
+      "improve": "✨ Improve with AI",
+      "noBetter": "No better version found — this line already reads well.",
+      "rewriteFailed": "The AI rewrite failed. Please try again."
+    },
+    "design": {
+      "template": "Template",
+      "templateHint": "The PDF export uses this template.",
+      "accent": "Accent color",
+      "accentHint": "Colors show in the live preview; the PDF keeps the template's own colors.",
+      "font": "Font",
+      "fontSize": "Font size",
+      "spacing": "Spacing",
+      "dividers": "Section dividers",
+      "indent": "Indent section content",
+      "accents": {
+        "default": "Template default",
+        "indigo": "Indigo",
+        "navy": "Navy",
+        "teal": "Teal",
+        "charcoal": "Charcoal",
+        "burgundy": "Burgundy",
+        "amber": "Amber"
+      },
+      "fonts": {
+        "sans": "Sans",
+        "serif": "Serif",
+        "humanist": "Humanist"
+      },
+      "sizes": {
+        "small": "Small",
+        "medium": "Medium",
+        "large": "Large"
+      },
+      "spacings": {
+        "tight": "Tight",
+        "normal": "Normal",
+        "relaxed": "Relaxed"
+      }
+    },
+    "analyze": {
+      "title": "ATS analysis",
+      "intro": "Check how recruiters and applicant tracking systems will read this CV.",
+      "stale": "Your CV changed since this analysis. Run it again to see the current score.",
+      "fresh": "Up to date with your latest changes.",
+      "analyzing": "Analyzing…",
+      "again": "Run again",
+      "run": "Analyze my CV",
+      "outOf": "{{n}} out of 100",
+      "issues": "Issues",
+      "open": "({{n}} open)",
+      "goTo": "Go to {{label}} →",
+      "done": "Mark as done",
+      "none": "No open issues. Nice work!"
+    },
+    "match": {
+      "title": "Applying for a specific job?",
+      "text": "Keep this CV as it is and make a tailored copy for the job ad, with every change for you to review.",
+      "create": "Create tailored version ✨",
+      "job": "Job description",
+      "jobPlaceholder": "Paste the job ad here…",
+      "checking": "Checking…",
+      "again": "Check match again",
+      "check": "Check match",
+      "tailoring": "Tailoring…",
+      "tailor": "✨ Tailor with AI",
+      "result": "Job match",
+      "stale": "Your CV or the job changed since this check.",
+      "fresh": "How well your real experience covers the job’s requirements.",
+      "matched": "Matched keywords",
+      "noneYet": "None yet",
+      "missing": "Missing keywords",
+      "noneMissing": "None — great coverage",
+      "onlyTrue": "Add a missing keyword only if it’s really true for you.",
+      "suggested": "Suggested changes",
+      "before": "Before: ",
+      "after": "After: ",
+      "applied": "Applied ✓",
+      "changed": "This line changed in the editor; edit it by hand.",
+      "apply": "Apply",
+      "noChanges": "No changes needed — your CV already fits this job well.",
+      "notes": "Notes"
+    },
+    "errors": {
+      "gone": "This CV doesn’t exist any more.",
+      "open": "This CV couldn’t be opened.",
+      "create": "A new CV couldn’t be created.",
+      "save": "Your changes couldn’t be saved. We’ll try again.",
+      "analysis": "The analysis failed. Please try again."
+    }
+  },
+  "onboarding": {
+    "step": "Step {{n}} of {{total}}",
+    "skip": "Skip for now",
+    "progress": "Onboarding progress",
+    "addLocation": "Add a location",
+    "remove": "Remove {{name}}",
+    "locationPlaceholder": "Add a city or Remote…",
+    "suggestions": "Suggestions",
+    "back": "Back",
+    "continue": "Continue",
+    "done": "You’re all set! 🎉",
+    "doneName": "You’re all set, {{name}}! 🎉",
+    "doneText": "Thanks. We’ve saved your answers; you can change them anytime in Settings.",
+    "checkCv": "Let’s check your CV",
+    "goDashboard": "Go to my dashboard",
+    "note": "Job search is coming soon. We’ll use your preferences when it’s ready.",
+    "dismiss": "Dismiss",
+    "cities": {
+      "Berlin": "Berlin",
+      "Munich": "Munich",
+      "Hamburg": "Hamburg",
+      "Frankfurt": "Frankfurt",
+      "Cologne": "Cologne",
+      "Stuttgart": "Stuttgart",
+      "Düsseldorf": "Düsseldorf",
+      "Leipzig": "Leipzig",
+      "Dresden": "Dresden",
+      "Hanover": "Hanover",
+      "Nuremberg": "Nuremberg",
+      "Magdeburg": "Magdeburg",
+      "Remote": "Remote"
+    },
+    "challenge": {
+      "short": "Biggest challenge",
+      "title": "What’s your biggest challenge right now?",
+      "o": {
+        "cv_quality": {
+          "label": "I’m not sure my CV is good enough"
+        },
+        "ats": {
+          "label": "My CV doesn’t pass ATS filters"
+        },
+        "tailor": {
+          "label": "I need to tailor my CV to a specific job"
+        },
+        "job_search": {
+          "label": "I don’t know which jobs to apply for"
+        }
+      }
+    },
+    "foundJobs": {
+      "short": "Found jobs to apply for",
+      "title": "Have you already found jobs you want to apply for?",
+      "o": {
+        "one": {
+          "label": "Yes, one specific job"
+        },
+        "many": {
+          "label": "Yes, many jobs"
+        },
+        "looking": {
+          "label": "No, I’m still looking"
+        },
+        "not_applying": {
+          "label": "No, I’m not actively applying yet"
+        }
+      }
+    },
+    "searchStatus": {
+      "short": "Job search status",
+      "title": "What is your job search status?",
+      "o": {
+        "active": {
+          "label": "Actively looking",
+          "sub": "Ready to interview and change soon"
+        },
+        "open": {
+          "label": "Open to offers",
+          "sub": "Not searching, but open to great roles"
+        },
+        "not_looking": {
+          "label": "Not looking",
+          "sub": "Just curious for now"
+        }
+      }
+    },
+    "experienceLevel": {
+      "short": "Experience level",
+      "title": "What is your level of experience?",
+      "o": {
+        "student": {
+          "label": "Student / Internship",
+          "sub": "Still studying or first steps"
+        },
+        "entry": {
+          "label": "Entry level",
+          "sub": "0–2 years"
+        },
+        "mid": {
+          "label": "Mid level",
+          "sub": "2–5 years"
+        },
+        "senior": {
+          "label": "Senior",
+          "sub": "5+ years"
+        },
+        "lead": {
+          "label": "Lead / Manager",
+          "sub": "Responsible for a team"
+        }
+      }
+    },
+    "roles": {
+      "short": "Roles",
+      "title": "What roles interest you?",
+      "hint": "Choose all that apply.",
+      "o": {
+        "engineering": {
+          "label": "Engineering",
+          "sub": "Software, hardware and data"
+        },
+        "design": {
+          "label": "Design",
+          "sub": "UI/UX, web and product design"
+        },
+        "product": {
+          "label": "Product",
+          "sub": "Product management"
+        },
+        "data_ai": {
+          "label": "Data & AI",
+          "sub": "Analytics, ML and research"
+        },
+        "marketing": {
+          "label": "Marketing",
+          "sub": "Growth, content and SEO"
+        },
+        "sales": {
+          "label": "Sales",
+          "sub": "Sales and business development"
+        },
+        "finance": {
+          "label": "Finance"
+        },
+        "hr": {
+          "label": "HR & Recruiting"
+        },
+        "operations": {
+          "label": "Operations"
+        },
+        "support": {
+          "label": "Customer Support"
+        },
+        "other": {
+          "label": "Other"
+        }
+      }
+    },
+    "workModes": {
+      "short": "Work mode",
+      "title": "Where would you like to work?",
+      "hint": "Choose all that apply.",
+      "o": {
+        "onsite": {
+          "label": "On-site",
+          "sub": "In the office"
+        },
+        "hybrid": {
+          "label": "Hybrid",
+          "sub": "Mix of office and remote"
+        },
+        "remote": {
+          "label": "Remote",
+          "sub": "From anywhere"
+        }
+      }
+    },
+    "locations": {
+      "short": "Preferred locations",
+      "title": "Preferred work locations"
+    },
+    "minSalary": {
+      "short": "Minimum salary",
+      "title": "Minimum annual salary",
+      "hint": "We’ll use this to prioritize job matches. Roles without a salary range still show up.",
+      "o": {
+        "any": {
+          "label": "Any"
+        },
+        "40k": {
+          "label": "€40k+"
+        },
+        "50k": {
+          "label": "€50k+"
+        },
+        "60k": {
+          "label": "€60k+"
+        },
+        "80k": {
+          "label": "€80k+"
+        },
+        "100k": {
+          "label": "€100k+"
+        }
+      }
+    }
+  },
+  "settings": {
+    "badge": "Settings",
+    "title": "Your account",
+    "name": "Name",
+    "nameSaved": "Your name is saved.",
+    "fullName": "Full name",
+    "saving": "Saving…",
+    "saveName": "Save name",
+    "password": "Password",
+    "passwordChanged": "Your password is changed.",
+    "newPassword": "New password",
+    "changePassword": "Change password",
+    "preferences": "Job preferences",
+    "plan": "Plan",
+    "planLine": "<strong>{{plan}}</strong> plan",
+    "compareA": "Compare what Pro and Lifetime add on the",
+    "pricingPage": "pricing page",
+    "loading": "Loading…",
+    "deleteTitle": "Delete my account",
+    "deleteText": "This permanently deletes your account, all saved CVs, their score history and your job preferences. It can’t be undone.",
+    "howWe": "How we process and delete your data:",
+    "privacy": "Privacy Policy",
+    "typeDelete": "Type DELETE to confirm",
+    "deleting": "Deleting…",
+    "deleteButton": "Delete my account",
+    "plans": {
+      "free": "Free",
+      "pro": "Pro",
+      "lifetime": "Lifetime"
+    },
+    "errors": {
+      "load": "Your settings couldn’t be loaded.",
+      "name": "Saving your name failed.",
+      "password": "Changing your password failed.",
+      "delete": "Deleting your account failed. Nothing was deleted."
+    },
+    "prefs": {
+      "intro": "We use these to tailor suggestions and, soon, job matches.",
+      "locationPlaceholder": "Add a city or Remote and press Enter",
+      "saved": "Your job preferences are saved.",
+      "save": "Save preferences",
+      "errors": {
+        "load": "Your job preferences couldn’t be loaded.",
+        "save": "Saving your job preferences failed."
+      }
+    }
+  },
+  "smartPrompt": {
+    "label": "What do you want to do with your CV?",
+    "examples": {
+      "0": "Paste a job ad or link…",
+      "1": "Check if my CV passes ATS…",
+      "2": "Paste a job ad or link…",
+      "3": "Make my bullet points stronger…"
+    },
+    "chips": {
+      "tailor": {
+        "label": "Tailor to a job",
+        "text": "Tailor my CV to this job ad: "
+      },
+      "score": {
+        "label": "Score my CV",
+        "text": "Score my CV and check if it passes ATS"
+      },
+      "fix": {
+        "label": "Fix weak points",
+        "text": "Fix the weak points in my CV"
+      },
+      "build": {
+        "label": "Build a new CV",
+        "text": "Build a new CV"
+      }
+    },
+    "another": "Choose another CV file",
+    "attach": "Attach a CV file (PDF or Word)",
+    "attachTitle": "Attach a CV (PDF or Word, up to 5 MB)",
+    "remove": "Remove {{name}}",
+    "drop": "Drop your CV here",
+    "attachHint": "Attach or drop your CV",
+    "go": "Go ✨",
+    "suggestions": "Suggestions"
+  },
+  "uploadBar": {
+    "remove": "Remove {{name}}",
+    "ready": "Ready to score ·",
+    "another": "Choose another",
+    "upload": "Upload",
+    "orDrop": " or drop your CV to get your free score",
+    "dropHere": "Drop it here",
+    "hint": "PDF or Word (.docx), up to 5 MB",
+    "scoring": "Scoring…",
+    "score": "Score my CV",
+    "notPdf": "“{{name}}” isn’t a PDF or Word (.docx) file. Choose a PDF or Word (.docx) file.",
+    "tooBig": "“{{name}}” is {{size}} MB. Your file must be 5 MB or smaller."
+  },
+  "templatePicker": {
+    "legend": "Template"
+  }
+}

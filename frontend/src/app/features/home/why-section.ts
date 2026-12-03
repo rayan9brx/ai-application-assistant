@@ -1,26 +1,28 @@
 import { Component } from '@angular/core';
+import { TranslocoPipe } from '@jsverse/transloco';
+
 import { Reveal } from './reveal';
 import { SectionHead } from './section-head';
 
 const REASONS = [
   {
-    title: 'German CV standards',
-    text: 'Tabular Lebenslauf, German and English, Werkstudent and internship ready.',
+    title: 'home.why.reasons.0.title',
+    text: 'home.why.reasons.0.text',
     icon: 'M4 4h16v16H4zM4 9h16M9 9v11',
   },
   {
-    title: 'Honest pricing',
-    text: 'No hidden trial that turns into a subscription. Cancel anytime.',
+    title: 'home.why.reasons.1.title',
+    text: 'home.why.reasons.1.text',
     icon: 'M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8zM7.5 7.5h.01',
   },
   {
-    title: 'Privacy first',
-    text: 'Your data stays in the EU. Delete everything with one click.',
+    title: 'home.why.reasons.2.title',
+    text: 'home.why.reasons.2.text',
     icon: 'M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6zM9 12l2 2 4-4',
   },
   {
-    title: 'More than ChatGPT',
-    text: 'ATS score, fixes and a ready PDF in one place, no prompts needed.',
+    title: 'home.why.reasons.3.title',
+    text: 'home.why.reasons.3.text',
     icon: 'M4 6h16M4 12h10M4 18h7M17 15l2 2 3-4',
   },
 ];
@@ -28,17 +30,17 @@ const REASONS = [
 /** Four reasons, each an icon card. */
 @Component({
   selector: 'app-why-section',
-  imports: [SectionHead],
+  imports: [SectionHead, TranslocoPipe],
   hostDirectives: [Reveal],
   template: `
     <section aria-labelledby="why-title">
-      <app-section-head pill="Why Rezumo" title="Built for job seekers in Germany" headingId="why-title" />
+      <app-section-head [pill]="'home.why.pill' | transloco" [title]="'home.why.title' | transloco" headingId="why-title" />
       <ul class="cards" role="list">
         @for (reason of reasons; track reason.title) {
           <li class="card">
             <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path [attr.d]="reason.icon" /></svg></span>
-            <h3>{{ reason.title }}</h3>
-            <p>{{ reason.text }}</p>
+            <h3>{{ reason.title | transloco }}</h3>
+            <p>{{ reason.text | transloco }}</p>
           </li>
         }
       </ul>

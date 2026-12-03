@@ -1,4 +1,6 @@
 import { Component, inject } from '@angular/core';
+import { TranslocoPipe } from '@jsverse/transloco';
+import { LocalizePath } from '../../core/i18n';
 import { AuthService } from '../../core/auth.service';
 import { AtsPanel, AtsResult } from '../../shared/ats-panel';
 import { CvData } from '../../shared/cv-preview';
@@ -13,10 +15,10 @@ export const SAMPLE_ATS_RESULT: AtsResult = {
   passed: false,
   match: 47,
   fields: [
-    { label: 'Name', value: 'Detected', detected: true },
-    { label: 'Contact Info', value: 'Detected', detected: true },
-    { label: 'Experience', value: '3 positions detected', detected: true },
-    { label: 'Skills', value: 'Parsed as body text', detected: false },
+    { label: 'ats.fields.name', value: 'ats.values.detected', detected: true },
+    { label: 'ats.fields.contact', value: 'ats.values.detected', detected: true },
+    { label: 'ats.fields.experience', value: 'ats.values.positions', detected: true },
+    { label: 'ats.fields.skills', value: 'ats.values.bodyText', detected: false },
   ],
   matchedSkills: ['React', 'TypeScript', 'SQL', 'Git'],
   missingSkills: ['Agile', 'CI/CD', 'REST APIs', 'Testing', 'Cloud', 'Scrum'],
@@ -67,7 +69,7 @@ export const SAMPLE_ATS_CV: CvData = {
 
 @Component({
   selector: 'app-problem-section',
-  imports: [AtsPanel],
+  imports: [AtsPanel, LocalizePath, TranslocoPipe],
   hostDirectives: [Reveal],
   templateUrl: './problem-section.html',
   styleUrl: './problem-section.scss',

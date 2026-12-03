@@ -1,4 +1,5 @@
 import { Component, input, output } from '@angular/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { CV_TEMPLATES, CvTemplateId } from '../core/cv-templates';
 import { CvSheet } from './cv-sheet';
 
@@ -7,10 +8,10 @@ let nextId = 0;
 /** Choose a CV template: radio buttons with a small thumbnail of the CV in each template. */
 @Component({
   selector: 'app-template-picker',
-  imports: [CvSheet],
+  imports: [CvSheet, TranslocoPipe],
   template: `
     <fieldset>
-      <legend class="sr-only">Template</legend>
+      <legend class="sr-only">{{ 'templatePicker.legend' | transloco }}</legend>
       @for (template of templates; track template.id) {
         <label class="option" [class.selected]="value() === template.id">
           <input
@@ -22,7 +23,7 @@ let nextId = 0;
             (change)="valueChange.emit(template.id)"
           />
           <app-cv-sheet class="thumb" [text]="text()" [template]="template.id" crop="1 / 1" [decorative]="true" />
-          <span class="option-name">{{ template.label ?? template.name }}</span>
+          <span class="option-name">{{ (template.label ?? template.name) | transloco }}</span>
         </label>
       }
     </fieldset>

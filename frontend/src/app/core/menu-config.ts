@@ -27,8 +27,8 @@ export interface MenuItemConfig {
 }
 
 export const MENU_COLUMNS: readonly MenuColumn[] = [
-  { id: 'cv', label: 'CV Tools' },
-  { id: 'additional', label: 'Additional Tools' },
+  { id: 'cv', label: 'menu.columns.cv' },
+  { id: 'additional', label: 'menu.columns.additional' },
 ];
 
 /** The CV checker page: upload, score, fix with AI and download. */
@@ -37,24 +37,19 @@ export const CHECK_HREF = '/check';
 /** Plain sign-up (paid plans for now). App links use AuthService.gate() instead. */
 export const SIGNUP_HREF = '/signup';
 
-const live = (
-  slug: string,
-  title: string,
-  description: string,
-  column: MenuColumnId,
-  href: string,
-): MenuItemConfig => ({ slug, title, description, href, column });
+/** Title and description are translation keys: menu.items.<slug>.title / .description. */
+const texts = (slug: string) => ({ title: `menu.items.${slug}.title`, description: `menu.items.${slug}.description` });
 
-const soon = (
-  slug: string,
-  title: string,
-  description: string,
-  column: MenuColumnId,
-  badge?: string,
-): MenuItemConfig => ({
+const live = (slug: string, column: MenuColumnId, href: string): MenuItemConfig => ({
   slug,
-  title,
-  description,
+  ...texts(slug),
+  href,
+  column,
+});
+
+const soon = (slug: string, column: MenuColumnId, badge?: string): MenuItemConfig => ({
+  slug,
+  ...texts(slug),
   href: `/tools/${slug}`,
   column,
   badge,
@@ -62,26 +57,16 @@ const soon = (
 });
 
 export const MENU_ITEMS: readonly MenuItemConfig[] = [
-  soon('ai-cv-builder', 'AI CV Builder', 'Smart CV creation', 'cv'),
-  soon('ai-cv-agent', 'AI CV Agent', 'Our new AI CV experience', 'cv'),
-  live('cv-checker', 'CV Checker', 'Get instant feedback', 'cv', CHECK_HREF),
-  live('cv-keyword-scanner', 'CV Keyword Scanner', 'Target your application', 'cv', CHECK_HREF),
-  soon('cv-bullet-point-writer', 'CV Bullet Point Writer', 'Stronger CV content', 'cv'),
-  soon('cv-summary-generator', 'CV Summary Generator', 'Create a CV summary', 'cv'),
-  soon(
-    'cover-letter-generator',
-    'Cover Letter Generator',
-    'Personalized cover letters',
-    'additional',
-  ),
-  soon(
-    'resignation-letter-generator',
-    'Resignation Letter Generator',
-    'Leave on good terms',
-    'additional',
-  ),
-  soon('job-search', 'Job Search', 'Discover new opportunities', 'additional', 'New'),
-  soon('ai-interview', 'AI Interview', 'Practice your answers', 'additional'),
+  soon('ai-cv-builder', 'cv'),
+  soon('ai-cv-agent', 'cv'),
+  live('cv-checker', 'cv', CHECK_HREF),
+  live('cv-keyword-scanner', 'cv', CHECK_HREF),
+  soon('cv-bullet-point-writer', 'cv'),
+  soon('cv-summary-generator', 'cv'),
+  soon('cover-letter-generator', 'additional'),
+  soon('resignation-letter-generator', 'additional'),
+  soon('job-search', 'additional', 'common.new'),
+  soon('ai-interview', 'additional'),
 ];
 
 export const TOOLS_HREF = '/tools';

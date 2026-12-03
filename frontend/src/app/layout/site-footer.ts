@@ -1,12 +1,17 @@
 import { Component, inject } from '@angular/core';
+import { TranslocoPipe } from '@jsverse/transloco';
+import { I18n, LocalizePath } from '../core/i18n';
+import { langOf } from '../core/i18n-paths';
+import { LangSwitch } from './lang-switch';
 import { AuthService } from '../core/auth.service';
 import { APP_NAME } from '../core/brand';
 import { Logo } from '../shared/logo';
 
 interface FooterLink {
   readonly href: string;
+  /** A translation key, or with `raw` the label itself (the German guide names). */
   readonly label: string;
-  readonly lang?: string;
+  readonly raw?: boolean;
 }
 
 interface FooterColumn {
@@ -21,26 +26,30 @@ interface FooterColumn {
  */
 @Component({
   selector: 'app-site-footer',
-  imports: [Logo],
+  imports: [LangSwitch, LocalizePath, Logo, TranslocoPipe],
   template: `
     <footer class="site-footer">
       <div class="inner">
         <div class="top">
           <div class="brand-col">
-            <a class="brand" href="/" [attr.aria-label]="appName + ' home'"><app-logo [size]="24" /></a>
-            <p class="tagline">Tailor your CV to every job, made for jobs in Germany.</p>
+            <a class="brand" [href]="'/' | lp" [attr.aria-label]="'common.home' | transloco: { name: appName }"><app-logo [size]="24" /></a>
+            <p class="tagline">{{ 'footer.tagline' | transloco }}</p>
           </div>
 
           <div class="cols">
             @for (col of columns; track col.id) {
               <nav class="col" [attr.aria-labelledby]="'footer-' + col.id">
-                <h2 class="col-title" [id]="'footer-' + col.id">{{ col.title }}</h2>
+                <h2 class="col-title" [id]="'footer-' + col.id">{{ col.title | transloco }}</h2>
                 <ul role="list">
                   @for (link of col.links; track link.href) {
-                    <li><a [href]="link.href" [attr.hreflang]="link.lang" [attr.lang]="link.lang === 'de' ? 'de' : null">{{ link.label }}</a></li>
+                    <li>
+                      <a [href]="link.href | lp" [attr.hreflang]="otherLang(link)" [attr.lang]="otherLang(link)">{{
+                        link.raw ? link.label : (link.label | transloco)
+                      }}</a>
+                    </li>
                   }
                   @if (col.id === 'product' && auth.signedIn()) {
-                    <li><a href="/dashboard">Dashboard</a></li>
+                    <li><a [href]="'/dashboard' | lp">{{ 'common.dashboard' | transloco }}</a></li>
                   }
                 </ul>
               </nav>
@@ -49,8 +58,9 @@ interface FooterColumn {
         </div>
 
         <div class="bottom">
-          <p class="note">© {{ year }} Rezumo · Made in Magdeburg</p>
-          <p class="beta">Free beta</p>
+          <p class="note">© {{ year }} Rezumo · {{ 'footer.madeIn' | transloco }}</p>
+          <app-lang-switch />
+          <p class="beta">{{ 'footer.beta' | transloco }}</p>
         </div>
       </div>
     </footer>
@@ -85,45 +95,53 @@ interface FooterColumn {
 export class SiteFooter {
   readonly appName = APP_NAME;
   readonly auth = inject(AuthService);
+  private readonly i18n = inject(I18n);
   readonly year = new Date().getFullYear();
   readonly columns: readonly FooterColumn[] = [
     {
       id: 'product',
-      title: 'Product',
+      title: 'footer.product',
       links: [
-        { href: '/tailor-cv-to-job-description', label: 'Tailor your CV', lang: 'en' },
-        { href: '/ats-cv-checker', label: 'ATS CV checker', lang: 'en' },
-        { href: '/tools/ai-cv-builder', label: 'CV builder' },
-        { href: '/templates', label: 'Templates' },
+        { href: '/tailor-cv-to-job-description', label: 'footer.tailorCv' },
+        { href: '/ats-cv-checker', label: 'footer.atsChecker' },
+        { href: '/tools/ai-cv-builder', label: 'footer.cvBuilder' },
+        { href: '/templates', label: 'footer.templates' },
       ],
     },
     {
       id: 'resources',
-      title: 'Resources',
+      title: 'footer.resources',
       links: [
-        { href: '/compare/rezumo-vs-chatgpt', label: 'Rezumo vs ChatGPT', lang: 'en' },
-        { href: '/de/lebenslauf-an-stellenanzeige-anpassen', label: 'Lebenslauf anpassen', lang: 'de' },
-        { href: '/de/lebenslauf-ats-check', label: 'Lebenslauf ATS-Check', lang: 'de' },
-        { href: '/de/lebenslauf-werkstudent', label: 'Lebenslauf Werkstudent', lang: 'de' },
+        { href: '/compare/rezumo-vs-chatgpt', label: 'footer.vsChatgpt' },
+        { href: '/de/lebenslauf-an-stellenanzeige-anpassen', label: 'Lebenslauf anpassen', raw: true },
+        { href: '/de/lebenslauf-ats-check', label: 'Lebenslauf ATS-Check', raw: true },
+        { href: '/de/lebenslauf-werkstudent', label: 'Lebenslauf Werkstudent', raw: true },
       ],
     },
     {
       id: 'company',
-      title: 'Company',
+      title: 'footer.company',
       links: [
-        { href: '/pricing', label: 'Pricing' },
-        { href: '/#faq', label: 'FAQ' },
-        { href: 'mailto:brx.rayan@gmail.com', label: 'Contact' },
+        { href: '/pricing', label: 'footer.pricing' },
+        { href: '/#faq', label: 'footer.faq' },
+        { href: 'mailto:brx.rayan@gmail.com', label: 'footer.contact' },
       ],
     },
     {
       id: 'legal',
-      title: 'Legal',
+      title: 'footer.legal',
       links: [
-        { href: '/imprint', label: 'Imprint' },
-        { href: '/privacy', label: 'Privacy' },
-        { href: '/terms', label: 'Terms' },
+        { href: '/imprint', label: 'footer.imprint' },
+        { href: '/privacy', label: 'footer.privacy' },
+        { href: '/terms', label: 'footer.terms' },
       ],
     },
   ];
+
+  /** Links to a page in the other language (a guide that exists in one language only) say so. */
+  otherLang(link: FooterLink): string | null {
+    if (!link.href.startsWith('/')) return null;
+    const lang = langOf(this.i18n.path(link.href));
+    return lang === this.i18n.lang() ? null : lang;
+  }
 }

@@ -1,36 +1,38 @@
 import { Component, computed, inject, signal } from '@angular/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { CvChange } from '../../core/cv-flow';
+import { LocalizePath } from '../../core/i18n';
 import { ScoreRing } from '../../shared/score-ring';
 import { BuilderStore } from './builder-store';
 
 /** Paste a job description, see the match and the keywords, and tailor the CV with AI. */
 @Component({
   selector: 'app-job-matcher-panel',
-  imports: [ScoreRing],
+  imports: [LocalizePath, ScoreRing, TranslocoPipe],
   template: `
     @let match = jobMatch();
     <section class="card tailored">
       <div>
-        <h3>Applying for a specific job?</h3>
-        <p class="muted">Keep this CV as it is and make a tailored copy for the job ad, with every change for you to review.</p>
+        <h3>{{ 'builder.match.title' | transloco }}</h3>
+        <p class="muted">{{ 'builder.match.text' | transloco }}</p>
       </div>
-      <a class="cta cta-small" [href]="'/tailor?cv=' + store.id()">Create tailored version ✨</a>
+      <a class="cta cta-small" [href]="'/tailor?cv=' + store.id() | lp">{{ 'builder.match.create' | transloco }}</a>
     </section>
 
     <section class="card">
       <label>
-        <span>Job description</span>
-        <textarea rows="8" maxlength="15000" placeholder="Paste the job ad here…" [value]="store.jobDescription()"
+        <span>{{ 'builder.match.job' | transloco }}</span>
+        <textarea rows="8" maxlength="15000" [placeholder]="'builder.match.jobPlaceholder' | transloco" [value]="store.jobDescription()"
           (input)="store.setJobDescription(value($event))"></textarea>
       </label>
       <div class="row">
         <button type="button" class="accept" [disabled]="!store.jobDescription().trim() || store.analyzing()"
           (click)="store.analyze()">
-          {{ store.analyzing() ? 'Checking…' : match ? 'Check match again' : 'Check match' }}
+          {{ (store.analyzing() ? 'builder.match.checking' : match ? 'builder.match.again' : 'builder.match.check') | transloco }}
         </button>
         <button type="button" class="ai" [disabled]="!store.jobDescription().trim() || store.tailoringBusy()"
           (click)="store.tailor()">
-          {{ store.tailoringBusy() ? 'Tailoring…' : '✨ Tailor with AI' }}
+          {{ (store.tailoringBusy() ? 'builder.match.tailoring' : 'builder.match.tailor') | transloco }}
         </button>
       </div>
     </section>
@@ -40,60 +42,60 @@ import { BuilderStore } from './builder-store';
         <div class="percent">
           <app-score-ring class="ring" [value]="match.matchPercent" suffix="%" />
           <div>
-            <h3>Job match</h3>
+            <h3>{{ 'builder.match.result' | transloco }}</h3>
             <p class="muted">
-              {{ store.analysisStale() ? 'Your CV or the job changed since this check.' : 'How well your real experience covers the job’s requirements.' }}
+              {{ (store.analysisStale() ? 'builder.match.stale' : 'builder.match.fresh') | transloco }}
             </p>
           </div>
         </div>
         <div class="keywords">
-          <h4>Matched keywords</h4>
+          <h4>{{ 'builder.match.matched' | transloco }}</h4>
           <ul role="list">
             @for (word of match.matchedKeywords; track word) {
               <li class="pill good">{{ word }}</li>
             } @empty {
-              <li class="muted">None yet</li>
+              <li class="muted">{{ 'builder.match.noneYet' | transloco }}</li>
             }
           </ul>
         </div>
         <div class="keywords">
-          <h4>Missing keywords</h4>
+          <h4>{{ 'builder.match.missing' | transloco }}</h4>
           <ul role="list">
             @for (word of match.missingKeywords; track word) {
               <li class="pill bad">{{ word }}</li>
             } @empty {
-              <li class="muted">None — great coverage</li>
+              <li class="muted">{{ 'builder.match.noneMissing' | transloco }}</li>
             }
           </ul>
-          <p class="muted">Add a missing keyword only if it’s really true for you.</p>
+          <p class="muted">{{ 'builder.match.onlyTrue' | transloco }}</p>
         </div>
       </section>
     }
 
     @if (store.tailoring(); as tailoring) {
       <section class="card">
-        <h3>Suggested changes</h3>
+        <h3>{{ 'builder.match.suggested' | transloco }}</h3>
         <ul class="changes" role="list">
           @for (change of tailoring.changes; track $index) {
             <li class="change">
               <p class="section">{{ change.section }}</p>
-              <p class="before"><span class="sr-only">Before: </span>{{ change.original }}</p>
-              <p class="after"><span class="sr-only">After: </span>{{ change.replacement }}</p>
+              <p class="before"><span class="sr-only">{{ 'builder.match.before' | transloco }}</span>{{ change.original }}</p>
+              <p class="after"><span class="sr-only">{{ 'builder.match.after' | transloco }}</span>{{ change.replacement }}</p>
               <p class="muted">{{ change.reason }}</p>
               @if (store.applied().has(change)) {
-                <span class="pill good">Applied ✓</span>
+                <span class="pill good">{{ 'builder.match.applied' | transloco }}</span>
               } @else if (missing().has(change)) {
-                <span class="pill warn">This line changed in the editor; edit it by hand.</span>
+                <span class="pill warn">{{ 'builder.match.changed' | transloco }}</span>
               } @else {
-                <button type="button" class="plain" (click)="apply(change)">Apply</button>
+                <button type="button" class="plain" (click)="apply(change)">{{ 'builder.match.apply' | transloco }}</button>
               }
             </li>
           } @empty {
-            <li class="muted">No changes needed — your CV already fits this job well.</li>
+            <li class="muted">{{ 'builder.match.noChanges' | transloco }}</li>
           }
         </ul>
         @if (tailoring.notes.length) {
-          <h4>Notes</h4>
+          <h4>{{ 'builder.match.notes' | transloco }}</h4>
           <ul class="notes">
             @for (note of tailoring.notes; track $index) {
               <li>{{ note }}</li>

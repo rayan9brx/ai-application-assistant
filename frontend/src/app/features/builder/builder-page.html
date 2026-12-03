@@ -1,49 +1,49 @@
-<section class="builder" aria-label="CV Builder">
+<section class="builder" [attr.aria-label]="'builder.label' | transloco">
   <header class="bar">
-    <a class="back" href="/dashboard" aria-label="Back to dashboard">
+    <a class="back" [href]="'/dashboard' | lp" [attr.aria-label]="'builder.back' | transloco">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
     </a>
-    <label class="sr-only" for="cv-title">CV title</label>
-    <input #titleInput id="cv-title" class="title" type="text" maxlength="200" [placeholder]="untitled"
+    <label class="sr-only" for="cv-title">{{ 'builder.cvTitle' | transloco }}</label>
+    <input #titleInput id="cv-title" class="title" type="text" maxlength="200" [placeholder]="'builder.untitled' | transloco"
       [value]="store.title()" (input)="store.setTitle(value($event))" />
-    <span class="save" role="status" [attr.data-state]="store.saveState()">{{ saveLabel() }}</span>
+    <span class="save" role="status" [attr.data-state]="store.saveState()">{{ saveLabel() ? (saveLabel() | transloco) : '' }}</span>
 
     <div class="bar-actions">
       <button type="button" class="cta cta-small" [disabled]="!store.loaded() || !!busy()" (click)="exportPdf()">
-        {{ busy() === 'export' ? 'Exporting…' : 'Export PDF' }}
+        {{ (busy() === 'export' ? 'builder.exporting' : 'builder.exportPdf') | transloco }}
       </button>
       <div class="menu-wrap">
         <button type="button" class="menu-button" aria-haspopup="menu" [attr.aria-expanded]="menuOpen()"
-          [disabled]="!store.loaded()" (click)="menuOpen.set(!menuOpen())">Menu</button>
+          [disabled]="!store.loaded()" (click)="menuOpen.set(!menuOpen())">{{ 'builder.menu' | transloco }}</button>
         @if (menuOpen()) {
           <div class="menu" role="menu">
-            <button type="button" role="menuitem" (click)="rename()">Rename</button>
-            <button type="button" role="menuitem" (click)="duplicate()">Duplicate</button>
-            <button type="button" role="menuitem" class="danger-item" (click)="askDelete()">Delete</button>
+            <button type="button" role="menuitem" (click)="rename()">{{ 'builder.rename' | transloco }}</button>
+            <button type="button" role="menuitem" (click)="duplicate()">{{ 'builder.duplicate' | transloco }}</button>
+            <button type="button" role="menuitem" class="danger-item" (click)="askDelete()">{{ 'builder.delete' | transloco }}</button>
           </div>
         }
       </div>
     </div>
   </header>
 
-  <nav class="tabs" role="tablist" aria-label="Builder tools">
+  <nav class="tabs" role="tablist" [attr.aria-label]="'builder.tools' | transloco">
     @for (tab of tabs; track tab.id) {
       <button type="button" role="tab" [id]="'tab-' + tab.id" [attr.aria-selected]="store.tab() === tab.id"
         aria-controls="builder-panel" [disabled]="tab.id === 'cover'" (click)="store.tab.set(tab.id)">
-        {{ tab.label }}
+        {{ tab.label | transloco }}
         @switch (tab.id) {
           @case ('analyze') {
             @if (issueCount()) {
-              <span class="badge danger" [attr.aria-label]="issueCount() + ' open issues'">{{ issueCount() }}</span>
+              <span class="badge danger" [attr.aria-label]="'builder.openIssues' | transloco: { n: issueCount() }">{{ issueCount() }}</span>
             }
           }
           @case ('match') {
             @if (!store.jobDescription().trim()) {
-              <span class="badge warn" aria-label="No job description yet">!</span>
+              <span class="badge warn" [attr.aria-label]="'builder.noJob' | transloco">!</span>
             }
           }
           @case ('cover') {
-            <span class="soon">Soon</span>
+            <span class="soon">{{ 'builder.soon' | transloco }}</span>
           }
         }
       </button>
@@ -51,16 +51,16 @@
   </nav>
 
   @if (store.error()) {
-    <p class="error" role="alert">{{ store.error() }}</p>
+    <p class="error" role="alert">{{ store.error() | transloco }}</p>
   }
 
   @if (store.loadError()) {
     <div class="state">
-      <p>{{ store.loadError() }}</p>
-      <a class="cta cta-small" href="/dashboard">Back to dashboard</a>
+      <p>{{ store.loadError() | transloco }}</p>
+      <a class="cta cta-small" [href]="'/dashboard' | lp">{{ 'builder.back' | transloco }}</a>
     </div>
   } @else if (!store.loaded()) {
-    <p class="state muted" role="status">Loading your CV…</p>
+    <p class="state muted" role="status">{{ 'builder.loading' | transloco }}</p>
   } @else {
     <div class="columns">
       <div class="panel" id="builder-panel" role="tabpanel" [attr.aria-labelledby]="'tab-' + store.tab()">
@@ -71,34 +71,34 @@
           @case ('match') { <app-job-matcher-panel /> }
         }
       </div>
-      <aside class="preview" aria-label="Live preview">
-        <div class="zoom" role="toolbar" aria-label="Preview zoom">
-          <button type="button" class="step" aria-label="Zoom out" [disabled]="zoomPercent() <= minZoom"
+      <aside class="preview" [attr.aria-label]="'builder.preview' | transloco">
+        <div class="zoom" role="toolbar" [attr.aria-label]="'builder.zoom' | transloco">
+          <button type="button" class="step" [attr.aria-label]="'builder.zoomOut' | transloco" [disabled]="zoomPercent() <= minZoom"
             (click)="zoomBy(-1)">−</button>
           <span class="zoom-level" aria-live="polite">{{ zoomPercent() }}%</span>
-          <button type="button" class="step" aria-label="Zoom in" [disabled]="zoomPercent() >= maxZoom"
+          <button type="button" class="step" [attr.aria-label]="'builder.zoomIn' | transloco" [disabled]="zoomPercent() >= maxZoom"
             (click)="zoomBy(1)">+</button>
-          <button type="button" [attr.aria-pressed]="zoom() === 'fit'" (click)="setZoom('fit')">Fit width</button>
+          <button type="button" [attr.aria-pressed]="zoom() === 'fit'" (click)="setZoom('fit')">{{ 'builder.fitWidth' | transloco }}</button>
           <button type="button" [attr.aria-pressed]="zoom() === 100" (click)="setZoom(100)">100%</button>
         </div>
         @if (pageCount() > 1) {
           <div class="fit-banner" role="status">
-            <p class="fit-title">Your CV is {{ pagesLabel() }} pages</p>
+            <p class="fit-title">{{ 'builder.pages' | transloco: { n: pagesLabel() } }}</p>
             @if (cuts().length) {
-              <p class="fit-hint">Spacing is already tightened. To fit one page, consider cutting:</p>
+              <p class="fit-hint">{{ 'builder.cutHint' | transloco }}</p>
               <ul class="fit-cuts">
                 @for (cut of cuts(); track cut.key) {
                   <li>
-                    <span class="fit-cut"><strong>{{ cut.label }}</strong> <span class="fit-detail">{{ cut.detail }}</span></span>
+                    <span class="fit-cut"><strong>{{ cut.label | transloco: cut.params }}</strong> <span class="fit-detail">{{ cut.detail | transloco }}</span></span>
                     <span class="fit-actions">
-                      <button type="button" class="plain small" (click)="removeCut(cut)">Remove</button>
-                      <button type="button" class="plain small" (click)="keepCut(cut)">Keep</button>
+                      <button type="button" class="plain small" (click)="removeCut(cut)">{{ 'builder.remove' | transloco }}</button>
+                      <button type="button" class="plain small" (click)="keepCut(cut)">{{ 'builder.keep' | transloco }}</button>
                     </span>
                   </li>
                 }
               </ul>
             } @else {
-              <p class="fit-hint">Spacing is already tightened. Shorten some bullets to fit one page.</p>
+              <p class="fit-hint">{{ 'builder.shortenHint' | transloco }}</p>
             }
           </div>
         }
@@ -112,12 +112,12 @@
 </section>
 
 <dialog #deleteDialog class="dialog" aria-labelledby="delete-title">
-  <h2 id="delete-title">Delete this CV?</h2>
-  <p class="muted">“{{ store.title() || untitled }}” and its score history will be deleted. This can’t be undone.</p>
+  <h2 id="delete-title">{{ 'builder.deleteTitle' | transloco }}</h2>
+  <p class="muted">{{ 'builder.deleteText' | transloco: { title: store.title() || ('builder.untitled' | transloco) } }}</p>
   <div class="dialog-actions">
-    <button type="button" class="plain" (click)="closeDialog(deleteDialog)">Cancel</button>
+    <button type="button" class="plain" (click)="closeDialog(deleteDialog)">{{ 'builder.cancel' | transloco }}</button>
     <button type="button" class="danger" [disabled]="!!busy()" (click)="remove()">
-      {{ busy() === 'delete' ? 'Deleting…' : 'Delete' }}
+      {{ (busy() === 'delete' ? 'builder.deleting' : 'builder.delete') | transloco }}
     </button>
   </div>
 </dialog>

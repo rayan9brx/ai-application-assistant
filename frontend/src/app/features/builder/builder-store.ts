@@ -103,8 +103,8 @@ export class BuilderStore {
     } catch (error) {
       this.loadError.set(
         error instanceof HttpErrorResponse && error.status === 404
-          ? 'This CV doesn’t exist any more.'
-          : CvFlow.message(error, 'This CV couldn’t be opened.'),
+          ? 'builder.errors.gone'
+          : CvFlow.message(error, 'builder.errors.open'),
       );
     }
   }
@@ -122,7 +122,7 @@ export class BuilderStore {
       });
       return cv.id;
     } catch (error) {
-      this.loadError.set(CvFlow.message(error, 'A new CV couldn’t be created.'));
+      this.loadError.set(CvFlow.message(error, 'builder.errors.create'));
       return null;
     }
   }
@@ -185,7 +185,7 @@ export class BuilderStore {
         (error) => {
           this.dirty = true;
           this.saveState.set('error');
-          this.error.set(CvFlow.message(error, 'Your changes couldn’t be saved. We’ll try again.'));
+          this.error.set(CvFlow.message(error, 'builder.errors.save'));
         },
       )
       .finally(() => (this.saving = null));
@@ -212,7 +212,7 @@ export class BuilderStore {
       // Keep the dashboard's score and the history in step with the builder.
       void this.api.saveAnalysis(this.id(), score).catch(() => undefined);
     } catch (error) {
-      this.error.set(CvFlow.message(error, 'The analysis failed. Please try again.'));
+      this.error.set(CvFlow.message(error, 'builder.errors.analysis'));
     } finally {
       this.analyzing.set(false);
     }
@@ -250,7 +250,7 @@ export class BuilderStore {
       this.tailoring.set(await this.flow.tailorText(this.text(), this.jobDescription()));
       this.applied.set(new Set());
     } catch (error) {
-      this.error.set(CvFlow.message(error, 'Tailoring failed. Please try again.'));
+      this.error.set(CvFlow.message(error, 'errors.tailorFailed'));
     } finally {
       this.tailoringBusy.set(false);
     }

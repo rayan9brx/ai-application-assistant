@@ -7,7 +7,10 @@ import { BuilderContent, BuilderEntry, BuilderSection, SectionKind, dateRange } 
  */
 export interface FitSuggestion {
   key: string;
+  /** Translation key, with its params. */
   label: string;
+  params: Record<string, string>;
+  /** A translation key or text from the CV (shown as is). */
   detail: string;
   remove: (content: BuilderContent) => void;
 }
@@ -51,8 +54,9 @@ export function fitSuggestions(content: BuilderContent, job = ''): FitSuggestion
   for (const entry of [...certificates].sort((a, b) => year(a) - year(b))) {
     suggestions.push({
       key: `cert:${entry.id}`,
-      label: `Certificate ${quote(entry.title)}`,
-      detail: dateRange(entry) || 'No date',
+      label: 'builder.fit.certificate',
+      params: { name: quote(entry.title) },
+      detail: dateRange(entry) || 'builder.fit.noDate',
       remove: removeEntry('certifications', entry.id),
     });
   }
@@ -71,8 +75,9 @@ export function fitSuggestions(content: BuilderContent, job = ''): FitSuggestion
     perEntry.set(bullet.entry.id, offered + 1);
     suggestions.push({
       key: `bullet:${bullet.entry.id}:${bullet.text}`,
-      label: `Project bullet ${quote(bullet.text)}`,
-      detail: bullet.entry.title || 'Project',
+      label: 'builder.fit.projectBullet',
+      params: { name: quote(bullet.text) },
+      detail: bullet.entry.title || 'builder.fit.project',
       remove: (c) => {
         const entry = sectionOf(c, 'projects')?.entries.find((e) => e.id === bullet.entry.id);
         const i = entry?.bullets.indexOf(bullet.text) ?? -1;
@@ -88,8 +93,9 @@ export function fitSuggestions(content: BuilderContent, job = ''): FitSuggestion
     const label = /^([^:]{1,40}):/.exec(line.trim())?.[1];
     suggestions.push({
       key: `skill:${line}`,
-      label: label ? `Skill group “${label.trim()}”` : `Skill line ${quote(line.trim())}`,
-      detail: label ? quote(line.slice(line.indexOf(':') + 1).trim(), 60) : 'Skills',
+      label: label ? 'builder.fit.skillGroup' : 'builder.fit.skillLine',
+      params: { name: label ? label.trim() : quote(line.trim()) },
+      detail: label ? quote(line.slice(line.indexOf(':') + 1).trim(), 60) : 'builder.fit.skills',
       remove: (c) => {
         const section = sectionOf(c, 'skills');
         if (!section) return;
@@ -108,8 +114,9 @@ export function fitSuggestions(content: BuilderContent, job = ''): FitSuggestion
   for (const entry of older) {
     suggestions.push({
       key: `job:${entry.id}`,
-      label: `Job ${quote([entry.title, entry.org].filter(Boolean).join(', '))}`,
-      detail: dateRange(entry) || 'No date',
+      label: 'builder.fit.job',
+      params: { name: quote([entry.title, entry.org].filter(Boolean).join(', ')) },
+      detail: dateRange(entry) || 'builder.fit.noDate',
       remove: removeEntry('experience', entry.id),
     });
   }

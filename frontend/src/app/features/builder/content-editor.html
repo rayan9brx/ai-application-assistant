@@ -4,17 +4,17 @@
 <section class="card" id="sec-contact" aria-labelledby="contact-title">
   <header class="card-head">
     <div class="contact-head">
-      <h3 id="contact-title">Contact Information</h3>
+      <h3 id="contact-title">{{ 'builder.contactInfo' | transloco }}</h3>
       @if (!editingContact()) {
         <p class="contact-line">
-          <strong>{{ content.contact.name || 'Your name' }}</strong>
+          <strong>{{ content.contact.name || ('builder.editor.yourName' | transloco) }}</strong>
           @if (contactSummary(content.contact)) {
             <span>{{ contactSummary(content.contact) }}</span>
           }
         </p>
       }
     </div>
-    <button type="button" class="icon" [attr.aria-label]="editingContact() ? 'Done editing contact information' : 'Edit contact information'"
+    <button type="button" class="icon" [attr.aria-label]="(editingContact() ? 'builder.editor.doneContact' : 'builder.editor.editContact') | transloco"
       [attr.aria-expanded]="editingContact()" (click)="editingContact.set(!editingContact())">
       @if (editingContact()) {
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7" /></svg>
@@ -27,29 +27,29 @@
     <div class="grid">
       @for (field of contactFields; track field.key) {
         <label [class.wide]="field.key === 'links'">
-          <span>{{ field.label }}</span>
-          <input [type]="field.type" [placeholder]="field.placeholder" [value]="content.contact[field.key]"
+          <span>{{ field.label | transloco }}</span>
+          <input [type]="field.type" [placeholder]="field.placeholder | transloco" [value]="content.contact[field.key]"
             (input)="setContact(field.key, value($event))" />
         </label>
       }
       <!-- Extra links (portfolio, website, Xing…): label + URL, shown with a link icon. -->
       <div class="wide extra-links">
-        <span class="field-label">More links</span>
+        <span class="field-label">{{ 'builder.editor.moreLinks' | transloco }}</span>
         @for (link of content.contact.extraLinks; track $index; let l = $index) {
           <div class="extra-link">
-            <input type="text" placeholder="Portfolio" [attr.aria-label]="'Link ' + (l + 1) + ' label'" [value]="link.label"
+            <input type="text" [placeholder]="'builder.editor.linkLabelPlaceholder' | transloco" [attr.aria-label]="'builder.editor.linkLabel' | transloco: { n: l + 1 }" [value]="link.label"
               (input)="setExtraLink(l, 'label', value($event))" />
-            <input type="url" placeholder="https://…" [id]="'extra-link-' + l" [attr.aria-label]="'Link ' + (l + 1) + ' URL'"
+            <input type="url" placeholder="https://…" [id]="'extra-link-' + l" [attr.aria-label]="'builder.editor.linkUrl' | transloco: { n: l + 1 }"
               [value]="link.url" (input)="setExtraLink(l, 'url', value($event))" />
-            <button type="button" class="icon small" [attr.aria-label]="'Remove link ' + (l + 1)" (click)="removeExtraLink(l)">
+            <button type="button" class="icon small" [attr.aria-label]="'builder.editor.removeLink' | transloco: { n: l + 1 }" (click)="removeExtraLink(l)">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
             </button>
           </div>
         }
         @if (content.contact.extraLinks.length < maxExtraLinks) {
-          <button type="button" class="link" (click)="addExtraLink()">+ Add link</button>
+          <button type="button" class="link" (click)="addExtraLink()">{{ 'builder.editor.addLink' | transloco }}</button>
         } @else {
-          <span class="field-hint">Up to {{ maxExtraLinks }} extra links.</span>
+          <span class="field-hint">{{ 'builder.editor.maxLinks' | transloco: { n: maxExtraLinks } }}</span>
         }
       </div>
     </div>
@@ -58,6 +58,8 @@
 
 @for (section of content.sections; track section.kind; let first = $first, last = $last) {
   @let meta = info(section.kind);
+  @let label = 'builder.sections.' + section.kind | transloco;
+  @let entryTitle = 'builder.entry.' + section.kind + '.title' | transloco;
   @let isOpen = open().has(section.kind);
   @let at = dropAt();
   <section class="card" [id]="'sec-' + section.kind" [class.hidden-section]="section.hidden"
@@ -66,37 +68,37 @@
     [class.drop-after]="at?.kind === section.kind && at?.after && dragging() !== section.kind"
     (dragover)="dragOver($event, section.kind)" (drop)="drop($event)">
     <header class="card-head">
-      <button type="button" class="icon drag-handle" draggable="true" [attr.aria-label]="'Reorder ' + meta.label + ' (drag, or use the arrow keys)'"
-        title="Drag to reorder" (dragstart)="dragStart($event, section.kind)" (dragend)="dragEnd()"
+      <button type="button" class="icon drag-handle" draggable="true" [attr.aria-label]="'builder.editor.reorder' | transloco: { label }"
+        [title]="'builder.editor.dragTitle' | transloco" (dragstart)="dragStart($event, section.kind)" (dragend)="dragEnd()"
         (keydown)="handleKey($event, section.kind)">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01" /></svg>
       </button>
       <button type="button" class="chevron" [attr.aria-expanded]="isOpen" [attr.aria-controls]="'body-' + section.kind"
         (click)="toggle(section.kind)">
         <svg viewBox="0 0 24 24" aria-hidden="true" [class.turned]="isOpen"><path d="M9 6l6 6-6 6" /></svg>
-        <h3 [id]="'title-' + section.kind">{{ meta.label }}</h3>
+        <h3 [id]="'title-' + section.kind">{{ label }}</h3>
         @if (section.hidden) {
-          <span class="tag">Hidden</span>
+          <span class="tag">{{ 'builder.editor.hidden' | transloco }}</span>
         } @else if (meta.type === 'entries' && section.entries.length) {
           <span class="count">{{ section.entries.length }}</span>
         }
       </button>
-      <button type="button" class="icon" [attr.aria-label]="'Add to ' + meta.label" (click)="add(section)">
+      <button type="button" class="icon" [attr.aria-label]="'builder.editor.addTo' | transloco: { label }" (click)="add(section)">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
       </button>
       <div class="section-menu">
         <button type="button" class="icon" aria-haspopup="menu" [attr.aria-expanded]="menuFor() === section.kind"
-          [attr.aria-label]="meta.label + ' options'" (click)="menuFor.set(menuFor() === section.kind ? null : section.kind)">
+          [attr.aria-label]="'builder.editor.options' | transloco: { label }" (click)="menuFor.set(menuFor() === section.kind ? null : section.kind)">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h.01M12 12h.01M18 12h.01" /></svg>
         </button>
         @if (menuFor() === section.kind) {
           <div class="menu" role="menu">
-            <button type="button" role="menuitem" [disabled]="first" (click)="move(section.kind, -1)">Move up</button>
-            <button type="button" role="menuitem" [disabled]="last" (click)="move(section.kind, 1)">Move down</button>
+            <button type="button" role="menuitem" [disabled]="first" (click)="move(section.kind, -1)">{{ 'builder.editor.moveUp' | transloco }}</button>
+            <button type="button" role="menuitem" [disabled]="last" (click)="move(section.kind, 1)">{{ 'builder.editor.moveDown' | transloco }}</button>
             <button type="button" role="menuitem" (click)="setHidden(section.kind, !section.hidden)">
-              {{ section.hidden ? 'Show section' : 'Hide section' }}
+              {{ (section.hidden ? 'builder.editor.showSection' : 'builder.editor.hideSection') | transloco }}
             </button>
-            <button type="button" role="menuitem" class="danger-item" (click)="clear(section.kind)">Delete</button>
+            <button type="button" role="menuitem" class="danger-item" (click)="clear(section.kind)">{{ 'builder.delete' | transloco }}</button>
           </div>
         }
       </div>
@@ -107,22 +109,22 @@
         @if (meta.type === 'text') {
           @if (section.kind === 'target') {
             <label>
-              <span class="sr-only">{{ meta.label }}</span>
-              <input type="text" maxlength="120" [placeholder]="meta.placeholder ?? ''" [value]="section.text"
+              <span class="sr-only">{{ label }}</span>
+              <input type="text" maxlength="120" [placeholder]="meta.placeholder ? ('builder.placeholders.' + section.kind | transloco) : ''" [value]="section.text"
                 (input)="setText(section.kind, value($event))" />
             </label>
           } @else {
             <label>
-              <span class="sr-only">{{ meta.label }}</span>
-              <textarea [rows]="section.kind === 'summary' ? 4 : 3" [placeholder]="meta.placeholder ?? ''"
+              <span class="sr-only">{{ label }}</span>
+              <textarea [rows]="section.kind === 'summary' ? 4 : 3" [placeholder]="meta.placeholder ? ('builder.placeholders.' + section.kind | transloco) : ''"
                 [value]="section.text" (input)="setText(section.kind, value($event))"
                 (paste)="pasteJoined($event, section.kind)" (blur)="joinText(section.kind)"></textarea>
             </label>
             @if (section.kind === 'summary') {
               @let length = section.text.trim().length;
               <p class="counter" [class.over]="length > summaryMax" aria-live="polite">
-                {{ length }} / {{ summaryMax }} characters
-                @if (length > summaryMax) { · Longer than 2 lines on the CV. Keep it to about {{ summaryMax }} characters. }
+                {{ 'builder.editor.chars' | transloco: { n: length, max: summaryMax } }}
+                @if (length > summaryMax) { {{ 'builder.editor.tooLong' | transloco: { max: summaryMax } }} }
               </p>
               <ng-container
                 *ngTemplateOutlet="ai; context: { key: 'summary', label: meta.label, line: section.text, kind: section.kind, id: '', index: 0 }" />
@@ -132,17 +134,17 @@
           @for (entry of section.entries; track entry.id; let i = $index, firstEntry = $first, lastEntry = $last) {
             <div class="entry" [id]="'entry-' + entry.id">
               <div class="entry-head">
-                <strong>{{ entry.title || meta.entryLabels?.title }}</strong>
+                <strong>{{ entry.title || entryTitle }}</strong>
                 <div class="entry-actions">
-                  <button type="button" class="icon small" aria-label="Move entry up" [disabled]="firstEntry"
+                  <button type="button" class="icon small" [attr.aria-label]="'builder.editor.entryUp' | transloco" [disabled]="firstEntry"
                     (click)="moveEntry(section.kind, entry.id, -1)">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6" /></svg>
                   </button>
-                  <button type="button" class="icon small" aria-label="Move entry down" [disabled]="lastEntry"
+                  <button type="button" class="icon small" [attr.aria-label]="'builder.editor.entryDown' | transloco" [disabled]="lastEntry"
                     (click)="moveEntry(section.kind, entry.id, 1)">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
                   </button>
-                  <button type="button" class="icon small" aria-label="Remove entry" (click)="removeEntry(section.kind, entry.id)">
+                  <button type="button" class="icon small" [attr.aria-label]="'builder.editor.removeEntry' | transloco" (click)="removeEntry(section.kind, entry.id)">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
                   </button>
                 </div>
@@ -151,17 +153,17 @@
                 <!-- Projects: title (with the tech stack), one year and an optional link. -->
                 <div class="grid">
                   <label>
-                    <span>Project title</span>
+                    <span>{{ 'builder.editor.projectTitle' | transloco }}</span>
                     <input type="text" placeholder="Finance Tracker | React, TypeScript, PostgreSQL" [value]="entry.title"
                       (input)="setEntry(section.kind, entry.id, 'title', value($event))" />
                   </label>
                   <label>
-                    <span>Year</span>
+                    <span>{{ 'builder.editor.year' | transloco }}</span>
                     <input type="text" inputmode="numeric" maxlength="4" placeholder="2024" [value]="entry.start"
                       (input)="setEntry(section.kind, entry.id, 'start', value($event))" />
                   </label>
                   <label>
-                    <span>Link <span class="field-hint">(optional)</span></span>
+                    <span>{{ 'builder.editor.link' | transloco }} <span class="field-hint">{{ 'builder.editor.optional' | transloco }}</span></span>
                     <input type="url" placeholder="github.com/you/finance-tracker" [value]="entry.link"
                       (input)="setEntry(section.kind, entry.id, 'link', value($event))" />
                   </label>
@@ -169,48 +171,48 @@
               } @else {
               <div class="grid">
                 <label>
-                  <span>{{ meta.entryLabels?.title }}</span>
+                  <span>{{ entryTitle }}</span>
                   <input type="text" [value]="entry.title" (input)="setEntry(section.kind, entry.id, 'title', value($event))" />
                 </label>
                 <label>
-                  <span>{{ meta.entryLabels?.org }}</span>
+                  <span>{{ 'builder.entry.' + section.kind + '.org' | transloco }}</span>
                   <input type="text" [value]="entry.org" (input)="setEntry(section.kind, entry.id, 'org', value($event))" />
                 </label>
                 <label>
-                  <span>Location</span>
+                  <span>{{ 'builder.editor.location' | transloco }}</span>
                   <input type="text" [value]="entry.location" (input)="setEntry(section.kind, entry.id, 'location', value($event))" />
                 </label>
                 <div class="dates">
                   <label>
-                    <span>Start</span>
+                    <span>{{ 'builder.editor.start' | transloco }}</span>
                     <input type="text" placeholder="2022" [value]="entry.start"
                       (input)="setEntry(section.kind, entry.id, 'start', value($event))" />
                   </label>
                   <label>
-                    <span>End</span>
-                    <input type="text" placeholder="2024" [value]="entry.present ? 'Present' : entry.end" [disabled]="entry.present"
+                    <span>{{ 'builder.editor.end' | transloco }}</span>
+                    <input type="text" placeholder="2024" [value]="entry.present ? ('builder.editor.present' | transloco) : entry.end" [disabled]="entry.present"
                       (input)="setEntry(section.kind, entry.id, 'end', value($event))" />
                   </label>
                   <label class="present">
                     <input type="checkbox" [checked]="entry.present" (change)="setPresent(section.kind, entry.id, checked($event))" />
-                    <span>Present</span>
+                    <span>{{ 'builder.editor.present' | transloco }}</span>
                   </label>
                 </div>
               </div>
               }
 
               <div class="bullets">
-                <span class="field-label">Bullet points</span>
+                <span class="field-label">{{ 'builder.editor.bullets' | transloco }}</span>
                 @for (bullet of entry.bullets; track $index; let b = $index) {
                   @let key = entry.id + ':' + b;
                   <div class="bullet">
                     <span class="dot" aria-hidden="true">•</span>
-                    <textarea rows="1" [id]="'bullet-' + entry.id + '-' + b" [attr.aria-label]="'Bullet ' + (b + 1)"
-                      placeholder="What did you do, and what was the result?" [value]="bullet"
+                    <textarea rows="1" [id]="'bullet-' + entry.id + '-' + b" [attr.aria-label]="'builder.editor.bullet' | transloco: { n: b + 1 }"
+                      [placeholder]="'builder.editor.bulletPlaceholder' | transloco" [value]="bullet"
                       (input)="setBullet(section.kind, entry.id, b, value($event))"
                       (paste)="pasteJoined($event, null)" (blur)="joinBullet(section.kind, entry.id, b)"
                       (keydown)="bulletKey($event, section.kind, entry.id)"></textarea>
-                    <button type="button" class="icon small" [attr.aria-label]="'Remove bullet ' + (b + 1)"
+                    <button type="button" class="icon small" [attr.aria-label]="'builder.editor.removeBullet' | transloco: { n: b + 1 }"
                       (click)="removeBullet(section.kind, entry.id, b)">
                       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
                     </button>
@@ -218,11 +220,11 @@
                   <ng-container
                     *ngTemplateOutlet="ai; context: { key, label: meta.label, line: bullet, kind: section.kind, id: entry.id, index: b }" />
                 }
-                <button type="button" class="link" (click)="addBullet(section.kind, entry.id)">+ Add bullet</button>
+                <button type="button" class="link" (click)="addBullet(section.kind, entry.id)">{{ 'builder.editor.addBullet' | transloco }}</button>
               </div>
             </div>
           } @empty {
-            <button type="button" class="empty" (click)="add(section)">+ Add {{ meta.entryLabels?.title?.toLowerCase() }}</button>
+            <button type="button" class="empty" (click)="add(section)">{{ 'builder.editor.addEntry' | transloco: { label: entryTitle } }}</button>
           }
         }
       </div>
@@ -237,22 +239,22 @@
     <div class="proposal" role="status">
       <p class="proposal-text">{{ proposal!.text }}</p>
       @if (proposal!.fix?.needsUserInput) {
-        <p class="note">Replace the [bracketed] part with a real value before you send the CV.</p>
+        <p class="note">{{ 'builder.editor.brackets' | transloco }}</p>
       } @else if (proposal!.fix?.explanation) {
         <p class="note">{{ proposal!.fix!.explanation }}</p>
       }
       <div class="proposal-actions">
-        <button type="button" class="accept" (click)="accept(key, kind, id, index)">Accept</button>
-        <button type="button" class="plain" (click)="dropProposal(key)">Discard</button>
+        <button type="button" class="accept" (click)="accept(key, kind, id, index)">{{ 'builder.editor.accept' | transloco }}</button>
+        <button type="button" class="plain" (click)="dropProposal(key)">{{ 'builder.editor.discard' | transloco }}</button>
       </div>
     </div>
   } @else {
     <div class="ai-row">
       <button type="button" class="ai" [disabled]="!line?.trim() || proposal?.busy" (click)="improve(key, label, line)">
-        {{ proposal?.busy ? 'Improving…' : '✨ Improve with AI' }}
+        {{ (proposal?.busy ? 'builder.editor.improving' : 'builder.editor.improve') | transloco }}
       </button>
       @if (proposal?.error) {
-        <span class="note">{{ proposal!.error }}</span>
+        <span class="note">{{ proposal!.error | transloco }}</span>
       }
     </div>
   }

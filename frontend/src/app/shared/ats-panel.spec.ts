@@ -1,6 +1,9 @@
 import { TestBed } from '@angular/core/testing';
 import { AtsPanel, AtsResult } from './ats-panel';
 import { SAMPLE_ATS_CV, SAMPLE_ATS_RESULT } from '../features/home/problem-section';
+import { translocoTesting } from '../testing/transloco-testing';
+
+beforeEach(() => TestBed.configureTestingModule({ imports: [translocoTesting()] }));
 
 const render = async (result: AtsResult) => {
   const fixture = TestBed.createComponent(AtsPanel);

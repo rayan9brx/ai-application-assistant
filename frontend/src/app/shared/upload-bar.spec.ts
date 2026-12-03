@@ -3,6 +3,9 @@ import { Router, provideRouter, withComponentInputBinding } from '@angular/route
 import { App } from '../app';
 import { routes } from '../app.routes';
 import { UploadBar } from './upload-bar';
+import { translocoTesting } from '../testing/transloco-testing';
+
+beforeEach(() => TestBed.configureTestingModule({ imports: [translocoTesting()] }));
 
 const dropEvent = (file: File) => {
   const event = new Event('drop', { bubbles: true, cancelable: true }) as DragEvent;

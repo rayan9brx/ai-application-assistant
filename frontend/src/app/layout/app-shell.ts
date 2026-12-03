@@ -9,7 +9,11 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { AdminRole } from '../core/admin-role';
+import { LocalizePath } from '../core/i18n';
+import { unprefixed } from '../core/i18n-paths';
+import { LangSwitch } from './lang-switch';
 import { APP_NAV, AppNavItem, isActive } from './app-shell-config';
 import { AuthService } from '../core/auth.service';
 import { APP_NAME } from '../core/brand';
@@ -29,7 +33,7 @@ type Menu = 'bell' | 'account' | 'services';
  */
 @Component({
   selector: 'app-shell',
-  imports: [Logo],
+  imports: [LangSwitch, LocalizePath, Logo, TranslocoPipe],
   templateUrl: './app-shell.html',
   styleUrl: './app-shell.scss',
 })
@@ -39,9 +43,9 @@ export class AppShell {
   readonly usage = inject(UsageStore);
   readonly theme = inject(ThemeService);
   readonly themes: { id: ThemeChoice; label: string }[] = [
-    { id: 'light', label: 'Light' },
-    { id: 'dark', label: 'Dark' },
-    { id: 'system', label: 'System' },
+    { id: 'light', label: 'shell.themes.light' },
+    { id: 'dark', label: 'shell.themes.dark' },
+    { id: 'system', label: 'shell.themes.system' },
   ];
   private readonly navigation = inject(Navigation);
   private readonly flow = inject(CvFlow);
@@ -53,7 +57,8 @@ export class AppShell {
 
   readonly nav = APP_NAV;
   readonly appName = APP_NAME;
-  readonly path = this.navigation.path;
+  /** Without the /de prefix, so both languages share the checks below. */
+  readonly path = computed(() => unprefixed(this.navigation.path()));
   /** /admin has no sidebar: a full-width page with a Back link and a Services menu in the top bar. */
   readonly adminLayout = computed(() => this.path().startsWith('/admin'));
   /** The Services menu on /admin: every sidebar item except Dashboard (the Back link covers it). */

@@ -1,21 +1,24 @@
 import { ChangeDetectionStrategy, Component, afterNextRender } from '@angular/core';
 import { AuthPreview } from './auth-preview';
+import { TranslocoPipe } from '@jsverse/transloco';
+import { LocalizePath } from '../../core/i18n';
 import { APP_NAME } from '../../core/brand';
 import { Logo } from '../../shared/logo';
 
 /** Full-screen layout of /login and /signup: logo, the projected form, product preview. */
 @Component({
   selector: 'app-auth-shell',
-  imports: [AuthPreview, Logo],
+  imports: [AuthPreview, LocalizePath, Logo, TranslocoPipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <a class="logo" href="/" [attr.aria-label]="appName + ' home'"><app-logo [size]="26" /></a>
+    <a class="logo" [href]="'/' | lp" [attr.aria-label]="'common.home' | transloco: { name: appName }"><app-logo [size]="26" /></a>
     <div class="form-side">
       <div class="form-wrap"><ng-content /></div>
       <!-- No site footer here, but German law wants these one click away from every page. -->
-      <nav class="legal" aria-label="Legal">
-        <a href="/imprint">Imprint</a><span aria-hidden="true">·</span><a href="/privacy">Privacy</a
-        ><span aria-hidden="true">·</span><a href="/terms">Terms</a>
+      <nav class="legal" [attr.aria-label]="'shell.legal' | transloco">
+        <a [href]="'/imprint' | lp">{{ 'footer.imprint' | transloco }}</a><span aria-hidden="true">·</span
+        ><a [href]="'/privacy' | lp">{{ 'footer.privacy' | transloco }}</a><span aria-hidden="true">·</span
+        ><a [href]="'/terms' | lp">{{ 'footer.terms' | transloco }}</a>
       </nav>
     </div>
     <div class="preview-side">

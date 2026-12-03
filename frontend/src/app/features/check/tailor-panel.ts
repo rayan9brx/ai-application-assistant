@@ -1,4 +1,5 @@
 import { Component, effect, inject, signal } from '@angular/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { CvChange, CvFlow } from '../../core/cv-flow';
 
 type Decision = 'pending' | 'accepted' | 'rejected' | 'missing';
@@ -6,11 +7,12 @@ type Decision = 'pending' | 'accepted' | 'rejected' | 'missing';
 /** Proposed tailoring changes for the job description, each with Accept / Reject. */
 @Component({
   selector: 'app-tailor-panel',
+  imports: [TranslocoPipe],
   template: `
     @if (flow.tailoring(); as tailoring) {
       @if (!tailoring.changes.length) {
         <p class="empty">
-          Your CV already fits this job well; we didn’t find lines worth rewriting.
+          {{ 'check.tailor.empty' | transloco }}
         </p>
       }
       <ol class="changes" role="list">
@@ -22,21 +24,21 @@ type Decision = 'pending' | 'accepted' | 'rejected' | 'missing';
             <p class="why">{{ change.reason }}</p>
             @switch (decisions()[i]) {
               @case ('accepted') {
-                <p class="status ok"><span aria-hidden="true">✓</span> Applied</p>
+                <p class="status ok"><span aria-hidden="true">✓</span> {{ 'check.tailor.applied' | transloco }}</p>
               }
               @case ('rejected') {
-                <p class="status">Rejected</p>
+                <p class="status">{{ 'check.tailor.rejected' | transloco }}</p>
               }
               @case ('missing') {
-                <p class="status warn">This line changed in your CV, so it wasn’t applied.</p>
+                <p class="status warn">{{ 'check.tailor.missing' | transloco }}</p>
               }
               @default {
                 <div class="actions">
                   <button class="cta cta-small" type="button" (click)="accept(i, change)">
-                    Accept
+                    {{ 'check.issue.accept' | transloco }}
                   </button>
                   <button class="cta cta-small cta-secondary" type="button" (click)="reject(i)">
-                    Reject
+                    {{ 'check.issue.reject' | transloco }}
                   </button>
                 </div>
               }
@@ -46,7 +48,7 @@ type Decision = 'pending' | 'accepted' | 'rejected' | 'missing';
       </ol>
       @if (tailoring.notes.length) {
         <div class="notes">
-          <p class="notes-title">Check these yourself</p>
+          <p class="notes-title">{{ 'check.tailor.notes' | transloco }}</p>
           <ul>
             @for (note of tailoring.notes; track note) {
               <li>{{ note }}</li>

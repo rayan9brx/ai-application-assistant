@@ -52,8 +52,8 @@ export class UsageStore {
       percent: limit ? Math.min(100, (used / limit) * 100) : 0,
     });
     return [
-      meter('CVs', usage.cvs, limits.cvs),
-      meter('AI uses this month', usage.aiUsesThisMonth, limits.aiUsesPerMonth),
+      meter('shell.meters.cvs', usage.cvs, limits.cvs),
+      meter('shell.meters.aiUses', usage.aiUsesThisMonth, limits.aiUsesPerMonth),
     ];
   });
 

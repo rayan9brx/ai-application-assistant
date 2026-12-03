@@ -136,10 +136,14 @@ export class AuthService {
   }
 
   /** A readable message for a Supabase Auth error. */
+  /** A translation key for the error (or Supabase's own message when there is none), else `fallback`. */
   static message(error: unknown, fallback: string): string {
     const message = (error as { message?: unknown })?.message;
     if (typeof message !== 'string' || !message) return fallback;
-    if (/fetch|network/i.test(message)) return 'We can’t reach the sign-in service. Try again.';
+    if (/fetch|network/i.test(message)) return 'auth.errors.network';
+    if (/invalid login credentials/i.test(message)) return 'auth.errors.invalidCredentials';
+    if (/already registered|already exists/i.test(message)) return 'auth.errors.alreadyRegistered';
+    if (/not confirmed/i.test(message)) return 'auth.errors.notConfirmed';
     return message;
   }
 }

@@ -1,28 +1,28 @@
 <section class="dashboard" aria-labelledby="dashboard-title">
   <header class="greeting">
-    <h1 id="dashboard-title">Welcome back{{ firstName() ? ', ' + firstName() : '' }} 👋</h1>
+    <h1 id="dashboard-title">{{ firstName() ? ('dashboard.welcomeName' | transloco: { name: firstName() }) : ('dashboard.welcome' | transloco) }}</h1>
     <p class="muted">{{ subline() }}</p>
   </header>
 
-  <a class="tailor-card" href="/tailor">
+  <a class="tailor-card" [href]="'/tailor' | lp">
     <span class="tailor-icon" aria-hidden="true">🎯</span>
     <span class="tailor-copy">
-      <strong>Applying for a job?</strong>
-      <span>Paste the ad and get a tailored CV, with your match score and every change to review.</span>
+      <strong>{{ 'dashboard.tailorTitle' | transloco }}</strong>
+      <span>{{ 'dashboard.tailorText' | transloco }}</span>
     </span>
-    <span class="tailor-go">Tailor my CV <span aria-hidden="true">→</span></span>
+    <span class="tailor-go">{{ 'dashboard.tailorGo' | transloco }} <span aria-hidden="true">→</span></span>
   </a>
 
   <ul class="features" role="list">
     <li>
-      <a class="feature" href="/check">
+      <a class="feature" [href]="'/check' | lp">
         <span class="feature-icon" aria-hidden="true">✨</span>
-        <strong>CV Checker</strong>
-        <span>Get your ATS score in seconds</span>
+        <strong>{{ 'dashboard.checkTitle' | transloco }}</strong>
+        <span>{{ 'dashboard.checkText' | transloco }}</span>
       </a>
     </li>
     <li>
-      <a class="feature" href="/builder/new">
+      <a class="feature" [href]="'/builder/new' | lp">
         <span class="feature-icon" aria-hidden="true">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" />
@@ -30,28 +30,28 @@
             <path d="M12 11v6M9 14h6" />
           </svg>
         </span>
-        <strong>Create new CV</strong>
-        <span>Build a CV from scratch or upload one</span>
+        <strong>{{ 'dashboard.newTitle' | transloco }}</strong>
+        <span>{{ 'dashboard.newText' | transloco }}</span>
       </a>
     </li>
   </ul>
 
   <section class="panel" aria-labelledby="cvs-title">
     <header class="panel-head">
-      <h2 id="cvs-title">Your CVs</h2>
+      <h2 id="cvs-title">{{ 'dashboard.yourCvs' | transloco }}</h2>
       <div class="controls">
-        <a class="cta cta-small new-cv" href="/builder/new">+ New CV</a>
-        <label class="sr-only" for="cv-sort">Sort by</label>
+        <a class="cta cta-small new-cv" [href]="'/builder/new' | lp">{{ 'dashboard.newCv' | transloco }}</a>
+        <label class="sr-only" for="cv-sort">{{ 'dashboard.sortBy' | transloco }}</label>
         <select id="cv-sort" [value]="sort()" (change)="setSort(value($event))">
-          <option value="edited">Last edited</option>
-          <option value="created">Created</option>
-          <option value="score">Score</option>
+          <option value="edited">{{ 'dashboard.sort.edited' | transloco }}</option>
+          <option value="created">{{ 'dashboard.sort.created' | transloco }}</option>
+          <option value="score">{{ 'dashboard.sort.score' | transloco }}</option>
         </select>
-        <div class="toggle" role="group" aria-label="View">
-          <button type="button" aria-label="Grid view" [attr.aria-pressed]="view() === 'grid'" (click)="setView('grid')">
+        <div class="toggle" role="group" [attr.aria-label]="'dashboard.view' | transloco">
+          <button type="button" [attr.aria-label]="'dashboard.grid' | transloco" [attr.aria-pressed]="view() === 'grid'" (click)="setView('grid')">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z" /></svg>
           </button>
-          <button type="button" aria-label="List view" [attr.aria-pressed]="view() === 'list'" (click)="setView('list')">
+          <button type="button" [attr.aria-label]="'dashboard.list' | transloco" [attr.aria-pressed]="view() === 'list'" (click)="setView('list')">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" /></svg>
           </button>
         </div>
@@ -59,7 +59,7 @@
     </header>
 
     @if (error()) {
-      <p class="error" role="alert">{{ error() }}</p>
+      <p class="error" role="alert">{{ error() | transloco }}</p>
     }
 
     <ng-template #createCard>
@@ -69,43 +69,43 @@
           tabindex="-1" aria-hidden="true" (change)="pick(picker)" />
         <button type="button" class="create-button" (click)="picker.click()">
           <span class="plus" aria-hidden="true">+</span>
-          <strong>Create new CV</strong>
-          <span>Click to upload a CV or drop a file here</span>
-          <small>PDF or Word (.docx), up to 5 MB</small>
+          <strong>{{ 'dashboard.newTitle' | transloco }}</strong>
+          <span>{{ 'dashboard.uploadText' | transloco }}</span>
+          <small>{{ 'dashboard.uploadHint' | transloco }}</small>
         </button>
       </div>
     </ng-template>
 
     @if (uploadError()) {
-      <p class="error" role="alert">{{ uploadError() }}</p>
+      <p class="error" role="alert">{{ uploadError() | transloco: { name: uploadName() } }}</p>
     }
 
     @let list = sorted();
     @if (cvs() === null) {
-      <p class="muted" role="status">Loading your CVs…</p>
+      <p class="muted" role="status">{{ 'dashboard.loading' | transloco }}</p>
     } @else if (list.length === 0) {
       <div class="grid">
         <ng-container *ngTemplateOutlet="createCard" />
       </div>
-      <p class="first-line">Upload your first CV to get your score</p>
+      <p class="first-line">{{ 'dashboard.first' | transloco }}</p>
     } @else if (view() === 'grid') {
       <ul class="grid" role="list">
         <li><ng-container *ngTemplateOutlet="createCard" /></li>
         @for (cv of list; track cv.id) {
           <li class="cv-card" [class.busy]="busyId() === cv.id">
             <button type="button" class="cv-open" [disabled]="!!busyId()" (click)="open(cv)"
-              [attr.aria-label]="'Open ' + cv.title">
-              <span class="paper" aria-hidden="true"><span class="paper-text">{{ cv.preview || 'No text yet' }}</span></span>
+              [attr.aria-label]="'dashboard.open' | transloco: { title: cv.title }">
+              <span class="paper" aria-hidden="true"><span class="paper-text">{{ cv.preview || ('dashboard.noText' | transloco) }}</span></span>
             </button>
             <div class="cv-info">
               <div class="cv-text">
                 <h3 [title]="cv.title">{{ cv.title }}</h3>
-                <p class="muted small">edited {{ ago(cv.updatedAt) }}</p>
+                <p class="muted small">{{ 'dashboard.edited' | transloco: { ago: ago(cv.updatedAt) } }}</p>
               </div>
               @if (cv.lastScore !== null) {
-                <app-score-ring class="ring" [value]="cv.lastScore" [attr.aria-label]="'Last score ' + cv.lastScore" role="img" />
+                <app-score-ring class="ring" [value]="cv.lastScore" [attr.aria-label]="'dashboard.lastScore' | transloco: { score: cv.lastScore }" role="img" />
               } @else {
-                <span class="unscored">Not scored</span>
+                <span class="unscored">{{ 'dashboard.notScored' | transloco }}</span>
               }
               <ng-container *ngTemplateOutlet="menu; context: { $implicit: cv }" />
             </div>
@@ -118,11 +118,11 @@
         <table>
           <thead>
             <tr>
-              <th scope="col">Name</th>
-              <th scope="col">Score</th>
-              <th scope="col" class="hide-sm">Last edited</th>
-              <th scope="col" class="hide-sm">Created</th>
-              <th scope="col"><span class="sr-only">Actions</span></th>
+              <th scope="col">{{ 'dashboard.cols.name' | transloco }}</th>
+              <th scope="col">{{ 'dashboard.cols.score' | transloco }}</th>
+              <th scope="col" class="hide-sm">{{ 'dashboard.cols.edited' | transloco }}</th>
+              <th scope="col" class="hide-sm">{{ 'dashboard.cols.created' | transloco }}</th>
+              <th scope="col"><span class="sr-only">{{ 'dashboard.cols.actions' | transloco }}</span></th>
             </tr>
           </thead>
           <tbody>
@@ -133,13 +133,13 @@
                 </td>
                 <td>
                   @if (cv.lastScore !== null) {
-                    <app-score-ring class="ring small" [value]="cv.lastScore" [attr.aria-label]="'Last score ' + cv.lastScore" role="img" />
+                    <app-score-ring class="ring small" [value]="cv.lastScore" [attr.aria-label]="'dashboard.lastScore' | transloco: { score: cv.lastScore }" role="img" />
                   } @else {
                     <span class="unscored">–</span>
                   }
                 </td>
                 <td class="muted hide-sm">{{ ago(cv.updatedAt) }}</td>
-                <td class="muted hide-sm">{{ cv.createdAt | date: 'mediumDate' }}</td>
+                <td class="muted hide-sm">{{ cv.createdAt | date: 'mediumDate' : undefined : i18n.locale() }}</td>
                 <td class="menu-cell"><ng-container *ngTemplateOutlet="menu; context: { $implicit: cv }" /></td>
               </tr>
             }
@@ -152,17 +152,17 @@
 
 <ng-template #menu let-cv>
   <div class="cv-menu">
-    <button type="button" class="dots" [attr.aria-label]="'Actions for ' + cv.title" aria-haspopup="menu"
+    <button type="button" class="dots" [attr.aria-label]="'dashboard.actionsFor' | transloco: { title: cv.title }" aria-haspopup="menu"
       [attr.aria-expanded]="menuFor() === cv.id" [disabled]="!!busyId()" (click)="toggleMenu(cv, $event)">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="1.6" /><circle cx="12" cy="12" r="1.6" /><circle cx="12" cy="19" r="1.6" /></svg>
     </button>
     @if (menuFor() === cv.id) {
       <div class="menu" role="menu">
-        <button type="button" role="menuitem" (click)="open(cv)">Open</button>
-        <button type="button" role="menuitem" (click)="askRename(cv)">Rename</button>
-        <button type="button" role="menuitem" (click)="duplicate(cv)">Duplicate</button>
-        <button type="button" role="menuitem" (click)="showHistory(cv)">Score history</button>
-        <button type="button" role="menuitem" class="danger-item" (click)="askDelete(cv)">Delete</button>
+        <button type="button" role="menuitem" (click)="open(cv)">{{ 'dashboard.menu.open' | transloco }}</button>
+        <button type="button" role="menuitem" (click)="askRename(cv)">{{ 'dashboard.menu.rename' | transloco }}</button>
+        <button type="button" role="menuitem" (click)="duplicate(cv)">{{ 'dashboard.menu.duplicate' | transloco }}</button>
+        <button type="button" role="menuitem" (click)="showHistory(cv)">{{ 'dashboard.menu.history' | transloco }}</button>
+        <button type="button" role="menuitem" class="danger-item" (click)="askDelete(cv)">{{ 'dashboard.menu.delete' | transloco }}</button>
       </div>
     }
   </div>
@@ -170,42 +170,42 @@
 
 <dialog #renameDialog class="dialog" aria-labelledby="rename-title">
   <form (submit)="rename($event)">
-    <h2 id="rename-title">Rename CV</h2>
-    <label class="sr-only" for="rename-input">New name</label>
+    <h2 id="rename-title">{{ 'dashboard.renameTitle' | transloco }}</h2>
+    <label class="sr-only" for="rename-input">{{ 'dashboard.newName' | transloco }}</label>
     <input id="rename-input" maxlength="200" autocomplete="off" [value]="newTitle()" (input)="newTitle.set(value($event))" />
     <div class="dialog-actions">
-      <button type="button" class="plain" (click)="closeDialog(renameDialog)">Cancel</button>
+      <button type="button" class="plain" (click)="closeDialog(renameDialog)">{{ 'common.cancel' | transloco }}</button>
       <button type="submit" class="cta cta-small" [disabled]="!newTitle().trim() || !!busyId()">
-        {{ busyId() ? 'Saving…' : 'Save' }}
+        {{ (busyId() ? 'common.saving' : 'common.save') | transloco }}
       </button>
     </div>
   </form>
 </dialog>
 
 <dialog #deleteDialog class="dialog" aria-labelledby="delete-title">
-  <h2 id="delete-title">Delete “{{ target()?.title }}”?</h2>
-  <p class="muted">This deletes the CV and its score history. It can’t be undone.</p>
+  <h2 id="delete-title">{{ 'dashboard.deleteTitle' | transloco: { title: target()?.title } }}</h2>
+  <p class="muted">{{ 'dashboard.deleteText' | transloco }}</p>
   <div class="dialog-actions">
-    <button type="button" class="plain" (click)="closeDialog(deleteDialog)">Cancel</button>
+    <button type="button" class="plain" (click)="closeDialog(deleteDialog)">{{ 'common.cancel' | transloco }}</button>
     <button type="button" class="danger" [disabled]="!!busyId()" (click)="remove()">
-      {{ busyId() ? 'Deleting…' : 'Delete' }}
+      {{ (busyId() ? 'dashboard.deleting' : 'common.delete') | transloco }}
     </button>
   </div>
 </dialog>
 
 <dialog #historyDialog class="dialog" aria-labelledby="history-title">
-  <h2 id="history-title">Score history</h2>
+  <h2 id="history-title">{{ 'dashboard.historyTitle' | transloco }}</h2>
   <p class="muted small">{{ target()?.title }}</p>
   @let runs = history()[target()?.id ?? ''];
   @if (!runs) {
-    <p class="muted" role="status">Loading history…</p>
+    <p class="muted" role="status">{{ 'dashboard.historyLoading' | transloco }}</p>
   } @else if (runs.length === 0) {
-    <p class="muted">No scores saved yet. Open the CV and score it.</p>
+    <p class="muted">{{ 'dashboard.historyEmpty' | transloco }}</p>
   } @else {
-    <ol class="history" role="list" aria-label="Score history, newest first">
+    <ol class="history" role="list" [attr.aria-label]="'dashboard.historyList' | transloco">
       @for (run of runs; track run.id) {
         <li>
-          <span class="when">{{ run.createdAt | date: 'short' }}</span>
+          <span class="when">{{ run.createdAt | date: 'short' : undefined : i18n.locale() }}</span>
           <span class="bar" aria-hidden="true"><span [style.width.%]="run.overallScore" [class]="scoreClass(run.overallScore)"></span></span>
           <span class="value">{{ run.overallScore }}</span>
         </li>
@@ -213,6 +213,6 @@
     </ol>
   }
   <div class="dialog-actions">
-    <button type="button" class="plain" (click)="closeDialog(historyDialog)">Close</button>
+    <button type="button" class="plain" (click)="closeDialog(historyDialog)">{{ 'common.close' | transloco }}</button>
   </div>
 </dialog>

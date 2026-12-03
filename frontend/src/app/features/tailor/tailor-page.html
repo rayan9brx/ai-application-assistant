@@ -1,19 +1,19 @@
 <section class="tailor" [class.wide]="step() === 'review'" aria-labelledby="tailor-title">
   @if (step() !== 'working') {
-    <ol class="stepper" aria-label="Progress">
-      @for (label of ['Job ad', 'Review', 'Done']; track label; let i = $index) {
+    <ol class="stepper" [attr.aria-label]="'tailor.progress' | transloco">
+      @for (label of ['tailor.steps.job', 'tailor.steps.review', 'tailor.steps.done']; track label; let i = $index) {
         @let n = i + 1;
         <li [class.current]="stepNumber() === n" [class.done]="stepNumber() > n"
           [attr.aria-current]="stepNumber() === n ? 'step' : null">
           <span class="step-dot" aria-hidden="true">{{ stepNumber() > n ? '✓' : n }}</span>
-          <span class="step-label">{{ label }}</span>
+          <span class="step-label">{{ label | transloco }}</span>
         </li>
       }
     </ol>
   }
 
   @if (error()) {
-    <p class="error" role="alert">{{ error() }}</p>
+    <p class="error" role="alert">{{ error() | transloco }}</p>
   }
 
   @switch (step()) {
@@ -21,18 +21,18 @@
     @case ('working') {
       <div class="progress card" role="status" aria-live="polite" aria-labelledby="tailor-title">
         <span class="spinner" aria-hidden="true"></span>
-        <h1 id="tailor-title">Tailoring your CV…</h1>
+        <h1 id="tailor-title">{{ 'tailor.working' | transloco }}</h1>
         <ol class="progress-steps" role="list">
           @for (label of progressSteps; track label; let i = $index) {
             @let state = progressState(i);
             <li [attr.data-state]="state">
               <span class="tick" aria-hidden="true">@if (state === 'done') { ✓ }</span>
-              {{ label }}
-              <span class="sr-only">{{ state === 'done' ? '(done)' : state === 'current' ? '(in progress)' : '' }}</span>
+              {{ label | transloco }}
+              <span class="sr-only">{{ state === 'done' ? ('tailor.stateDone' | transloco) : state === 'current' ? ('tailor.stateCurrent' | transloco) : '' }}</span>
             </li>
           }
         </ol>
-        <p class="muted small">About a minute. We only rephrase, reorder and emphasize what’s really in your CV.</p>
+        <p class="muted small">{{ 'tailor.workingNote' | transloco }}</p>
       </div>
     }
 
@@ -44,52 +44,52 @@
 
       <div class="narrow">
         <header class="head">
-          <h1 id="tailor-title">Tailor your CV to a job</h1>
-          <p class="muted">Paste a job ad. We match your CV to it in about a minute.</p>
+          <h1 id="tailor-title">{{ 'tailor.title' | transloco }}</h1>
+          <p class="muted">{{ 'tailor.lede' | transloco }}</p>
         </header>
 
-        <section class="card job" aria-label="Job ad">
-          <div class="tabs" role="tablist" aria-label="How to add the job ad">
+        <section class="card job" [attr.aria-label]="'tailor.jobAd' | transloco">
+          <div class="tabs" role="tablist" [attr.aria-label]="'tailor.howAdd' | transloco">
             <button type="button" role="tab" id="tab-text" aria-controls="panel-job" [attr.aria-selected]="jobMode() === 'text'"
-              (click)="jobMode.set('text')">Paste text</button>
+              (click)="jobMode.set('text')">{{ 'tailor.pasteText' | transloco }}</button>
             <button type="button" role="tab" id="tab-link" aria-controls="panel-job" [attr.aria-selected]="jobMode() === 'link'"
-              (click)="jobMode.set('link')">Paste link</button>
+              (click)="jobMode.set('link')">{{ 'tailor.pasteLink' | transloco }}</button>
           </div>
 
           <div id="panel-job" role="tabpanel" [attr.aria-labelledby]="jobMode() === 'text' ? 'tab-text' : 'tab-link'">
             @if (jobMode() === 'link') {
-              <label class="sr-only" for="job-link">Link to the job ad</label>
+              <label class="sr-only" for="job-link">{{ 'tailor.linkLabel' | transloco }}</label>
               <div class="link-row">
-                <input id="job-link" type="url" inputmode="url" placeholder="https://company.com/jobs/frontend-developer"
+                <input id="job-link" type="url" inputmode="url" [placeholder]="'tailor.linkPlaceholder' | transloco"
                   [value]="jobLink()" (input)="jobLink.set(value($event))" (keydown.enter)="loadLink()" />
                 <button type="button" class="cta cta-small" [disabled]="!jobLink().trim() || fetching()" (click)="loadLink()">
-                  {{ fetching() ? 'Reading…' : 'Load ad' }}
+                  {{ (fetching() ? 'tailor.reading' : 'tailor.loadAd') | transloco }}
                 </button>
               </div>
-              <p class="muted small">Works with most job boards and career pages. If a site blocks us, paste the text instead.</p>
+              <p class="muted small">{{ 'tailor.linkHint' | transloco }}</p>
             } @else {
-              <label class="sr-only" for="job-text">Job ad text</label>
+              <label class="sr-only" for="job-text">{{ 'tailor.textLabel' | transloco }}</label>
               <textarea id="job-text" rows="12" maxlength="15000"
-                placeholder="Paste the whole job ad here: job title, company, responsibilities and requirements.&#10;&#10;The more you paste, the better we can match your CV."
+                [placeholder]="'tailor.textPlaceholder' | transloco"
                 [value]="jobText()" (input)="jobText.set(value($event))"></textarea>
             }
           </div>
 
-          @if (linkNote()) { <p class="note" role="status">{{ linkNote() }}</p> }
+          @if (linkNote()) { <p class="note" role="status">{{ linkNote() | transloco }}</p> }
 
           @if (jobText().trim() && (company() || jobTitle() || editing())) {
-            <div class="chips" aria-label="Detected from the ad">
-              <span class="chips-label">Detected</span>
+            <div class="chips" [attr.aria-label]="'tailor.detectedLabel' | transloco">
+              <span class="chips-label">{{ 'tailor.detected' | transloco }}</span>
               @for (field of ['jobTitle', 'company']; track field) {
                 @let f = $any(field);
                 @let current = f === 'company' ? company() : jobTitle();
-                @let label = f === 'company' ? 'Company' : 'Job title';
+                @let label = (f === 'company' ? 'tailor.company' : 'tailor.jobTitle') | transloco;
                 @if (editing() === f) {
                   <input class="chip-input" [attr.aria-label]="label" [value]="current" [attr.maxlength]="f === 'company' ? 120 : 160"
                     (keydown.enter)="setChip(f, value($event))" (keydown.escape)="editing.set(null); $event.stopPropagation()"
                     (blur)="setChip(f, value($event))" />
                 } @else if (current) {
-                  <button type="button" class="chip" (click)="editChip(f)" [attr.aria-label]="label + ': ' + current + '. Edit'">
+                  <button type="button" class="chip" (click)="editChip(f)" [attr.aria-label]="'tailor.editChip' | transloco: { label, value: current }">
                     <span class="chip-key">{{ label }}</span> {{ current }}
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L18.5 9.5a2.1 2.1 0 0 0-4-4L4 16zM13.5 6.5l4 4" /></svg>
                   </button>
@@ -103,11 +103,11 @@
 
         <!-- Base CV: one compact row with a dropdown. -->
         <div class="using" (dragover)="dragOver($event)" (dragleave)="dragging.set(false)" (drop)="drop($event)" [class.dragging]="dragging()">
-          <span class="using-label" id="using-label">Using CV:</span>
+          <span class="using-label" id="using-label">{{ 'tailor.using' | transloco }}</span>
           @if (cvs() === null) {
-            <span class="muted small" role="status">Loading your CVs…</span>
+            <span class="muted small" role="status">{{ 'dashboard.loading' | transloco }}</span>
           } @else if (!cvs()!.length && !file()) {
-            <span class="muted small">No CV yet.</span>
+            <span class="muted small">{{ 'tailor.noCv' | transloco }}</span>
           } @else {
             <div class="cv-picker">
               <button type="button" class="cv-trigger" aria-haspopup="listbox" aria-labelledby="using-label cv-current"
@@ -121,7 +121,7 @@
                     <span class="cv-title">{{ c.title }}</span>
                     @if (c.lastScore !== null) { <span class="score" [attr.data-tone]="tone(c.lastScore)">{{ c.lastScore }}</span> }
                   } @else {
-                    <span class="cv-title">Choose a CV</span>
+                    <span class="cv-title">{{ 'tailor.choose' | transloco }}</span>
                   }
                 </span>
                 <svg class="caret" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
@@ -131,7 +131,7 @@
                   @if (file(); as f) {
                     <button type="button" role="option" class="cv-option" [attr.aria-selected]="baseId() === upload" (click)="setBase(upload)">
                       <span class="thumb file" aria-hidden="true">{{ f.name.split('.').pop()?.toUpperCase() }}</span>
-                      <span class="cv-text"><span class="cv-title">{{ f.name }}</span><span class="muted tiny">Uploaded from device</span></span>
+                      <span class="cv-text"><span class="cv-title">{{ f.name }}</span><span class="muted tiny">{{ 'tailor.uploaded' | transloco }}</span></span>
                     </button>
                   }
                   @for (c of cvs(); track c.id) {
@@ -139,10 +139,10 @@
                       <span class="thumb" aria-hidden="true"><span class="thumb-text">{{ c.preview }}</span></span>
                       <span class="cv-text">
                         <span class="cv-title">{{ c.title }}</span>
-                        <span class="muted tiny">edited {{ ago(c.updatedAt) }}@if (c.tailoring; as t) { · tailored for {{ t.company || t.jobTitle || 'a job' }} }</span>
+                        <span class="muted tiny">{{ 'tailor.edited' | transloco: { ago: ago(c.updatedAt) } }}@if (c.tailoring; as t) { {{ 'tailor.tailoredFor' | transloco: { name: t.company || t.jobTitle || ('tailor.aJob' | transloco) } }} }</span>
                       </span>
                       @if (c.lastScore !== null) {
-                        <app-score-ring class="ring" [value]="c.lastScore" role="img" [attr.aria-label]="'Last score ' + c.lastScore" />
+                        <app-score-ring class="ring" [value]="c.lastScore" role="img" [attr.aria-label]="'dashboard.lastScore' | transloco: { score: c.lastScore }" />
                       }
                     </button>
                   }
@@ -150,22 +150,22 @@
               }
             </div>
           }
-          <button type="button" class="text-link" (click)="picker.click()">Upload new</button>
+          <button type="button" class="text-link" (click)="picker.click()">{{ 'tailor.uploadNew' | transloco }}</button>
         </div>
-        @if (fileError()) { <p class="error small" role="alert">{{ fileError() }}</p> }
+        @if (fileError()) { <p class="error small" role="alert">{{ fileError() | transloco }}</p> }
 
         <div class="go-row">
           <button type="button" class="cta go" [disabled]="!canTailor()" [attr.aria-describedby]="blockedHint() ? 'go-hint' : null"
-            (click)="tailor()">Tailor my CV ✨</button>
+            (click)="tailor()">{{ 'tailor.go' | transloco }}</button>
           @let left = usage.aiUsesLeft();
           @if (blockedHint()) {
-            <p class="hint" id="go-hint">{{ blockedHint() }}</p>
+            <p class="hint" id="go-hint">{{ blockedHint() | transloco }}</p>
           } @else if (left === 0) {
-            <p class="uses empty" id="go-hint">You’ve used all AI uses this month. <a href="/pricing">Upgrade for unlimited tailoring</a></p>
+            <p class="uses empty" id="go-hint">{{ 'tailor.usedAll' | transloco }} <a [href]="'/pricing' | lp">{{ 'tailor.upgrade' | transloco }}</a></p>
           }
           <p class="muted tiny">
-            Your original CV stays unchanged.
-            @if (left !== null && left > 0) { · Uses 1 AI use, {{ left }} left this month }
+            {{ 'tailor.unchanged' | transloco }}
+            @if (left !== null && left > 0) { {{ 'tailor.usesLeft' | transloco: { n: left } }} }
           </p>
         </div>
       </div>
@@ -175,31 +175,31 @@
     @case ('review') {
       @let r = result()!;
       @let kw = keywords();
-      <h1 id="tailor-title" class="sr-only">Review your tailored CV</h1>
+      <h1 id="tailor-title" class="sr-only">{{ 'tailor.reviewTitle' | transloco }}</h1>
 
-      <section class="summary card" aria-label="Job match">
+      <section class="summary card" [attr.aria-label]="'tailor.jobMatch' | transloco">
         <div class="match">
           <span class="ring-box">
-            <app-score-ring class="big-ring" [value]="r.matchBefore" suffix="%" role="img" [attr.aria-label]="'Match before: ' + r.matchBefore + '%'" />
-            <span class="ring-label">Before</span>
+            <app-score-ring class="big-ring" [value]="r.matchBefore" suffix="%" role="img" [attr.aria-label]="'tailor.matchBefore' | transloco: { n: r.matchBefore }" />
+            <span class="ring-label">{{ 'tailor.before' | transloco }}</span>
           </span>
           <span class="match-arrow" aria-hidden="true">→</span>
           <span class="ring-box">
-            <app-score-ring class="big-ring" [value]="matchNow()" suffix="%" role="img" [attr.aria-label]="'Match after: ' + matchNow() + '%'" />
-            <span class="ring-label">After</span>
+            <app-score-ring class="big-ring" [value]="matchNow()" suffix="%" role="img" [attr.aria-label]="'tailor.matchAfter' | transloco: { n: matchNow() }" />
+            <span class="ring-label">{{ 'tailor.after' | transloco }}</span>
           </span>
         </div>
         <div class="kw">
           <p class="kw-title">
-            @if (kw.added.length) { <strong>+{{ kw.added.length }} keyword{{ kw.added.length === 1 ? '' : 's' }} added</strong> }
-            @else { <strong>Accept changes to add job keywords</strong> }
+            @if (kw.added.length) { <strong>{{ kw.added.length === 1 ? ('tailor.addedOne' | transloco) : ('tailor.added' | transloco: { n: kw.added.length }) }}</strong> }
+            @else { <strong>{{ 'tailor.acceptToAdd' | transloco }}</strong> }
           </p>
           @if (kw.added.length) {
-            <ul class="pills" role="list" aria-label="Keywords added">@for (k of kw.added; track k) { <li class="pill good">+ {{ k }}</li> }</ul>
+            <ul class="pills" role="list" [attr.aria-label]="'tailor.keywordsAdded' | transloco">@for (k of kw.added; track k) { <li class="pill good">+ {{ k }}</li> }</ul>
           }
           @if (kw.missing.length) {
-            <p class="kw-label">Still missing <span class="muted">· add only if true</span></p>
-            <ul class="pills" role="list" aria-label="Keywords still missing">@for (k of kw.missing; track k) { <li class="pill bad">{{ k }}</li> }</ul>
+            <p class="kw-label">{{ 'tailor.stillMissing' | transloco }} <span class="muted">{{ 'tailor.onlyIfTrue' | transloco }}</span></p>
+            <ul class="pills" role="list" [attr.aria-label]="'tailor.keywordsMissing' | transloco">@for (k of kw.missing; track k) { <li class="pill bad">{{ k }}</li> }</ul>
           }
         </div>
       </section>
@@ -207,52 +207,52 @@
       <div class="split">
         <section class="changes" aria-labelledby="changes-title">
           <div class="changes-head">
-            <h2 id="changes-title">Changes <span class="muted">{{ acceptedCount() }} of {{ r.changes.length }} accepted</span></h2>
+            <h2 id="changes-title">{{ 'tailor.changes' | transloco }} <span class="muted">{{ 'tailor.acceptedOf' | transloco: { a: acceptedCount(), n: r.changes.length } }}</span></h2>
             @if (pendingCount()) {
-              <button type="button" class="cta cta-small" (click)="acceptAll()">Accept all</button>
+              <button type="button" class="cta cta-small" (click)="acceptAll()">{{ 'tailor.acceptAll' | transloco }}</button>
             }
           </div>
           @for (group of groups(); track group.id) {
-            <h3 class="group">{{ group.label }}</h3>
+            <h3 class="group">{{ group.label | transloco }}</h3>
             <ul class="change-list" role="list">
               @for (item of group.items; track item.index) {
                 @let d = decisions()[item.index];
                 <li class="change" [attr.data-decision]="d">
-                  <p class="before"><span class="sr-only">Before: </span>{{ item.change.original }}</p>
-                  <p class="after"><span class="sr-only">After: </span>{{ item.change.replacement }}</p>
+                  <p class="before"><span class="sr-only">{{ 'tailor.beforeSr' | transloco }}</span>{{ item.change.original }}</p>
+                  <p class="after"><span class="sr-only">{{ 'tailor.afterSr' | transloco }}</span>{{ item.change.replacement }}</p>
                   @if (item.change.reason) { <p class="reason">{{ item.change.reason }}</p> }
                   @if (applied().conflicts.has(item.index)) {
-                    <p class="conflict">This line was already changed by another accepted change.</p>
+                    <p class="conflict">{{ 'tailor.conflict' | transloco }}</p>
                   }
                   <div class="decide">
                     <button type="button" class="small-btn accept" [attr.aria-pressed]="d === 'accepted'" (click)="decide(item.index, 'accepted')">
-                      {{ d === 'accepted' ? 'Accepted ✓' : 'Accept' }}
+                      {{ (d === 'accepted' ? 'tailor.accepted' : 'tailor.accept') | transloco }}
                     </button>
                     <button type="button" class="small-btn reject" [attr.aria-pressed]="d === 'rejected'" (click)="decide(item.index, 'rejected')">
-                      {{ d === 'rejected' ? 'Rejected' : 'Reject' }}
+                      {{ (d === 'rejected' ? 'tailor.rejected' : 'tailor.reject') | transloco }}
                     </button>
                   </div>
                 </li>
               }
             </ul>
           } @empty {
-            <p class="muted">No changes needed. Your CV already fits this job well.</p>
+            <p class="muted">{{ 'tailor.noChanges' | transloco }}</p>
           }
           @if (r.notes.length) {
-            <h3 class="group">Notes</h3>
+            <h3 class="group">{{ 'tailor.notes' | transloco }}</h3>
             <ul class="notes">@for (n of r.notes; track $index) { <li>{{ n }}</li> }</ul>
           }
         </section>
 
-        <section class="preview" aria-label="Live preview of the tailored CV">
+        <section class="preview" [attr.aria-label]="'tailor.preview' | transloco">
           <app-cv-sheet class="sheet" [text]="applied().text" [template]="previewTemplate" />
         </section>
       </div>
 
       <div class="save-bar">
-        <button type="button" class="cta cta-secondary cta-small" (click)="back()">← Back</button>
-        <p class="muted tiny save-name">Saves as <strong>{{ saveTitle() }}</strong></p>
-        <button type="button" class="cta cta-small" [disabled]="saving()" (click)="save()">{{ saving() ? 'Saving…' : 'Save as new CV' }}</button>
+        <button type="button" class="cta cta-secondary cta-small" (click)="back()">{{ 'tailor.back' | transloco }}</button>
+        <p class="muted tiny save-name">{{ 'tailor.savesAs' | transloco }} <strong>{{ saveTitle() }}</strong></p>
+        <button type="button" class="cta cta-small" [disabled]="saving()" (click)="save()">{{ (saving() ? 'tailor.saving' : 'tailor.saveNew') | transloco }}</button>
       </div>
     }
 
@@ -261,16 +261,16 @@
       <div class="narrow">
         <div class="done card">
           <p class="done-icon" aria-hidden="true">✓</p>
-          <h1 id="tailor-title">Your tailored CV is ready</h1>
+          <h1 id="tailor-title">{{ 'tailor.readyTitle' | transloco }}</h1>
           <p class="done-name">{{ saveTitle() }}</p>
-          <p class="muted small">Saved in My Documents · estimated job match {{ matchNow() }}%</p>
+          <p class="muted small">{{ 'tailor.savedIn' | transloco: { n: matchNow() } }}</p>
           <div class="done-actions">
             <button type="button" class="cta" [disabled]="downloading()" (click)="download()">
-              {{ downloading() ? 'Preparing…' : 'Download PDF' }}
+              {{ (downloading() ? 'tailor.preparing' : 'tailor.download') | transloco }}
             </button>
-            <button type="button" class="cta cta-secondary" (click)="openBuilder()">Open in builder</button>
+            <button type="button" class="cta cta-secondary" (click)="openBuilder()">{{ 'tailor.openBuilder' | transloco }}</button>
           </div>
-          <button type="button" class="text-link" (click)="startOver()">Tailor for another job</button>
+          <button type="button" class="text-link" (click)="startOver()">{{ 'tailor.another' | transloco }}</button>
         </div>
       </div>
     }

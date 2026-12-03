@@ -1,17 +1,19 @@
 import { Component, inject, signal } from '@angular/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { AuthService } from '../../core/auth.service';
+import { LocalizePath } from '../../core/i18n';
 import { CvApi, Profile } from '../../core/cv-api';
 import { CvFlow } from '../../core/cv-flow';
 import { JobPreferences } from './job-preferences';
 import { Navigation } from '../../core/navigation';
 import { MIN_PASSWORD } from '../auth/signup-page';
 
-const PLAN_LABELS: Record<Profile['plan'], string> = { free: 'Free', pro: 'Pro', lifetime: 'Lifetime' };
+const PLAN_LABELS: Record<Profile['plan'], string> = { free: 'settings.plans.free', pro: 'settings.plans.pro', lifetime: 'settings.plans.lifetime' };
 
 /** /settings: name, password, job preferences, plan and account deletion. */
 @Component({
   selector: 'app-settings-page',
-  imports: [JobPreferences],
+  imports: [JobPreferences, LocalizePath, TranslocoPipe],
   templateUrl: './settings-page.html',
   styleUrls: ['../auth/account-forms.scss', './settings-page.scss'],
 })
@@ -36,7 +38,7 @@ export class SettingsPage {
         this.profile.set(profile);
         this.name.set(profile.fullName ?? '');
       },
-      (error) => this.loadError.set(CvFlow.message(error, 'Your settings couldn’t be loaded.')),
+      (error) => this.loadError.set(CvFlow.message(error, 'settings.errors.load')),
     );
   }
 
@@ -54,7 +56,7 @@ export class SettingsPage {
       await this.auth.updateName(this.name()).catch(() => undefined);
       this.nameState.set({ done: true });
     } catch (error) {
-      this.nameState.set({ error: CvFlow.message(error, 'Saving your name failed.') });
+      this.nameState.set({ error: CvFlow.message(error, 'settings.errors.name') });
     }
   }
 
@@ -62,7 +64,7 @@ export class SettingsPage {
     event.preventDefault();
     if (this.passwordState().busy) return;
     if (this.password().length < MIN_PASSWORD) {
-      this.passwordState.set({ error: `Use a password of at least ${MIN_PASSWORD} characters.` });
+      this.passwordState.set({ error: 'auth.errors.shortPassword' });
       return;
     }
     this.passwordState.set({ busy: true });
@@ -71,7 +73,7 @@ export class SettingsPage {
       this.password.set('');
       this.passwordState.set({ done: true });
     } catch (error) {
-      this.passwordState.set({ error: AuthService.message(error, 'Changing your password failed.') });
+      this.passwordState.set({ error: AuthService.message(error, 'settings.errors.password') });
     }
   }
 
@@ -85,7 +87,7 @@ export class SettingsPage {
       await this.navigation.go('/');
     } catch (error) {
       this.deleteState.set({
-        error: CvFlow.message(error, 'Deleting your account failed. Nothing was deleted.'),
+        error: CvFlow.message(error, 'settings.errors.delete'),
       });
     }
   }

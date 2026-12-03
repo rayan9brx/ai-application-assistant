@@ -3,6 +3,9 @@ import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { CvCheckPage } from '../features/check/cv-check-page';
 import { CvFlow, CvScore } from './cv-flow';
+import { translocoTesting } from '../testing/transloco-testing';
+
+beforeEach(() => TestBed.configureTestingModule({ imports: [translocoTesting()] }));
 
 const CV =
   'Taylor Brooks\n\nExperience\n- Responsible for website updates\n\nSkills\nReact, TypeScript';
@@ -133,6 +136,7 @@ describe('CvFlow', () => {
     // A fresh app instance is what a page refresh gives us.
     TestBed.resetTestingModule();
     TestBed.configureTestingModule({
+      imports: [translocoTesting()],
       providers: [provideHttpClient(), provideHttpClientTesting()],
     });
     const reloaded = TestBed.inject(CvFlow);
@@ -153,6 +157,7 @@ describe('CvFlow', () => {
     localStorage.setItem('rezumo.cv-check.v1', '{"cvText": 5');
     TestBed.resetTestingModule();
     TestBed.configureTestingModule({
+      imports: [translocoTesting()],
       providers: [provideHttpClient(), provideHttpClientTesting()],
     });
     http = TestBed.inject(HttpTestingController);

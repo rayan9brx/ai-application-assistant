@@ -1,94 +1,92 @@
 <div class="settings">
   <header>
-    <p class="pill-badge">Settings</p>
-    <h1 id="settings-title">Your account</h1>
+    <p class="pill-badge">{{ 'settings.badge' | transloco }}</p>
+    <h1 id="settings-title">{{ 'settings.title' | transloco }}</h1>
     <p class="lede">{{ auth.user()?.email }}</p>
   </header>
   @if (loadError()) {
-    <p class="error" role="alert">{{ loadError() }}</p>
+    <p class="error" role="alert">{{ loadError() | transloco }}</p>
   }
 
   <section class="auth-card" aria-labelledby="settings-name">
-    <h2 id="settings-name">Name</h2>
+    <h2 id="settings-name">{{ 'settings.name' | transloco }}</h2>
     <form (submit)="saveName($event)" novalidate>
       @if (nameState().error) {
-        <p class="error" role="alert">{{ nameState().error }}</p>
+        <p class="error" role="alert">{{ nameState().error! | transloco }}</p>
       }
       @if (nameState().done) {
-        <p class="notice" role="status">Your name is saved.</p>
+        <p class="notice" role="status">{{ 'settings.nameSaved' | transloco }}</p>
       }
       <div class="field">
-        <label for="settings-full-name">Full name</label>
+        <label for="settings-full-name">{{ 'settings.fullName' | transloco }}</label>
         <input id="settings-full-name" autocomplete="name" maxlength="200" [value]="name()"
           (input)="name.set(value($event))" />
       </div>
       <button class="cta cta-small" type="submit" [disabled]="!profile() || nameState().busy">
-        {{ nameState().busy ? 'Saving…' : 'Save name' }}
+        {{ (nameState().busy ? 'settings.saving' : 'settings.saveName') | transloco }}
       </button>
     </form>
   </section>
 
   <section class="auth-card" aria-labelledby="settings-password">
-    <h2 id="settings-password">Password</h2>
+    <h2 id="settings-password">{{ 'settings.password' | transloco }}</h2>
     <form (submit)="savePassword($event)" novalidate>
       @if (passwordState().error) {
-        <p class="error" role="alert">{{ passwordState().error }}</p>
+        <p class="error" role="alert">{{ passwordState().error! | transloco: { n: minPassword } }}</p>
       }
       @if (passwordState().done) {
-        <p class="notice" role="status">Your password is changed.</p>
+        <p class="notice" role="status">{{ 'settings.passwordChanged' | transloco }}</p>
       }
       <div class="field">
-        <label for="settings-new-password">New password</label>
+        <label for="settings-new-password">{{ 'settings.newPassword' | transloco }}</label>
         <input id="settings-new-password" type="password" autocomplete="new-password"
           aria-describedby="settings-password-help" [value]="password()"
           (input)="password.set(value($event))" />
-        <p class="help" id="settings-password-help">At least {{ minPassword }} characters.</p>
+        <p class="help" id="settings-password-help">{{ 'auth.minCharsDot' | transloco: { n: minPassword } }}</p>
       </div>
       <button class="cta cta-small" type="submit" [disabled]="passwordState().busy">
-        {{ passwordState().busy ? 'Saving…' : 'Change password' }}
+        {{ (passwordState().busy ? 'settings.saving' : 'settings.changePassword') | transloco }}
       </button>
     </form>
   </section>
 
   <section class="auth-card" aria-labelledby="settings-preferences">
-    <h2 id="settings-preferences">Job preferences</h2>
+    <h2 id="settings-preferences">{{ 'settings.preferences' | transloco }}</h2>
     <app-job-preferences />
   </section>
 
   <section class="auth-card" aria-labelledby="settings-plan">
-    <h2 id="settings-plan">Plan</h2>
+    <h2 id="settings-plan">{{ 'settings.plan' | transloco }}</h2>
     @if (profile(); as p) {
-      <p class="plan"><strong>{{ planLabel(p.plan) }}</strong> plan</p>
+      <p class="plan" [innerHTML]="'settings.planLine' | transloco: { plan: planLabel(p.plan) | transloco }"></p>
       @if (p.plan === 'free') {
-        <p class="help">Compare what Pro and Lifetime add on the <a href="/pricing">pricing page</a>.</p>
+        <p class="help">{{ 'settings.compareA' | transloco }} <a [href]="'/pricing' | lp">{{ 'settings.pricingPage' | transloco }}</a>.</p>
       }
     } @else {
-      <p class="help" role="status">Loading…</p>
+      <p class="help" role="status">{{ 'settings.loading' | transloco }}</p>
     }
   </section>
 
   <section class="auth-card danger-zone" aria-labelledby="settings-delete">
-    <h2 id="settings-delete">Delete my account</h2>
+    <h2 id="settings-delete">{{ 'settings.deleteTitle' | transloco }}</h2>
     <p class="help">
-      This permanently deletes your account, all saved CVs, their score history and your job
-      preferences. It can’t be
-      undone.
+      {{ 'settings.deleteText' | transloco }}
     </p>
     <p class="help">
-      How we process and delete your data: <a href="/privacy">Privacy Policy</a>
+      {{ 'settings.howWe' | transloco }} <a [href]="'/privacy' | lp">{{ 'settings.privacy' | transloco }}</a>
     </p>
     <form (submit)="deleteAccount($event)" novalidate>
       @if (deleteState().error) {
-        <p class="error" role="alert">{{ deleteState().error }}</p>
+        <p class="error" role="alert">{{ deleteState().error! | transloco }}</p>
       }
       <div class="field">
-        <label for="settings-confirm-delete">Type DELETE to confirm</label>
+        <label for="settings-confirm-delete">{{ 'settings.typeDelete' | transloco }}</label>
         <input id="settings-confirm-delete" autocomplete="off" [value]="confirmText()"
           (input)="confirmText.set(value($event))" />
       </div>
       <button class="delete" type="submit"
         [disabled]="confirmText().trim() !== 'DELETE' || deleteState().busy">
-        {{ deleteState().busy ? 'Deleting…' : 'Delete my account' }}
+        {{ (deleteState().busy ? 'settings.deleting' : 'settings.deleteButton') | transloco }}
       </button>
     </form>
   </section>

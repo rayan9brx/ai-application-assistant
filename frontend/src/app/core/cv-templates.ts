@@ -18,47 +18,43 @@ export interface CvTemplate {
   tags: readonly string[];
 }
 
+/** Texts are translation keys (cvTemplates.<id>.* in src/assets/i18n). */
 export const CV_TEMPLATES: readonly CvTemplate[] = [
   {
     id: 'classic',
-    name: 'Classic',
-    label: 'Classic (recommended)',
-    tagline: 'Calibri-style, black and white, one column',
-    description:
-      'The standard German-style CV: Carlito (Calibri) font, black text, bold headings over a thin rule and dates on the right. Built for applicant tracking systems.',
-    tags: ['ATS-friendly', '1 page', 'Recommended'],
+    name: 'cvTemplates.classic.name',
+    label: 'cvTemplates.classic.label',
+    tagline: 'cvTemplates.classic.tagline',
+    description: 'cvTemplates.classic.description',
+    tags: ['cvTemplates.tags.atsFriendly', 'cvTemplates.tags.onePage', 'cvTemplates.tags.recommended'],
   },
   {
     id: 'simple',
-    name: 'Simple',
-    tagline: 'Clean, classic, single column',
-    description:
-      'A classic layout with clear black headings. Works for every industry and every applicant tracking system.',
-    tags: ['ATS-friendly', '1 page', 'Classic'],
+    name: 'cvTemplates.simple.name',
+    tagline: 'cvTemplates.simple.tagline',
+    description: 'cvTemplates.simple.description',
+    tags: ['cvTemplates.tags.atsFriendly', 'cvTemplates.tags.onePage', 'cvTemplates.tags.classic'],
   },
   {
     id: 'modern',
-    name: 'Modern',
-    tagline: 'Accent color headings, clear sections',
-    description:
-      'Your name and section headings in an accent color, with ruled sections that make the CV easy to scan.',
-    tags: ['ATS-friendly', '1 page', 'Accent color'],
+    name: 'cvTemplates.modern.name',
+    tagline: 'cvTemplates.modern.tagline',
+    description: 'cvTemplates.modern.description',
+    tags: ['cvTemplates.tags.atsFriendly', 'cvTemplates.tags.onePage', 'cvTemplates.tags.accentColor'],
   },
   {
     id: 'compact',
-    name: 'Compact',
-    tagline: 'Fits more content on one page',
-    description:
-      'Tighter margins and spacing, so more experience fits on one page without looking crowded.',
-    tags: ['ATS-friendly', '1–2 pages', 'Dense'],
+    name: 'cvTemplates.compact.name',
+    tagline: 'cvTemplates.compact.tagline',
+    description: 'cvTemplates.compact.description',
+    tags: ['cvTemplates.tags.atsFriendly', 'cvTemplates.tags.oneToTwoPages', 'cvTemplates.tags.dense'],
   },
   {
     id: 'creative',
-    name: 'Creative',
-    tagline: 'A colored top bar, still ATS-friendly',
-    description:
-      'A colored bar with your name and contact details. Everything stays real text in one column.',
-    tags: ['ATS-friendly', '1 page', 'Color bar'],
+    name: 'cvTemplates.creative.name',
+    tagline: 'cvTemplates.creative.tagline',
+    description: 'cvTemplates.creative.description',
+    tags: ['cvTemplates.tags.atsFriendly', 'cvTemplates.tags.onePage', 'cvTemplates.tags.colorBar'],
   },
 ];
 
@@ -113,14 +109,10 @@ export interface CvExample {
 export const CV_EXAMPLES: readonly CvExample[] = [
   {
     slug: 'frontend-developer',
-    role: 'Frontend Developer',
-    city: 'Berlin',
+    role: 'examples.items.frontend-developer.role',
+    city: 'examples.items.frontend-developer.city',
     template: 'modern',
-    why: [
-      'Every bullet starts with a verb and ends with a result, often a number.',
-      'The skills match the words in typical Berlin frontend job ads (React, TypeScript, testing).',
-      'Links to GitHub and a portfolio let recruiters see real work.',
-    ],
+    why: [0, 1, 2].map((i) => `examples.items.frontend-developer.why.${i}`),
     text: `Mira Schneider
 Frontend Developer
 mira.schneider@example.com · +49 30 5550 1842 · Berlin, Germany · github.com/mira-schneider-example
@@ -149,14 +141,10 @@ German (native), English (C1)`,
   },
   {
     slug: 'data-analyst',
-    role: 'Data Analyst',
-    city: 'Munich',
+    role: 'examples.items.data-analyst.role',
+    city: 'examples.items.data-analyst.city',
     template: 'simple',
-    why: [
-      'The summary says in one sentence what the candidate does and for whom.',
-      'Results are measurable: saved hours, higher accuracy, faster reports.',
-      'A plain, classic layout lets the tools and numbers stand out.',
-    ],
+    why: [0, 1, 2].map((i) => `examples.items.data-analyst.why.${i}`),
     text: `Felix Brandt
 Data Analyst
 felix.brandt@example.com · +49 89 5550 2671 · Munich, Germany · linkedin.com/in/felix-brandt-example
@@ -186,14 +174,10 @@ German (native), English (C1)`,
   },
   {
     slug: 'it-working-student',
-    role: 'IT Working Student (Werkstudent)',
-    city: 'Stuttgart',
+    role: 'examples.items.it-working-student.role',
+    city: 'examples.items.it-working-student.city',
     template: 'compact',
-    why: [
-      'Little work experience, so projects and studies get real space.',
-      'The availability (20 hours a week) answers the first question a recruiter asks.',
-      'The compact layout keeps studies, jobs and projects on one page.',
-    ],
+    why: [0, 1, 2].map((i) => `examples.items.it-working-student.why.${i}`),
     text: `Aylin Demir
 IT Working Student (Werkstudentin) · available 20 hours/week
 aylin.demir@example.com · +49 711 5550 3390 · Stuttgart, Germany · github.com/aylin-demir-example

@@ -7,7 +7,7 @@
   (click)="toggle()"
   (keydown)="triggerKey($event)"
 >
-  Services
+  {{ 'nav.services' | transloco }}
   <svg class="chevron" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" /></svg>
 </button>
 
@@ -24,9 +24,9 @@
   @for (column of columns; track column.id; let last = $last) {
     <div class="column">
       <div class="column-head">
-        <p class="label" [id]="panelId + '-' + column.id">{{ column.label }}</p>
+        <p class="label" [id]="panelId + '-' + column.id">{{ column.label | transloco }}</p>
         @if (last) {
-          <a class="view-all" [href]="toolsHref">View all <span aria-hidden="true">›</span></a>
+          <a class="view-all" [href]="toolsHref | lp">{{ 'common.viewAll' | transloco }} <span aria-hidden="true">›</span></a>
         }
       </div>
       <ul role="list" [attr.aria-labelledby]="panelId + '-' + column.id">

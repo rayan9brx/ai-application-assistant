@@ -32,45 +32,32 @@ const FREE_HREF = CHECK_HREF;
  */
 const PAID_HREF = SIGNUP_HREF;
 
+/** Texts are translation keys (pricing.plans.<id>.* in src/assets/i18n). */
 export const PLANS: readonly Plan[] = [
   {
     id: 'free',
-    name: 'Free',
-    tagline: 'For trying it out',
+    name: 'pricing.plans.free.name',
+    tagline: 'pricing.plans.free.tagline',
     price: { kind: 'free' },
-    features: [
-      '1 CV',
-      'AI CV score',
-      '3 AI bullet point rewrites',
-      'Basic templates',
-      'PDF download',
-    ],
-    cta: { label: 'Get started', href: FREE_HREF, style: 'secondary' },
+    features: ['pricing.plans.free.features.0', 'pricing.plans.free.features.1', 'pricing.plans.free.features.2', 'pricing.plans.free.features.3', 'pricing.plans.free.features.4'],
+    cta: { label: 'pricing.plans.free.cta', href: FREE_HREF, style: 'secondary' },
   },
   {
     id: 'pro',
-    name: 'Pro',
-    tagline: 'For active job seekers',
+    name: 'pricing.plans.pro.name',
+    tagline: 'pricing.plans.pro.tagline',
     price: { kind: 'subscription', monthly: 9.99, yearlyPerMonth: 6.99, yearlyTotal: 83.88 },
-    features: [
-      'Unlimited CVs',
-      'Unlimited AI rewrites & summaries',
-      'ATS keyword scanner',
-      'Tailor CV to any job description',
-      'Cover letter generator',
-      'All premium templates',
-      'PDF & DOCX export',
-    ],
-    highlight: 'Most popular',
-    cta: { label: 'Start Pro', href: PAID_HREF, style: 'primary' },
+    features: ['pricing.plans.pro.features.0', 'pricing.plans.pro.features.1', 'pricing.plans.pro.features.2', 'pricing.plans.pro.features.3', 'pricing.plans.pro.features.4', 'pricing.plans.pro.features.5', 'pricing.plans.pro.features.6'],
+    highlight: 'pricing.plans.pro.highlight',
+    cta: { label: 'pricing.plans.pro.cta', href: PAID_HREF, style: 'primary' },
   },
   {
     id: 'lifetime',
-    name: 'Lifetime',
-    tagline: 'Pay once, use forever',
+    name: 'pricing.plans.lifetime.name',
+    tagline: 'pricing.plans.lifetime.tagline',
     price: { kind: 'once', amount: 49 },
-    features: ['Everything in Pro', 'All future features', 'Priority support'],
-    cta: { label: 'Get lifetime access', href: PAID_HREF, style: 'secondary' },
+    features: ['pricing.plans.lifetime.features.0', 'pricing.plans.lifetime.features.1', 'pricing.plans.lifetime.features.2'],
+    cta: { label: 'pricing.plans.lifetime.cta', href: PAID_HREF, style: 'secondary' },
   },
 ];
 
@@ -82,24 +69,22 @@ export interface ComparisonRow {
   values: Record<PlanId, ComparisonValue>;
 }
 
+/** Features and text values are translation keys. */
 export const COMPARISON: readonly ComparisonRow[] = [
-  { feature: 'CVs', values: { free: '1', pro: 'Unlimited', lifetime: 'Unlimited' } },
-  { feature: 'AI CV score', values: { free: true, pro: true, lifetime: true } },
+  { feature: 'pricing.rows.cvs', values: { free: '1', pro: 'pricing.values.unlimited', lifetime: 'pricing.values.unlimited' } },
+  { feature: 'pricing.rows.score', values: { free: true, pro: true, lifetime: true } },
+  { feature: 'pricing.rows.rewrites', values: { free: '3', pro: 'pricing.values.unlimited', lifetime: 'pricing.values.unlimited' } },
+  { feature: 'pricing.rows.summaries', values: { free: false, pro: 'pricing.values.unlimited', lifetime: 'pricing.values.unlimited' } },
+  { feature: 'pricing.rows.scanner', values: { free: false, pro: true, lifetime: true } },
+  { feature: 'pricing.rows.tailor', values: { free: false, pro: true, lifetime: true } },
+  { feature: 'pricing.rows.coverLetter', values: { free: false, pro: true, lifetime: true } },
+  { feature: 'pricing.rows.templates', values: { free: 'pricing.values.basic', pro: 'pricing.values.allPremium', lifetime: 'pricing.values.allPremium' } },
+  { feature: 'pricing.rows.pdf', values: { free: true, pro: true, lifetime: true } },
+  { feature: 'pricing.rows.docx', values: { free: false, pro: true, lifetime: true } },
+  { feature: 'pricing.rows.support', values: { free: false, pro: false, lifetime: true } },
   {
-    feature: 'AI bullet point rewrites',
-    values: { free: '3', pro: 'Unlimited', lifetime: 'Unlimited' },
-  },
-  { feature: 'AI summaries', values: { free: false, pro: 'Unlimited', lifetime: 'Unlimited' } },
-  { feature: 'ATS keyword scanner', values: { free: false, pro: true, lifetime: true } },
-  { feature: 'Tailor CV to a job description', values: { free: false, pro: true, lifetime: true } },
-  { feature: 'Cover letter generator', values: { free: false, pro: true, lifetime: true } },
-  { feature: 'Templates', values: { free: 'Basic', pro: 'All premium', lifetime: 'All premium' } },
-  { feature: 'PDF download', values: { free: true, pro: true, lifetime: true } },
-  { feature: 'DOCX export', values: { free: false, pro: true, lifetime: true } },
-  { feature: 'Priority support', values: { free: false, pro: false, lifetime: true } },
-  {
-    feature: 'Billing',
-    values: { free: 'Free', pro: 'Monthly or yearly', lifetime: 'One-time' },
+    feature: 'pricing.rows.billing',
+    values: { free: 'pricing.values.free', pro: 'pricing.values.monthlyOrYearly', lifetime: 'pricing.values.oneTime' },
   },
 ];
 
@@ -109,40 +94,14 @@ export interface FaqItem {
   link?: { label: string; href: string };
 }
 
-export const FAQ: readonly FaqItem[] = [
-  {
-    question: 'Can I really use it for free?',
-    answer:
-      'Yes. The Free plan costs nothing and needs no credit card. It includes one CV, an AI CV score, three AI bullet point rewrites, basic templates and PDF download. Upgrade only if you need more.',
-  },
-  {
-    question: 'Can I cancel anytime?',
-    answer:
-      'Yes. Pro is billed monthly or yearly and you can cancel whenever you like. You keep Pro until the end of the period you already paid for. Lifetime is a single payment, so there is nothing to cancel.',
-  },
-  {
-    // TODO (GDPR/DSGVO): check this against the privacy policy before launch, including how
-    // long Anthropic retains API inputs and the region of the Supabase project.
-    question: 'Is my data safe?',
-    answer:
-      'We are building Rezumo to follow the GDPR (DSGVO). When you check your CV, it is sent over an encrypted connection to our server to read the text, and to our AI provider (Anthropic) for the analysis. Without an account, your CV is never stored: your progress stays in your browser on this device. If you save CVs to your account, they are stored securely in the EU and you can delete them, or your whole account, anytime in Settings. We never sell your data.',
-  },
-  {
-    question: 'Will my CV pass ATS systems?',
-    answer:
-      'No tool can guarantee that, because every company configures its ATS differently. Rezumo helps you avoid the common problems, like layouts the ATS cannot read and missing keywords from the job description, so your CV has a much better chance.',
-  },
-  {
-    question: "What's the difference between Pro and Lifetime?",
-    answer:
-      'Both include every Pro feature. Pro is a subscription you can cancel anytime. Lifetime is a one-time payment that also includes all future features and priority support.',
-  },
-  {
-    question: 'Do you offer student discounts?',
-    // TODO: add a "Contact us" link here once there is a real support address.
-    answer: 'We would like to help students. Contact details for discount requests will be added here soon.',
-  },
-];
+// TODO (GDPR/DSGVO): check the "Is my data safe?" answer (pricing.faq.2) against the privacy policy
+// before launch, including how long Anthropic retains API inputs and the region of the Supabase project.
+// TODO: add a "Contact us" link to the student discount answer (pricing.faq.5) once there is a real support address.
+/** Translation keys: pricing.faq.<n>.question / .answer. */
+export const FAQ: readonly FaqItem[] = Array.from({ length: 6 }, (_, i) => ({
+  question: `pricing.faq.${i}.question`,
+  answer: `pricing.faq.${i}.answer`,
+}));
 
 const euro = (fractionDigits: number) =>
   new Intl.NumberFormat('de-DE', {

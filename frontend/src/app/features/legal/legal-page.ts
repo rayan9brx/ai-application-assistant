@@ -14,6 +14,8 @@ import {
   viewChild,
 } from '@angular/core';
 import { Router } from '@angular/router';
+import { TranslocoPipe } from '@jsverse/transloco';
+import { LocalizePath } from '../../core/i18n';
 import { firstValueFrom } from 'rxjs';
 import { AuthService } from '../../core/auth.service';
 import { LegalDocument, renderLegal } from './legal-markdown';
@@ -35,9 +37,9 @@ interface TocEntry {
 
 /** Sidebar order; `doc` matches the route data and the file name in public/legal. */
 const PAGES: readonly LegalNavItem[] = [
-  { doc: 'terms', path: '/terms', label: 'Terms of Use', short: 'Terms' },
-  { doc: 'privacy', path: '/privacy', label: 'Privacy Policy', short: 'Privacy' },
-  { doc: 'imprint', path: '/imprint', label: 'Imprint', short: 'Imprint' },
+  { doc: 'terms', path: '/terms', label: 'legal.pages.terms.label', short: 'legal.pages.terms.short' },
+  { doc: 'privacy', path: '/privacy', label: 'legal.pages.privacy.label', short: 'legal.pages.privacy.short' },
+  { doc: 'imprint', path: '/imprint', label: 'legal.pages.imprint.label', short: 'legal.pages.imprint.short' },
 ];
 
 /** Offset for the sticky navbar when deciding which section is "current". */
@@ -50,7 +52,7 @@ const SPY_OFFSET = 120;
  */
 @Component({
   selector: 'app-legal-page',
-  imports: [ScoreGauge],
+  imports: [LocalizePath, ScoreGauge, TranslocoPipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './legal-page.html',
   styleUrls: ['./legal-page.scss', './legal-content.scss'],
@@ -60,7 +62,7 @@ export class LegalPage {
   private readonly router = inject(Router);
   private readonly injector = inject(Injector);
   readonly auth = inject(AuthService);
-  /** Route data: the file name in public/legal (without .en.md / .de.md) and the page heading. */
+  /** Route data: the file name in public/legal (without .en.md / .de.md) and the page heading (a translation key). */
   readonly legalDoc = input.required<string>();
   readonly title = input.required<string>();
   /** ?lang= query parameter, so the German version has a link of its own. */

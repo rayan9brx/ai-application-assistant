@@ -1,4 +1,6 @@
 import { Component, inject, signal } from '@angular/core';
+import { TranslocoPipe } from '@jsverse/transloco';
+import { LocalizePath } from '../../core/i18n';
 import { AuthService } from '../../core/auth.service';
 import { BillingToggle } from './billing-toggle';
 import { ComparisonTable } from './comparison-table';
@@ -8,7 +10,7 @@ import { Billing, COMPARISON, FAQ, PLANS, yearlySaving } from './pricing-config'
 
 @Component({
   selector: 'app-pricing-page',
-  imports: [BillingToggle, ComparisonTable, Faq, PricingCard],
+  imports: [BillingToggle, ComparisonTable, Faq, LocalizePath, PricingCard, TranslocoPipe],
   templateUrl: './pricing-page.html',
   styleUrl: './pricing-page.scss',
 })

@@ -41,5 +41,6 @@ Saved CVs are stored in the EU and only the user can see them. CV text is sent e
 - [Lebenslauf an Stellenanzeige anpassen (DE)](https://rezumo.eu/de/lebenslauf-an-stellenanzeige-anpassen)
 - [Lebenslauf ATS-Check (DE)](https://rezumo.eu/de/lebenslauf-ats-check)
 - [Lebenslauf für Werkstudenten (DE)](https://rezumo.eu/de/lebenslauf-werkstudent)
+- [Rezumo auf Deutsch (DE)](https://rezumo.eu/de): the whole site and app in German, also at /de/pricing, /de/templates, /de/examples, /de/tools
 - [Privacy policy](https://rezumo.eu/privacy)
 - [Imprint](https://rezumo.eu/imprint)

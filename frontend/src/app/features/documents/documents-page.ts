@@ -1,5 +1,7 @@
 import { Component, ElementRef, HostListener, computed, inject, signal, viewChild } from '@angular/core';
+import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { CvApi, CvSummary } from '../../core/cv-api';
+import { I18n, LocalizePath } from '../../core/i18n';
 import { CvFlow } from '../../core/cv-flow';
 import { Navigation } from '../../core/navigation';
 import { ScoreRing } from '../../shared/score-ring';
@@ -14,11 +16,13 @@ const SORT_KEY = 'documents-sort';
  */
 @Component({
   selector: 'app-documents-page',
-  imports: [ScoreRing],
+  imports: [LocalizePath, ScoreRing, TranslocoPipe],
   templateUrl: './documents-page.html',
   styleUrls: ['../dashboard/dashboard-page.scss', './documents-page.scss'],
 })
 export class DocumentsPage {
+  readonly i18n = inject(I18n);
+  private readonly transloco = inject(TranslocoService);
   private readonly api = inject(CvApi);
   private readonly flow = inject(CvFlow);
   private readonly navigation = inject(Navigation);
@@ -54,7 +58,7 @@ export class DocumentsPage {
     try {
       this.cvs.set(await this.api.list());
     } catch (error) {
-      this.error.set(CvFlow.message(error, 'Your CVs couldn’t be loaded. Please refresh.'));
+      this.error.set(CvFlow.message(error, 'dashboard.errors.load'));
       this.cvs.set(this.cvs() ?? []);
     }
   }
@@ -84,7 +88,7 @@ export class DocumentsPage {
     await this.act(cv.id, async () => {
       await this.api.duplicate(cv.id);
       await this.load();
-    }, 'This CV couldn’t be duplicated.');
+    }, 'dashboard.errors.duplicate');
   }
 
   async download(cv: CvSummary): Promise<void> {
@@ -92,7 +96,7 @@ export class DocumentsPage {
     await this.act(cv.id, async () => {
       const saved = await this.api.get(cv.id);
       await this.flow.exportPdf(saved.content.text, saved.template);
-    }, 'The PDF couldn’t be created. Please try again.');
+    }, 'errors.pdfFailed');
   }
 
   askRename(cv: CvSummary): void {
@@ -112,7 +116,7 @@ export class DocumentsPage {
       await this.api.update(cv.id, { title, content: saved.content, jobDescription: saved.jobDescription });
       this.cvs.update((list) => list?.map((item) => (item.id === cv.id ? { ...item, title } : item)) ?? null);
       this.renameDialog()?.nativeElement.close();
-    }, 'This CV couldn’t be renamed.');
+    }, 'dashboard.errors.rename');
   }
 
   askDelete(cv: CvSummary): void {
@@ -129,7 +133,7 @@ export class DocumentsPage {
       if (this.flow.savedCvId() === cv.id) this.flow.savedCvId.set(null);
       this.cvs.update((list) => list?.filter((item) => item.id !== cv.id) ?? null);
       this.deleteDialog()?.nativeElement.close();
-    }, 'This CV couldn’t be deleted.');
+    }, 'dashboard.errors.delete');
   }
 
   closeDialog(dialog: HTMLDialogElement): void {
@@ -152,11 +156,11 @@ export class DocumentsPage {
       ['hour', 3600],
       ['minute', 60],
     ];
-    const format = new Intl.RelativeTimeFormat('en', { numeric: 'auto', style: 'short' });
+    const format = new Intl.RelativeTimeFormat(this.i18n.lang(), { numeric: 'auto', style: 'short' });
     for (const [unit, size] of units) {
       if (Math.abs(seconds) >= size) return format.format(Math.round(seconds / size), unit);
     }
-    return 'just now';
+    return this.transloco.translate('time.justNow');
   }
 
   value(event: Event): string {

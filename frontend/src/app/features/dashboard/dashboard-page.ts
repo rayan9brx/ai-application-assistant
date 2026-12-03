@@ -8,7 +8,9 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
+import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { AuthService } from '../../core/auth.service';
+import { I18n, LocalizePath } from '../../core/i18n';
 import { CvApi, CvSummary, SavedAnalysis } from '../../core/cv-api';
 import { CvFlow, MAX_FILE_BYTES } from '../../core/cv-flow';
 import { Navigation } from '../../core/navigation';
@@ -27,7 +29,7 @@ const SORT_KEY = 'dashboard-sort';
  */
 @Component({
   selector: 'app-dashboard-page',
-  imports: [DatePipe, NgTemplateOutlet, ScoreRing],
+  imports: [DatePipe, LocalizePath, NgTemplateOutlet, ScoreRing, TranslocoPipe],
   templateUrl: './dashboard-page.html',
   styleUrl: './dashboard-page.scss',
 })
@@ -36,6 +38,8 @@ export class DashboardPage {
   private readonly flow = inject(CvFlow);
   private readonly navigation = inject(Navigation);
   readonly auth = inject(AuthService);
+  readonly i18n = inject(I18n);
+  private readonly transloco = inject(TranslocoService);
   private readonly renameDialog = viewChild<ElementRef<HTMLDialogElement>>('renameDialog');
   private readonly deleteDialog = viewChild<ElementRef<HTMLDialogElement>>('deleteDialog');
   private readonly historyDialog = viewChild<ElementRef<HTMLDialogElement>>('historyDialog');
@@ -52,13 +56,17 @@ export class DashboardPage {
   readonly newTitle = signal('');
   readonly dragging = signal(false);
   readonly uploadError = signal('');
+  readonly uploadName = signal('');
   readonly answers = signal<OnboardingAnswers | null>(null);
 
   readonly firstName = computed(() => {
     const name = this.auth.user()?.user_metadata?.['full_name'];
     return typeof name === 'string' ? (name.trim().split(/\s+/)[0] ?? '') : '';
   });
-  readonly subline = computed(() => personalLine(this.answers()));
+  readonly subline = computed(() => {
+    this.i18n.lang();
+    return personalLine(this.answers(), (key, params) => this.transloco.translate(key, params));
+  });
   readonly sorted = computed(() => {
     const list = [...(this.cvs() ?? [])];
     const time = (value: string | null) => (value ? Date.parse(value) : 0);
@@ -85,7 +93,7 @@ export class DashboardPage {
     try {
       this.cvs.set(await this.api.list());
     } catch (error) {
-      this.error.set(CvFlow.message(error, 'Your CVs couldn’t be loaded. Please refresh.'));
+      this.error.set(CvFlow.message(error, 'dashboard.errors.load'));
       this.cvs.set(this.cvs() ?? []);
     }
   }
@@ -129,11 +137,13 @@ export class DashboardPage {
   /** Hands the file to /check, which starts scoring it right away. */
   private async score(file: File): Promise<void> {
     if (!/\.(pdf|docx)$/i.test(file.name)) {
-      this.uploadError.set(`“${file.name}” isn’t a PDF or Word (.docx) file.`);
+      this.uploadName.set(file.name);
+      this.uploadError.set('errors.notPdfOrWord');
       return;
     }
     if (file.size > MAX_FILE_BYTES) {
-      this.uploadError.set(`“${file.name}” is larger than 5 MB.`);
+      this.uploadName.set(file.name);
+      this.uploadError.set('errors.over5mb');
       return;
     }
     this.uploadError.set('');
@@ -160,7 +170,7 @@ export class DashboardPage {
     await this.act(cv.id, async () => {
       await this.api.duplicate(cv.id);
       await this.load();
-    }, 'This CV couldn’t be duplicated.');
+    }, 'dashboard.errors.duplicate');
   }
 
   askRename(cv: CvSummary): void {
@@ -180,7 +190,7 @@ export class DashboardPage {
       await this.api.update(cv.id, { title, content: saved.content, jobDescription: saved.jobDescription });
       this.cvs.update((list) => list?.map((item) => (item.id === cv.id ? { ...item, title } : item)) ?? null);
       this.renameDialog()?.nativeElement.close();
-    }, 'This CV couldn’t be renamed.');
+    }, 'dashboard.errors.rename');
   }
 
   askDelete(cv: CvSummary): void {
@@ -197,7 +207,7 @@ export class DashboardPage {
       if (this.flow.savedCvId() === cv.id) this.flow.savedCvId.set(null);
       this.cvs.update((list) => list?.filter((item) => item.id !== cv.id) ?? null);
       this.deleteDialog()?.nativeElement.close();
-    }, 'This CV couldn’t be deleted.');
+    }, 'dashboard.errors.delete');
   }
 
   async showHistory(cv: CvSummary): Promise<void> {
@@ -207,7 +217,7 @@ export class DashboardPage {
     await this.act(cv.id, async () => {
       const runs = await this.api.history(cv.id);
       this.history.update((all) => ({ ...all, [cv.id]: runs }));
-    }, 'The score history couldn’t be loaded.');
+    }, 'dashboard.errors.history');
   }
 
   closeDialog(dialog: HTMLDialogElement): void {
@@ -225,11 +235,11 @@ export class DashboardPage {
       ['hour', 3600],
       ['minute', 60],
     ];
-    const format = new Intl.RelativeTimeFormat('en', { numeric: 'auto', style: 'short' });
+    const format = new Intl.RelativeTimeFormat(this.i18n.lang(), { numeric: 'auto', style: 'short' });
     for (const [unit, size] of units) {
       if (Math.abs(seconds) >= size) return format.format(Math.round(seconds / size), unit);
     }
-    return 'just now';
+    return this.transloco.translate('time.justNow');
   }
 
   scoreClass(score: number | null): string {
@@ -264,44 +274,45 @@ export class DashboardPage {
   }
 }
 
+type Translate = (key: string, params?: Record<string, unknown>) => string;
+
 /** The greeting's second line, from the onboarding answers. */
-export function personalLine(answers: OnboardingAnswers | null): string {
-  const fallback = 'Let’s get your CV ready for your next role.';
+export function personalLine(answers: OnboardingAnswers | null, t: Translate): string {
+  const fallback = t('dashboard.line.fallback');
   if (!answers) return fallback;
+  const list = (items: string[], word: string) =>
+    items.length < 2 ? (items[0] ?? '') : `${items.slice(0, -1).join(', ')} ${t(`dashboard.line.${word}`)} ${items.at(-1)}`;
   const roleStep = ONBOARDING_STEPS.find((s) => s.field === 'roles');
   const labels = roleStep && roleStep.kind === 'multi' ? roleStep.options : [];
   const roles = answers.roles
     .filter((r) => r !== 'other')
-    .map((r) => labels.find((o) => o.key === r)?.label)
-    .filter((label): label is string => !!label);
+    .filter((r) => labels.some((o) => o.key === r))
+    .map((r) => t(`onboarding.roles.o.${r}.label`));
   const remote = answers.locations.some((l) => l.toLowerCase() === 'remote');
   const places = answers.locations.filter((l) => l.toLowerCase() !== 'remote');
 
   if (roles.length || places.length || remote) {
-    const roleText = roles.length ? `${list(roles.slice(0, 2), 'and')}${roles.length > 2 ? ' and more' : ''} roles` : 'roles';
+    const shown = list(roles.slice(0, 2), 'and');
+    const roleText = roles.length > 2 ? t('dashboard.line.more', { list: shown }) : shown;
+    const placeText = list(places.slice(0, 2), 'or');
     const where = places.length
-      ? ` in ${list(places.slice(0, 2), 'or')}${remote ? ' or remote' : ''}`
+      ? t(remote ? 'dashboard.line.inOrRemote' : 'dashboard.line.in', { places: placeText })
       : remote
-        ? ' you can do remotely'
+        ? t('dashboard.line.remote')
         : '';
-    return `Let’s get your CV ready for ${roleText}${where}.`;
+    return roles.length
+      ? t('dashboard.line.roles', { roles: roleText, where })
+      : t('dashboard.line.anyRoles', { where });
   }
   switch (answers.challenge) {
     case 'cv_quality':
-      return 'Let’s find out how good your CV really is.';
     case 'ats':
-      return 'Let’s get your CV past ATS filters.';
     case 'tailor':
-      return 'Let’s tailor your CV to the job you want.';
     case 'job_search':
-      return 'Let’s get your CV ready for your job search.';
+      return t(`dashboard.line.${answers.challenge}`);
     default:
       return fallback;
   }
-}
-
-function list(items: string[], word: string): string {
-  return items.length < 2 ? (items[0] ?? '') : `${items.slice(0, -1).join(', ')} ${word} ${items.at(-1)}`;
 }
 
 function stored<T extends string>(key: string, allowed: T[], fallback: T): T {

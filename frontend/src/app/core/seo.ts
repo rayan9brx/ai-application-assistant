@@ -1,7 +1,9 @@
 import { DOCUMENT, Injectable, inject } from '@angular/core';
 import { Meta } from '@angular/platform-browser';
 import { ActivatedRouteSnapshot, NavigationEnd, NavigationStart, Router } from '@angular/router';
+import { TranslocoService } from '@jsverse/transloco';
 import { APP_NAME } from './brand';
+import { LEGAL_PATHS, langOf } from './i18n-paths';
 import { PageLang, SITE_URL, publicPage } from './seo-pages';
 
 /** A question and its plain-text answer, for FAQPage structured data. */
@@ -23,6 +25,7 @@ export class Seo {
   private readonly doc = inject(DOCUMENT);
   private readonly meta = inject(Meta);
   private readonly router = inject(Router);
+  private readonly transloco = inject(TranslocoService);
   private faqs: SeoFaq[] = [];
 
   start(): void {
@@ -53,15 +56,20 @@ export class Seo {
 
   private apply(url: string): void {
     const path = url.split(/[?#]/)[0] || '/';
+    const lang = langOf(url);
     const page = publicPage(path);
+    this.doc.documentElement.lang = lang;
     this.removeHeadLinks();
     this.setJsonLd('page', null);
     if (!page) return;
 
-    const title = this.routeTitle() ?? this.doc.title;
-    const canonical = SITE_URL + (page.path === '/' ? '/' : page.path);
-    this.doc.documentElement.lang = page.lang;
-    this.meta.updateTag({ name: 'description', content: page.description });
+    const routeTitle = this.routeTitle();
+    const title = routeTitle?.startsWith('title.') ? this.transloco.translate(routeTitle) : (routeTitle ?? this.doc.title);
+    const description = this.transloco.translate(`seo.${page.key}`, {}, lang);
+    // The legal pages' German text is its own page: /imprint?lang=de.
+    const own = LEGAL_PATHS.includes(path) && lang === 'de' ? `${path}?lang=de` : page.path;
+    const canonical = SITE_URL + (own === '/' ? '/' : own);
+    this.meta.updateTag({ name: 'description', content: description });
     this.addHeadLink({ rel: 'canonical', href: canonical });
     if (page.alternates) {
       for (const [lang, href] of Object.entries(page.alternates)) {
@@ -72,15 +80,15 @@ export class Seo {
     }
 
     this.meta.updateTag({ property: 'og:title', content: title });
-    this.meta.updateTag({ property: 'og:description', content: page.description });
+    this.meta.updateTag({ property: 'og:description', content: description });
     this.meta.updateTag({ property: 'og:url', content: canonical });
     this.meta.updateTag({ property: 'og:image', content: OG_IMAGE });
-    this.meta.updateTag({ property: 'og:locale', content: OG_LOCALE[page.lang] });
+    this.meta.updateTag({ property: 'og:locale', content: OG_LOCALE[lang] });
     this.meta.updateTag({ name: 'twitter:title', content: title });
-    this.meta.updateTag({ name: 'twitter:description', content: page.description });
+    this.meta.updateTag({ name: 'twitter:description', content: description });
     this.meta.updateTag({ name: 'twitter:image', content: OG_IMAGE });
 
-    if (page.path === '/') this.setJsonLd('page', this.homeJsonLd(page.description));
+    if (page.key === 'home') this.setJsonLd('page', this.homeJsonLd(description));
   }
 
   private homeJsonLd(description: string): object {

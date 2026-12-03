@@ -8,6 +8,7 @@ import {
   signal,
   untracked,
 } from '@angular/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { SAMPLE_ATS_SCORE } from './home-samples';
 import { ScoreRing } from '../../shared/score-ring';
 import { SkillPill } from '../../shared/skill-pill';
@@ -17,23 +18,20 @@ const COUNT_MS = 1600;
 /** Score ring climbing from a failing to a passing score while missing keywords turn matched. */
 @Component({
   selector: 'app-ats-score-mock',
-  imports: [ScoreRing, SkillPill],
+  imports: [ScoreRing, SkillPill, TranslocoPipe],
   template: `
     <figure class="mock">
-      <figcaption class="sr-only">
-        Example only: the ATS score rises from {{ sample.from }}% to {{ sample.to }}% once the missing
-        keywords are added.
-      </figcaption>
+      <figcaption class="sr-only">{{ 'home.atsMock.caption' | transloco: { from: sample.from, to: sample.to } }}</figcaption>
       <div class="score-row" aria-hidden="true">
         <app-score-ring class="ring" [value]="score()" suffix="%" />
         <div>
-          <p class="title">ATS score <span class="example-badge">Example</span></p>
+          <p class="title">{{ 'home.atsMock.title' | transloco }} <span class="example-badge">{{ 'home.atsMock.example' | transloco }}</span></p>
           <p class="status" [class.ready]="finished()">
-            {{ finished() ? 'Ready to apply' : 'Keywords missing' }}
+            {{ (finished() ? 'home.atsMock.ready' : 'home.atsMock.missing') | transloco }}
           </p>
         </div>
       </div>
-      <p class="group">Keywords from the job description</p>
+      <p class="group">{{ 'home.atsMock.group' | transloco }}</p>
       <ul class="pills" role="list">
         @for (keyword of sample.keywords; track keyword; let i = $index) {
           <li app-skill-pill [label]="keyword" [tone]="matched(i) ? 'matched' : 'missing'"></li>

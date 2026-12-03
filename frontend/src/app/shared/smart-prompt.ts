@@ -1,22 +1,18 @@
 import { Component, DestroyRef, ElementRef, inject, signal, viewChild } from '@angular/core';
+import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { MAX_FILE_BYTES } from '../core/cv-flow';
 import { PromptRouter } from '../core/prompt-router';
 
 const DOCX = 'application/vnd.openxmlformats-officedocument.wordprocessingml.document';
 
 /** The first one is the main use: it shows first and every other turn. */
-const EXAMPLES = [
-  'Paste a job ad or link…',
-  'Check if my CV passes ATS…',
-  'Paste a job ad or link…',
-  'Make my bullet points stronger…',
-];
+const EXAMPLES = [0, 1, 2, 3].map((i) => `smartPrompt.examples.${i}`);
 
 const CHIPS = [
-  { label: 'Tailor to a job', text: 'Tailor my CV to this job ad: ' },
-  { label: 'Score my CV', text: 'Score my CV and check if it passes ATS' },
-  { label: 'Fix weak points', text: 'Fix the weak points in my CV' },
-  { label: 'Build a new CV', text: 'Build a new CV' },
+  { label: 'smartPrompt.chips.tailor.label', text: 'smartPrompt.chips.tailor.text' },
+  { label: 'smartPrompt.chips.score.label', text: 'smartPrompt.chips.score.text' },
+  { label: 'smartPrompt.chips.fix.label', text: 'smartPrompt.chips.fix.text' },
+  { label: 'smartPrompt.chips.build.label', text: 'smartPrompt.chips.build.text' },
 ];
 
 /**
@@ -25,10 +21,13 @@ const CHIPS = [
  */
 @Component({
   selector: 'app-smart-prompt',
+  imports: [TranslocoPipe],
   templateUrl: './smart-prompt.html',
   styleUrl: './smart-prompt.scss',
 })
 export class SmartPrompt {
+  private readonly transloco = inject(TranslocoService);
+  readonly t = (key: string) => this.transloco.translate(key);
   private readonly router = inject(PromptRouter);
   private readonly box = viewChild.required<ElementRef<HTMLTextAreaElement>>('box');
   private readonly picker = viewChild.required<ElementRef<HTMLInputElement>>('picker');
@@ -119,9 +118,9 @@ export class SmartPrompt {
     const supported =
       file.type === 'application/pdf' || file.type === DOCX || /\.(pdf|docx)$/i.test(file.name);
     const error = !supported
-      ? `“${file.name}” isn’t a PDF or Word (.docx) file.`
+      ? this.transloco.translate('errors.notPdfOrWord', { name: file.name })
       : file.size > MAX_FILE_BYTES
-        ? `“${file.name}” is larger than 5 MB.`
+        ? this.transloco.translate('errors.over5mb', { name: file.name })
         : '';
     this.error.set(error);
     this.file.set(error ? null : file);

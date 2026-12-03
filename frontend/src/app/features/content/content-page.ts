@@ -1,5 +1,6 @@
 import { Component, computed, inject, input } from '@angular/core';
 import { AuthService } from '../../core/auth.service';
+import { LocalizePath } from '../../core/i18n';
 import { CHECK_HREF } from '../../core/menu-config';
 import { Faq } from '../pricing/faq';
 import { CONTENT_PAGES, ContentPageId } from './content-pages';
@@ -9,7 +10,7 @@ const TAILOR_HREF = '/tailor';
 /** A public guide page (see content-pages.ts), chosen by the route's `contentPage` data. */
 @Component({
   selector: 'app-content-page',
-  imports: [Faq],
+  imports: [Faq, LocalizePath],
   template: `
     @let p = page();
     <article class="guide" [attr.lang]="p.lang">
@@ -71,12 +72,12 @@ const TAILOR_HREF = '/tailor';
 
       <section class="section faq" aria-labelledby="guide-faq-title">
         <h2 id="guide-faq-title">{{ p.faqTitle }}</h2>
-        <app-faq [items]="p.faq" />
+        <app-faq [items]="p.faq" [translate]="false" />
       </section>
 
       <section class="cta-banner" aria-labelledby="guide-cta-title">
         <h2 id="guide-cta-title">{{ p.cta.title }}</h2>
-        <a class="cta" [href]="ctaHref()">{{ p.cta.label }}</a>
+        <a class="cta" [href]="ctaHref() | lp">{{ p.cta.label }}</a>
       </section>
     </article>
   `,

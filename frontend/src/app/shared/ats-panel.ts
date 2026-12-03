@@ -8,6 +8,7 @@ import {
   input,
   signal,
 } from '@angular/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { CvData, CvPreview } from './cv-preview';
 import { whenInView } from '../core/in-view';
 import { scoreTone } from '../core/score-tone';
@@ -35,7 +36,7 @@ const PLATFORM_LOGOS: Readonly<Record<string, string>> = {};
 
 @Component({
   selector: 'app-ats-panel',
-  imports: [CvPreview, ParsedFieldRow, SkillPill],
+  imports: [CvPreview, ParsedFieldRow, SkillPill, TranslocoPipe],
   templateUrl: './ats-panel.html',
   styleUrl: './ats-panel.scss',
 })

@@ -1,4 +1,5 @@
-import { Component, ElementRef, input, model, output, signal, viewChild } from '@angular/core';
+import { Component, ElementRef, inject, input, model, output, signal, viewChild } from '@angular/core';
+import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { MAX_FILE_BYTES } from '../core/cv-flow';
 
 const DOCX = 'application/vnd.openxmlformats-officedocument.wordprocessingml.document';
@@ -9,10 +10,12 @@ const DOCX = 'application/vnd.openxmlformats-officedocument.wordprocessingml.doc
  */
 @Component({
   selector: 'app-upload-bar',
+  imports: [TranslocoPipe],
   templateUrl: './upload-bar.html',
   styleUrl: './upload-bar.scss',
 })
 export class UploadBar {
+  private readonly transloco = inject(TranslocoService);
   /** Hide the built-in "Score my CV" button when the page has its own. */
   readonly showSubmit = input(true);
   /** Shows "Scoring…" on the button and ignores further presses. */
@@ -74,9 +77,9 @@ export class UploadBar {
     const supported =
       file.type === 'application/pdf' || file.type === DOCX || /\.(pdf|docx)$/i.test(file.name);
     const error = !supported
-      ? `“${file.name}” isn’t a PDF or Word (.docx) file. Choose a PDF or Word (.docx) file.`
+      ? this.transloco.translate('uploadBar.notPdf', { name: file.name })
       : file.size > MAX_FILE_BYTES
-        ? `“${file.name}” is ${(file.size / 1024 / 1024).toFixed(1)} MB. Your file must be 5 MB or smaller.`
+        ? this.transloco.translate('uploadBar.tooBig', { name: file.name, size: (file.size / 1024 / 1024).toFixed(1) })
         : '';
     this.error.set(error);
     this.file.set(error ? null : file);

@@ -1,7 +1,7 @@
 <header class="site-header">
   <div class="header-inner">
-    <a class="brand" href="/" [attr.aria-label]="appName + ' home'"><app-logo [size]="26" /></a>
-    <nav class="desktop-nav" aria-label="Main navigation">
+    <a class="brand" [href]="'/' | lp" [attr.aria-label]="'common.home' | transloco: { name: appName }"><app-logo [size]="26" /></a>
+    <nav class="desktop-nav" [attr.aria-label]="'nav.main' | transloco">
       <ul role="list">
         <li><app-services-menu /></li>
         <li><app-templates-menu /></li>
@@ -9,10 +9,10 @@
           <li>
             <a
               class="nav-link"
-              [href]="link.href"
+              [href]="link.href | lp"
               [class.active]="isActive(link)"
               [attr.aria-current]="isActive(link) ? 'page' : null"
-              >{{ link.label }}</a
+              >{{ link.label | transloco }}</a
             >
           </li>
         }
@@ -30,24 +30,25 @@
             (click)="toggleAccount()"
           >
             <span aria-hidden="true">{{ initials() }}</span>
-            <span class="sr-only">Account menu for {{ auth.displayName() }}</span>
+            <span class="sr-only">{{ 'nav.accountMenu' | transloco: { name: auth.displayName() } }}</span>
           </button>
           @if (accountOpen()) {
             <div #accountMenu id="account-menu" class="account-menu">
               <p class="account-name">{{ auth.displayName() }}</p>
-              <a href="/dashboard">Dashboard</a>
+              <a [href]="'/dashboard' | lp">{{ 'common.dashboard' | transloco }}</a>
               @if (role.isAdmin()) {
-                <a href="/admin">Admin</a>
+                <a [href]="'/admin' | lp">{{ 'common.admin' | transloco }}</a>
               }
-              <a href="/settings">Settings</a>
-              <button type="button" (click)="logOut()">Log out</button>
+              <a [href]="'/settings' | lp">{{ 'common.settings' | transloco }}</a>
+              <button type="button" (click)="logOut()">{{ 'common.logOut' | transloco }}</button>
             </div>
           }
         </div>
       } @else {
-        <a class="nav-link login" href="/login">Log in</a>
-        <a class="cta cta-small" [href]="auth.startHref()">Start free</a>
+        <a class="nav-link login" [href]="'/login' | lp">{{ 'common.logIn' | transloco }}</a>
+        <a class="cta cta-small" [href]="auth.startHref() | lp">{{ 'common.startFree' | transloco }}</a>
       }
+      <app-lang-switch class="lang" />
       <button
         #menuButton
         type="button"
@@ -56,7 +57,7 @@
         [attr.aria-expanded]="menuOpen()"
         (click)="toggleMenu()"
       >
-        <span class="sr-only">{{ menuOpen() ? 'Close menu' : 'Open menu' }}</span>
+        <span class="sr-only">{{ (menuOpen() ? 'nav.closeMenu' : 'nav.openMenu') | transloco }}</span>
         <svg viewBox="0 0 24 24" aria-hidden="true">
           @if (menuOpen()) {
             <path d="M6 6l12 12M18 6 6 18" />
@@ -71,7 +72,7 @@
   <nav
     id="mobile-menu"
     class="mobile-menu"
-    aria-label="Main navigation"
+    [attr.aria-label]="'nav.main' | transloco"
     [class.open]="menuOpen()"
     (click)="mobileLinkClicked($event)"
   >
@@ -82,22 +83,22 @@
         <li>
           <a
             class="mobile-link"
-            [href]="link.href"
+            [href]="link.href | lp"
             [class.active]="isActive(link)"
             [attr.aria-current]="isActive(link) ? 'page' : null"
-            >{{ link.label }}</a
+            >{{ link.label | transloco }}</a
           >
         </li>
       }
       @if (auth.signedIn()) {
-        <li><a class="mobile-link" href="/dashboard">Dashboard</a></li>
+        <li><a class="mobile-link" [href]="'/dashboard' | lp">{{ 'common.dashboard' | transloco }}</a></li>
         @if (role.isAdmin()) {
-          <li><a class="mobile-link" href="/admin">Admin</a></li>
+          <li><a class="mobile-link" [href]="'/admin' | lp">{{ 'common.admin' | transloco }}</a></li>
         }
-        <li><a class="mobile-link" href="/settings">Settings</a></li>
-        <li><button type="button" class="mobile-link mobile-button" (click)="logOut()">Log out</button></li>
+        <li><a class="mobile-link" [href]="'/settings' | lp">{{ 'common.settings' | transloco }}</a></li>
+        <li><button type="button" class="mobile-link mobile-button" (click)="logOut()">{{ 'common.logOut' | transloco }}</button></li>
       } @else {
-        <li><a class="mobile-link" href="/login">Log in</a></li>
+        <li><a class="mobile-link" [href]="'/login' | lp">{{ 'common.logIn' | transloco }}</a></li>
       }
     </ul>
   </nav>

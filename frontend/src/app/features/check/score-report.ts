@@ -1,4 +1,5 @@
 import { Component, computed, input } from '@angular/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { CvScore } from '../../core/cv-flow';
 import { ParsedField, ParsedFieldRow } from '../../shared/parsed-field-row';
 import { ScoreGauge } from '../../shared/score-gauge';
@@ -7,24 +8,24 @@ import { scoreTone } from '../../core/score-tone';
 import { SkillPill } from '../../shared/skill-pill';
 
 const CATEGORY_LABELS: [keyof CvScore['categories'], string][] = [
-  ['content', 'Content'],
-  ['format', 'Format'],
-  ['optimization', 'Optimization'],
-  ['bestPractices', 'Best Practices'],
-  ['applicationReady', 'Application Ready'],
+  ['content', 'check.report.cat.content'],
+  ['format', 'check.report.cat.format'],
+  ['optimization', 'check.report.cat.optimization'],
+  ['bestPractices', 'check.report.cat.bestPractices'],
+  ['applicationReady', 'check.report.cat.applicationReady'],
 ];
 const FIELD_LABELS: [keyof CvScore['fields'], string][] = [
-  ['name', 'Name'],
-  ['contact', 'Contact Info'],
-  ['experience', 'Experience'],
-  ['education', 'Education'],
-  ['skills', 'Skills'],
+  ['name', 'check.report.field.name'],
+  ['contact', 'check.report.field.contact'],
+  ['experience', 'check.report.field.experience'],
+  ['education', 'check.report.field.education'],
+  ['skills', 'check.report.field.skills'],
 ];
 
 /** The real score, shown with the same gauge, rings, rows and pills as the landing page. */
 @Component({
   selector: 'app-score-report',
-  imports: [ParsedFieldRow, ScoreGauge, ScoreRing, SkillPill],
+  imports: [ParsedFieldRow, ScoreGauge, ScoreRing, SkillPill, TranslocoPipe],
   templateUrl: './score-report.html',
   styleUrl: './score-report.scss',
 })
@@ -41,7 +42,7 @@ export class ScoreReport {
       return {
         label,
         detected: field.detected,
-        value: field.detail || (field.detected ? 'Detected' : 'Not found'),
+        value: field.detail || (field.detected ? 'check.report.detected' : 'check.report.notFound'),
       };
     }),
   );

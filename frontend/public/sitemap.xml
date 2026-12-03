@@ -3,18 +3,63 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://rezumo.eu/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rezumo.eu/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://rezumo.eu/de"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rezumo.eu/"/>
+  </url>
+  <url>
+    <loc>https://rezumo.eu/de</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rezumo.eu/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://rezumo.eu/de"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rezumo.eu/"/>
   </url>
   <url>
     <loc>https://rezumo.eu/pricing</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rezumo.eu/pricing"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://rezumo.eu/de/pricing"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rezumo.eu/pricing"/>
+  </url>
+  <url>
+    <loc>https://rezumo.eu/de/pricing</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rezumo.eu/pricing"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://rezumo.eu/de/pricing"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rezumo.eu/pricing"/>
   </url>
   <url>
     <loc>https://rezumo.eu/templates</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rezumo.eu/templates"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://rezumo.eu/de/templates"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rezumo.eu/templates"/>
+  </url>
+  <url>
+    <loc>https://rezumo.eu/de/templates</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rezumo.eu/templates"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://rezumo.eu/de/templates"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rezumo.eu/templates"/>
   </url>
   <url>
     <loc>https://rezumo.eu/examples</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rezumo.eu/examples"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://rezumo.eu/de/examples"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rezumo.eu/examples"/>
+  </url>
+  <url>
+    <loc>https://rezumo.eu/de/examples</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rezumo.eu/examples"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://rezumo.eu/de/examples"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rezumo.eu/examples"/>
   </url>
   <url>
     <loc>https://rezumo.eu/tools</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rezumo.eu/tools"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://rezumo.eu/de/tools"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rezumo.eu/tools"/>
+  </url>
+  <url>
+    <loc>https://rezumo.eu/de/tools</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://rezumo.eu/tools"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://rezumo.eu/de/tools"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://rezumo.eu/tools"/>
   </url>
   <url>
     <loc>https://rezumo.eu/tailor-cv-to-job-description</loc>

@@ -10,7 +10,7 @@
           [attr.aria-controls]="idPrefix + '-a' + i"
           (click)="toggle(i)"
         >
-          {{ item.question }}
+          {{ translate() ? (item.question | transloco) : item.question }}
           <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10" /></svg>
         </button>
       </h3>
@@ -22,9 +22,9 @@
       >
         <div class="answer-inner">
           <p>
-            {{ item.answer }}
+            {{ translate() ? (item.answer | transloco) : item.answer }}
             @if (item.link) {
-              <a [href]="item.link.href">{{ item.link.label }}</a>
+              <a [href]="item.link.href | lp">{{ translate() ? (item.link.label | transloco) : item.link.label }}</a>
             }
           </p>
         </div>

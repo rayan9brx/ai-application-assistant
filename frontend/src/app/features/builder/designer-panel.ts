@@ -1,4 +1,5 @@
 import { Component, inject } from '@angular/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { ACCENTS, FONTS, SizeId, SpacingId } from '../../core/cv-builder';
 import { TemplatePicker } from '../../shared/template-picker';
 import { BuilderStore } from './builder-store';
@@ -6,62 +7,62 @@ import { BuilderStore } from './builder-store';
 /** Template, accent color, font, size, spacing, dividers and indent; the preview follows live. */
 @Component({
   selector: 'app-designer-panel',
-  imports: [TemplatePicker],
+  imports: [TemplatePicker, TranslocoPipe],
   template: `
     @let design = store.design();
     <section class="card">
-      <h3>Template</h3>
+      <h3>{{ 'builder.design.template' | transloco }}</h3>
       <app-template-picker class="picker" [text]="store.text()" [value]="design.template"
         (valueChange)="store.setDesign('template', $event)" />
-      <p class="muted">The PDF export uses this template.</p>
+      <p class="muted">{{ 'builder.design.templateHint' | transloco }}</p>
     </section>
 
     <section class="card">
-      <h3 id="accent-title">Accent color</h3>
+      <h3 id="accent-title">{{ 'builder.design.accent' | transloco }}</h3>
       <div class="swatches theme-light" role="radiogroup" aria-labelledby="accent-title">
         @for (accent of accents; track accent.id) {
           <button type="button" role="radio" class="swatch" [class.default]="!accent.token"
             [style.--swatch]="accent.token || null" [attr.aria-checked]="design.accent === accent.id"
-            [attr.aria-label]="accent.label" [title]="accent.label" (click)="store.setDesign('accent', accent.id)"></button>
+            [attr.aria-label]="'builder.design.accents.' + accent.id | transloco" [title]="'builder.design.accents.' + accent.id | transloco" (click)="store.setDesign('accent', accent.id)"></button>
         }
       </div>
-      <p class="muted">Colors show in the live preview; the PDF keeps the template's own colors.</p>
+      <p class="muted">{{ 'builder.design.accentHint' | transloco }}</p>
     </section>
 
     <section class="card options">
       <label>
-        <span>Font</span>
+        <span>{{ 'builder.design.font' | transloco }}</span>
         <select [value]="design.font" (change)="store.setDesign('font', $any(value($event)))">
           @for (font of fonts; track font.id) {
-            <option [value]="font.id">{{ font.label }}</option>
+            <option [value]="font.id">{{ 'builder.design.fonts.' + font.id | transloco }}</option>
           }
         </select>
       </label>
       <div class="field">
-        <span class="field-label" id="size-title">Font size</span>
+        <span class="field-label" id="size-title">{{ 'builder.design.fontSize' | transloco }}</span>
         <div class="segmented" role="radiogroup" aria-labelledby="size-title">
           @for (size of sizes; track size.id) {
             <button type="button" role="radio" [attr.aria-checked]="design.fontSize === size.id"
-              (click)="store.setDesign('fontSize', size.id)">{{ size.label }}</button>
+              (click)="store.setDesign('fontSize', size.id)">{{ size.label | transloco }}</button>
           }
         </div>
       </div>
       <div class="field">
-        <span class="field-label" id="spacing-title">Spacing</span>
+        <span class="field-label" id="spacing-title">{{ 'builder.design.spacing' | transloco }}</span>
         <div class="segmented" role="radiogroup" aria-labelledby="spacing-title">
           @for (spacing of spacings; track spacing.id) {
             <button type="button" role="radio" [attr.aria-checked]="design.spacing === spacing.id"
-              (click)="store.setDesign('spacing', spacing.id)">{{ spacing.label }}</button>
+              (click)="store.setDesign('spacing', spacing.id)">{{ spacing.label | transloco }}</button>
           }
         </div>
       </div>
       <label class="toggle">
         <input type="checkbox" role="switch" [checked]="design.dividers" (change)="store.setDesign('dividers', checked($event))" />
-        <span>Section dividers</span>
+        <span>{{ 'builder.design.dividers' | transloco }}</span>
       </label>
       <label class="toggle">
         <input type="checkbox" role="switch" [checked]="design.indent" (change)="store.setDesign('indent', checked($event))" />
-        <span>Indent section content</span>
+        <span>{{ 'builder.design.indent' | transloco }}</span>
       </label>
     </section>
   `,
@@ -89,14 +90,14 @@ export class DesignerPanel {
   readonly accents = ACCENTS;
   readonly fonts = FONTS;
   readonly sizes: { id: SizeId; label: string }[] = [
-    { id: 'small', label: 'Small' },
-    { id: 'medium', label: 'Medium' },
-    { id: 'large', label: 'Large' },
+    { id: 'small', label: 'builder.design.sizes.small' },
+    { id: 'medium', label: 'builder.design.sizes.medium' },
+    { id: 'large', label: 'builder.design.sizes.large' },
   ];
   readonly spacings: { id: SpacingId; label: string }[] = [
-    { id: 'tight', label: 'Tight' },
-    { id: 'normal', label: 'Normal' },
-    { id: 'relaxed', label: 'Relaxed' },
+    { id: 'tight', label: 'builder.design.spacings.tight' },
+    { id: 'normal', label: 'builder.design.spacings.normal' },
+    { id: 'relaxed', label: 'builder.design.spacings.relaxed' },
   ];
 
   value(event: Event): string {

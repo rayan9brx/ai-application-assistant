@@ -1,80 +1,80 @@
 <section class="documents" aria-labelledby="documents-title">
   <header class="page-head">
-    <h1 id="documents-title">My Documents</h1>
+    <h1 id="documents-title">{{ 'documents.title' | transloco }}</h1>
     <div class="controls">
-      <label class="sr-only" for="doc-search">Search documents</label>
+      <label class="sr-only" for="doc-search">{{ 'documents.search' | transloco }}</label>
       <div class="search">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="M16 16l4 4" /></svg>
-        <input id="doc-search" type="search" placeholder="Search documents" autocomplete="off"
+        <input id="doc-search" type="search" [placeholder]="'documents.search' | transloco" autocomplete="off"
           [value]="query()" (input)="query.set(value($event))" />
       </div>
-      <label class="sr-only" for="doc-sort">Sort by</label>
+      <label class="sr-only" for="doc-sort">{{ 'dashboard.sortBy' | transloco }}</label>
       <select id="doc-sort" [value]="sort()" (change)="setSort(value($event))">
-        <option value="edited">Last edited</option>
-        <option value="name">Name</option>
+        <option value="edited">{{ 'dashboard.sort.edited' | transloco }}</option>
+        <option value="name">{{ 'documents.sortName' | transloco }}</option>
       </select>
     </div>
   </header>
 
   @if (error()) {
-    <p class="error" role="alert">{{ error() }}</p>
+    <p class="error" role="alert">{{ error() | transloco }}</p>
   }
 
   <section class="panel" aria-labelledby="cvs-title">
     <header class="panel-head">
-      <h2 id="cvs-title">CVs</h2>
+      <h2 id="cvs-title">{{ 'documents.cvs' | transloco }}</h2>
     </header>
 
     @let list = filtered();
     @if (cvs() === null) {
-      <p class="muted" role="status">Loading your CVs…</p>
+      <p class="muted" role="status">{{ 'dashboard.loading' | transloco }}</p>
     } @else {
       <ul class="grid" role="list">
         <li>
-          <a class="create new-card" href="/builder/new">
+          <a class="create new-card" [href]="'/builder/new' | lp">
             <span class="create-button">
               <span class="plus" aria-hidden="true">+</span>
-              <strong>New CV</strong>
-              <span>Start from an empty CV</span>
+              <strong>{{ 'documents.newCv' | transloco }}</strong>
+              <span>{{ 'documents.newCvText' | transloco }}</span>
             </span>
           </a>
         </li>
         @for (cv of list; track cv.id) {
           <li class="cv-card" [class.busy]="busyId() === cv.id">
             <button type="button" class="cv-open" [disabled]="!!busyId()" (click)="open(cv)"
-              [attr.aria-label]="'Open ' + cv.title">
-              <span class="paper" aria-hidden="true"><span class="paper-text">{{ cv.preview || 'No text yet' }}</span></span>
+              [attr.aria-label]="'dashboard.open' | transloco: { title: cv.title }">
+              <span class="paper" aria-hidden="true"><span class="paper-text">{{ cv.preview || ('dashboard.noText' | transloco) }}</span></span>
             </button>
             <div class="cv-info">
               <div class="cv-text">
                 <h3 [title]="cv.title">{{ cv.title }}</h3>
-                <p class="muted small">edited {{ ago(cv.updatedAt) }}</p>
+                <p class="muted small">{{ 'dashboard.edited' | transloco: { ago: ago(cv.updatedAt) } }}</p>
                 @if (cv.tailoring; as t) {
                   <p class="tailored-tag">
-                    <span>Tailored for {{ t.company || t.jobTitle || 'a job' }}</span>
+                    <span>{{ 'documents.tailoredFor' | transloco: { name: t.company || t.jobTitle || ('documents.aJob' | transloco) } }}</span>
                     @if (t.matchScore !== null) {
-                      <span class="match" [attr.data-tone]="tone(t.matchScore)">{{ t.matchScore }}% match</span>
+                      <span class="match" [attr.data-tone]="tone(t.matchScore)">{{ 'documents.match' | transloco: { score: t.matchScore } }}</span>
                     }
                   </p>
                 }
               </div>
               @if (cv.lastScore !== null) {
-                <app-score-ring class="ring" [value]="cv.lastScore" [attr.aria-label]="'Last score ' + cv.lastScore" role="img" />
+                <app-score-ring class="ring" [value]="cv.lastScore" [attr.aria-label]="'dashboard.lastScore' | transloco: { score: cv.lastScore }" role="img" />
               } @else {
-                <span class="unscored">Not scored</span>
+                <span class="unscored">{{ 'dashboard.notScored' | transloco }}</span>
               }
               <div class="cv-menu">
-                <button type="button" class="dots" [attr.aria-label]="'Actions for ' + cv.title" aria-haspopup="menu"
+                <button type="button" class="dots" [attr.aria-label]="'dashboard.actionsFor' | transloco: { title: cv.title }" aria-haspopup="menu"
                   [attr.aria-expanded]="menuFor() === cv.id" [disabled]="!!busyId()" (click)="toggleMenu(cv, $event)">
                   <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="1.6" /><circle cx="12" cy="12" r="1.6" /><circle cx="12" cy="19" r="1.6" /></svg>
                 </button>
                 @if (menuFor() === cv.id) {
                   <div class="menu" role="menu">
-                    <button type="button" role="menuitem" (click)="open(cv)">Open</button>
-                    <button type="button" role="menuitem" (click)="askRename(cv)">Rename</button>
-                    <button type="button" role="menuitem" (click)="duplicate(cv)">Duplicate</button>
-                    <button type="button" role="menuitem" (click)="download(cv)">Download PDF</button>
-                    <button type="button" role="menuitem" class="danger-item" (click)="askDelete(cv)">Delete</button>
+                    <button type="button" role="menuitem" (click)="open(cv)">{{ 'dashboard.menu.open' | transloco }}</button>
+                    <button type="button" role="menuitem" (click)="askRename(cv)">{{ 'dashboard.menu.rename' | transloco }}</button>
+                    <button type="button" role="menuitem" (click)="duplicate(cv)">{{ 'dashboard.menu.duplicate' | transloco }}</button>
+                    <button type="button" role="menuitem" (click)="download(cv)">{{ 'documents.downloadPdf' | transloco }}</button>
+                    <button type="button" role="menuitem" class="danger-item" (click)="askDelete(cv)">{{ 'dashboard.menu.delete' | transloco }}</button>
                   </div>
                 }
               </div>
@@ -83,43 +83,43 @@
         }
       </ul>
       @if (query().trim() && list.length === 0) {
-        <p class="first-line" role="status">No CVs match “{{ query().trim() }}”.</p>
+        <p class="first-line" role="status">{{ 'documents.noMatch' | transloco: { query: query().trim() } }}</p>
       }
     }
   </section>
 
   <section class="panel" aria-labelledby="letters-title">
     <header class="panel-head">
-      <h2 id="letters-title">Cover letters</h2>
+      <h2 id="letters-title">{{ 'documents.coverLetters' | transloco }}</h2>
     </header>
     <div class="empty">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4zM4 7l8 6 8-6" /></svg>
-      <p>No cover letters yet</p>
+      <p>{{ 'documents.noLetters' | transloco }}</p>
     </div>
   </section>
 </section>
 
 <dialog #renameDialog class="dialog" aria-labelledby="rename-title">
   <form (submit)="rename($event)">
-    <h2 id="rename-title">Rename CV</h2>
-    <label class="sr-only" for="rename-input">New name</label>
+    <h2 id="rename-title">{{ 'dashboard.renameTitle' | transloco }}</h2>
+    <label class="sr-only" for="rename-input">{{ 'dashboard.newName' | transloco }}</label>
     <input id="rename-input" maxlength="200" autocomplete="off" [value]="newTitle()" (input)="newTitle.set(value($event))" />
     <div class="dialog-actions">
-      <button type="button" class="plain" (click)="closeDialog(renameDialog)">Cancel</button>
+      <button type="button" class="plain" (click)="closeDialog(renameDialog)">{{ 'common.cancel' | transloco }}</button>
       <button type="submit" class="cta cta-small" [disabled]="!newTitle().trim() || !!busyId()">
-        {{ busyId() ? 'Saving…' : 'Save' }}
+        {{ (busyId() ? 'common.saving' : 'common.save') | transloco }}
       </button>
     </div>
   </form>
 </dialog>
 
 <dialog #deleteDialog class="dialog" aria-labelledby="delete-title">
-  <h2 id="delete-title">Delete “{{ target()?.title }}”?</h2>
-  <p class="muted">This deletes the CV and its score history. It can’t be undone.</p>
+  <h2 id="delete-title">{{ 'dashboard.deleteTitle' | transloco: { title: target()?.title } }}</h2>
+  <p class="muted">{{ 'dashboard.deleteText' | transloco }}</p>
   <div class="dialog-actions">
-    <button type="button" class="plain" (click)="closeDialog(deleteDialog)">Cancel</button>
+    <button type="button" class="plain" (click)="closeDialog(deleteDialog)">{{ 'common.cancel' | transloco }}</button>
     <button type="button" class="danger" [disabled]="!!busyId()" (click)="remove()">
-      {{ busyId() ? 'Deleting…' : 'Delete' }}
+      {{ (busyId() ? 'dashboard.deleting' : 'common.delete') | transloco }}
     </button>
   </div>
 </dialog>

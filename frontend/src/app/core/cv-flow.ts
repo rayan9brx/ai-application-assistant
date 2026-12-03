@@ -175,14 +175,14 @@ export class CvFlow {
   async startWithFile(file: File): Promise<void> {
     this.error.set('');
     if (file.size > MAX_FILE_BYTES) {
-      this.error.set('Your file must be 5 MB or smaller.');
+      this.error.set('errors.fileTooLarge');
       return;
     }
     this.phase.set('reading');
     try {
       this.cvText.set(await this.extract(file));
     } catch (error) {
-      this.fail(error, 'We couldn’t read this file. Try another one or paste your CV text.');
+      this.fail(error, 'errors.unreadable');
       return;
     }
     await this.runScore('scoring');
@@ -254,7 +254,7 @@ export class CvFlow {
     try {
       await this.printer.print(text, template, design);
     } catch {
-      throw new Error('The PDF couldn’t be created. Please try again.');
+      throw new Error('errors.pdfFailed');
     }
   }
 
@@ -265,7 +265,7 @@ export class CvFlow {
     try {
       this.tailoring.set(await this.tailorText(this.cvText(), this.jobDescription()));
     } catch (error) {
-      this.error.set(CvFlow.message(error, 'Tailoring failed. Please try again.'));
+      this.error.set(CvFlow.message(error, 'errors.tailorFailed'));
     } finally {
       this.busy.set(null);
     }
@@ -346,7 +346,7 @@ export class CvFlow {
       this.phase.set('results');
       this.scoreRuns.update((runs) => runs + 1);
     } catch (error) {
-      this.fail(error, 'Scoring failed. Please try again.', mode === 'rescore');
+      this.fail(error, 'errors.scoreFailed', mode === 'rescore');
     } finally {
       this.busy.set(null);
     }
@@ -382,10 +382,10 @@ export class CvFlow {
     }
   }
 
+  /** A translation key (`fallback` is one too), or the backend's own message; show it with the transloco pipe. */
   static message(error: unknown, fallback: string): string {
     if (error instanceof HttpErrorResponse) {
-      if (error.status === 0)
-        return 'We can’t reach the server. Check your connection and try again.';
+      if (error.status === 0) return 'errors.offline';
       if (typeof error.error?.message === 'string') return error.error.message;
     }
     return fallback;

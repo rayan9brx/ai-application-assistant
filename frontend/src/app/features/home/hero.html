@@ -1,18 +1,17 @@
 <section class="hero-box" aria-labelledby="page-title">
   <div class="hero">
     <div class="copy">
-      <h1 class="display" id="page-title">Get more interviews with a CV made for every job</h1>
+      <h1 class="display" id="page-title">{{ 'home.hero.title' | transloco }}</h1>
       <p class="lede section-lede">
-        Paste a job ad. Rezumo rewrites your CV to match it, shows your ATS score, and gives you a ready
-        PDF in one minute.
+        {{ 'home.hero.lede' | transloco }}
       </p>
       <div class="actions" id="get-started">
-        <a class="cta" [href]="tailorHref()">Tailor my CV for free</a>
-        <a class="text-link" [href]="checkHref()">Check my CV score <span aria-hidden="true">→</span></a>
+        <a class="cta" [href]="tailorHref() | lp">{{ 'home.hero.ctaTailor' | transloco }}</a>
+        <a class="text-link" [href]="checkHref() | lp">{{ 'home.hero.ctaCheck' | transloco }} <span aria-hidden="true">→</span></a>
       </div>
       <ul class="trust" role="list">
         @for (item of trust; track item) {
-          <li><svg appCheckIcon></svg>{{ item }}</li>
+          <li><svg appCheckIcon></svg>{{ item | transloco }}</li>
         }
       </ul>
     </div>

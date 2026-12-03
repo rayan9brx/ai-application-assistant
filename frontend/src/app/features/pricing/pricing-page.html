@@ -1,29 +1,27 @@
 <section class="pricing-hero" aria-labelledby="pricing-title">
-  <p class="eyebrow">Pricing</p>
-  <h1 id="pricing-title">Simple pricing. <span>No surprises.</span></h1>
-  <p class="lede">
-    Start for free and upgrade when you're ready to apply seriously. Cancel anytime.
-  </p>
+  <p class="eyebrow">{{ 'pricing.eyebrow' | transloco }}</p>
+  <h1 id="pricing-title">{{ 'pricing.titleA' | transloco }} <span>{{ 'pricing.titleB' | transloco }}</span></h1>
+  <p class="lede">{{ 'pricing.lede' | transloco }}</p>
   <app-billing-toggle [(billing)]="billing" [saving]="saving" />
 </section>
 
-<section class="plans" aria-label="Plans">
+<section class="plans" [attr.aria-label]="'pricing.plansLabel' | transloco">
   @for (plan of plans; track plan.id) {
     <app-pricing-card [plan]="plan" [billing]="billing()" />
   }
 </section>
 
 <section class="block" aria-labelledby="compare-title">
-  <h2 id="compare-title">Compare plans</h2>
+  <h2 id="compare-title">{{ 'pricing.compare' | transloco }}</h2>
   <app-comparison-table [plans]="plans" [rows]="comparison" />
 </section>
 
 <section class="block faq-block" aria-labelledby="faq-title">
-  <h2 id="faq-title">Frequently asked questions</h2>
+  <h2 id="faq-title">{{ 'pricing.faqTitle' | transloco }}</h2>
   <app-faq [items]="faq" />
 </section>
 
 <section class="cta-banner" aria-labelledby="cta-title">
-  <h2 id="cta-title">Your next interview starts with a better CV</h2>
-  <a class="cta" [href]="startHref()">Build my CV for free</a>
+  <h2 id="cta-title">{{ 'pricing.ctaTitle' | transloco }}</h2>
+  <a class="cta" [href]="startHref() | lp">{{ 'pricing.cta' | transloco }}</a>
 </section>

@@ -1,5 +1,7 @@
 import { Component, DestroyRef, ElementRef, HostListener, computed, effect, inject, input, signal, untracked } from '@angular/core';
+import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { CvApi, CvSummary } from '../../core/cv-api';
+import { I18n, LocalizePath } from '../../core/i18n';
 import { CvFlow, JobTailoring, MAX_FILE_BYTES } from '../../core/cv-flow';
 import { CvTemplateId } from '../../core/cv-templates';
 import { Navigation } from '../../core/navigation';
@@ -15,7 +17,7 @@ type Section = JobTailoring['changes'][number]['section'];
 
 const UPLOAD = 'upload';
 const MIN_JOB = 50;
-const PROGRESS = ['Reading the job ad', 'Matching your skills', 'Rewriting your CV'];
+const PROGRESS = ['tailor.work.reading', 'tailor.work.matching', 'tailor.work.rewriting'];
 /** Tailored CVs always use the Classic template: preview, saved CV and PDF. */
 const PREVIEW_TEMPLATE: CvTemplateId = 'classic';
 const labelled = (labels: string) => new RegExp(`^(?:${labels})\\s*[:\\-–—]\\s*(.{2,120})$`, 'i');
@@ -40,10 +42,10 @@ export function detectJob(text: string): { company: string; jobTitle: string } {
 }
 
 const SECTIONS: { id: Section; label: string }[] = [
-  { id: 'title', label: 'Target title' },
-  { id: 'summary', label: 'Summary' },
-  { id: 'bullets', label: 'Bullet points' },
-  { id: 'skills', label: 'Skills order' },
+  { id: 'title', label: 'tailor.groups.title' },
+  { id: 'summary', label: 'tailor.groups.summary' },
+  { id: 'bullets', label: 'tailor.groups.bullets' },
+  { id: 'skills', label: 'tailor.groups.skills' },
 ];
 
 /**
@@ -53,11 +55,13 @@ const SECTIONS: { id: Section; label: string }[] = [
  */
 @Component({
   selector: 'app-tailor-page',
-  imports: [CvSheet, ScoreRing],
+  imports: [CvSheet, LocalizePath, ScoreRing, TranslocoPipe],
   templateUrl: './tailor-page.html',
   styleUrl: './tailor-page.scss',
 })
 export class TailorPage {
+  private readonly i18n = inject(I18n);
+  private readonly transloco = inject(TranslocoService);
   private readonly api = inject(CvApi);
   private readonly flow = inject(CvFlow);
   private readonly navigation = inject(Navigation);
@@ -104,9 +108,9 @@ export class TailorPage {
   /** Why the button is disabled, shown under it. */
   readonly blockedHint = computed(() => {
     const length = this.jobText().trim().length;
-    if (!length) return 'Paste a job ad to continue';
-    if (length < MIN_JOB) return 'Paste a bit more of the job ad to continue';
-    if (!this.hasBase()) return 'Choose or upload a CV to continue';
+    if (!length) return 'tailor.blocked.paste';
+    if (length < MIN_JOB) return 'tailor.blocked.more';
+    if (!this.hasBase()) return 'tailor.blocked.cv';
     return '';
   });
 
@@ -170,7 +174,7 @@ export class TailorPage {
   // Step 3
   readonly saveTitle = computed(() => {
     const name = `${this.company().trim()} ${this.jobTitle().trim()}`.trim();
-    return (name ? `CV – ${name}` : 'CV – Tailored').slice(0, 200);
+    return (name ? this.transloco.translate('tailor.titleNamed', { name }) : this.transloco.translate('tailor.titleDefault')).slice(0, 200);
   });
   readonly saving = signal(false);
   readonly savedId = signal<string | null>(null);
@@ -288,11 +292,11 @@ export class TailorPage {
   /** Checks the file, shows it as the first card and selects it. */
   private useFile(file: File): void {
     if (!/\.(pdf|docx)$/i.test(file.name)) {
-      this.fileError.set(`“${file.name}” isn’t a PDF or Word (.docx) file.`);
+      this.fileError.set(this.transloco.translate('errors.notPdfOrWord', { name: file.name }));
       return;
     }
     if (file.size > MAX_FILE_BYTES) {
-      this.fileError.set(`“${file.name}” is larger than 5 MB.`);
+      this.fileError.set(this.transloco.translate('errors.over5mb', { name: file.name }));
       return;
     }
     this.fileError.set('');
@@ -311,11 +315,11 @@ export class TailorPage {
       ['hour', 3600],
       ['minute', 60],
     ];
-    const format = new Intl.RelativeTimeFormat('en', { numeric: 'auto', style: 'short' });
+    const format = new Intl.RelativeTimeFormat(this.i18n.lang(), { numeric: 'auto', style: 'short' });
     for (const [unit, size] of units) {
       if (Math.abs(seconds) >= size) return format.format(Math.round(seconds / size), unit);
     }
-    return 'just now';
+    return this.transloco.translate('time.justNow');
   }
 
   /** Reads the ad behind the link into the text field; on failure asks to paste the text. */
@@ -332,10 +336,10 @@ export class TailorPage {
         if (!this.edited.company && ad.company) this.company.set(ad.company);
         if (!this.edited.jobTitle && ad.jobTitle) this.jobTitle.set(ad.jobTitle);
       });
-      this.linkNote.set('Loaded from the link. Check that the text is the job ad.');
+      this.linkNote.set('tailor.loadedLink');
     } catch (error) {
       this.linkNote.set(
-        CvFlow.message(error, 'We couldn’t read the job ad from this link. Copy the ad’s text and paste it instead.'),
+        CvFlow.message(error, 'tailor.errors.link'),
       );
     } finally {
       this.fetching.set(false);
@@ -366,7 +370,7 @@ export class TailorPage {
       this.step.set('review');
       scrollTo({ top: 0 });
     } catch (error) {
-      this.error.set(CvFlow.message(error, 'Tailoring failed. Please try again.'));
+      this.error.set(CvFlow.message(error, 'errors.tailorFailed'));
       this.step.set('input');
     } finally {
       void this.usage.refresh();
@@ -421,7 +425,7 @@ export class TailorPage {
       this.step.set('saved');
       scrollTo({ top: 0 });
     } catch (error) {
-      this.error.set(CvFlow.message(error, 'Your CV couldn’t be saved. Please try again.'));
+      this.error.set(CvFlow.message(error, 'tailor.errors.save'));
     } finally {
       this.saving.set(false);
     }

@@ -10,7 +10,9 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
+import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { AuthService } from '../../core/auth.service';
+import { I18n } from '../../core/i18n';
 import { Logo } from '../../shared/logo';
 import { Navigation } from '../../core/navigation';
 import { Onboarding } from './onboarding';
@@ -29,12 +31,14 @@ import {
  */
 @Component({
   selector: 'app-onboarding-dialog',
-  imports: [Logo],
+  imports: [Logo, TranslocoPipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './onboarding-dialog.html',
   styleUrl: './onboarding-dialog.scss',
 })
 export class OnboardingDialog {
+  private readonly i18n = inject(I18n);
+  private readonly transloco = inject(TranslocoService);
   private readonly auth = inject(AuthService);
   private readonly onboarding = inject(Onboarding);
   private readonly navigation = inject(Navigation);
@@ -61,7 +65,8 @@ export class OnboardingDialog {
     if (step.kind !== 'chips') return [];
     const typed = this.locationText().trim().toLowerCase();
     const chosen = this.answers().locations.map((l) => l.toLowerCase());
-    return step.suggestions.filter(
+    this.i18n.lang();
+    return step.suggestions.map((city) => this.transloco.translate('onboarding.cities.' + city)).filter(
       (city) => !chosen.includes(city.toLowerCase()) && city.toLowerCase().includes(typed),
     );
   });
@@ -69,8 +74,8 @@ export class OnboardingDialog {
   private readonly destination = computed(() => destinationFor(this.answers()));
   readonly finishLabel = computed(() => {
     const target = this.returnUrl() ?? this.destination();
-    if (target.startsWith('/check')) return 'Let’s check your CV';
-    return target.startsWith('/dashboard') ? 'Go to my dashboard' : 'Continue';
+    if (target.startsWith('/check')) return 'onboarding.checkCv';
+    return target.startsWith('/dashboard') ? 'onboarding.goDashboard' : 'onboarding.continue';
   });
 
   constructor() {

@@ -1,4 +1,6 @@
-import { Component, DestroyRef, inject, signal } from '@angular/core';
+import { Component, DestroyRef, computed, inject, signal } from '@angular/core';
+import { TranslocoPipe, translateSignal } from '@jsverse/transloco';
+import { LocalizePath } from '../../core/i18n';
 import { AuthService } from '../../core/auth.service';
 import { scoreTone } from '../../core/score-tone';
 import { ScoreRing } from '../../shared/score-ring';
@@ -11,15 +13,14 @@ const MATCH_BEFORE = 47;
 const MATCH_AFTER = 89;
 const ATS_SCORE = 84;
 const ATS_BARS = [
-  { label: 'Content', value: 88 },
-  { label: 'Format', value: 92 },
-  { label: 'Keywords', value: 64 },
-  { label: 'Impact', value: 76 },
+  { label: 'home.features.ats.bars.content', value: 88 },
+  { label: 'home.features.ats.bars.format', value: 92 },
+  { label: 'home.features.ats.bars.keywords', value: 64 },
+  { label: 'home.features.ats.bars.impact', value: 76 },
 ];
 const KEYWORDS = ['React', 'TypeScript', 'REST APIs', 'Accessibility', 'Scrum', 'CI/CD', 'Jest', 'Git', 'Figma', 'Agile'];
 const MISSING_KEYWORDS = ['Docker', 'GraphQL'];
-const REWRITE = 'Redesigned 12 landing pages in React';
-const IMPORT_CHECKS = ['Contact details', 'Experience', 'Education', 'Skills'];
+const IMPORT_CHECKS = [0, 1, 2, 3].map((i) => `home.features.import.checks.${i}`);
 
 /**
  * "The whole toolkit": a dark rounded box with a bento grid of feature cards. Each card's
@@ -27,34 +28,34 @@ const IMPORT_CHECKS = ['Contact details', 'Experience', 'Education', 'Skills'];
  */
 @Component({
   selector: 'app-features-section',
-  imports: [Reveal, ScoreRing],
+  imports: [LocalizePath, Reveal, ScoreRing, TranslocoPipe],
   template: `
     <section id="features" class="box" aria-labelledby="features-title">
       <header class="head">
         <div>
-          <p class="eyebrow">The whole toolkit</p>
-          <h2 id="features-title" class="section-title">Everything you need to get the interview.</h2>
+          <p class="eyebrow">{{ 'home.features.eyebrow' | transloco }}</p>
+          <h2 id="features-title" class="section-title">{{ 'home.features.title' | transloco }}</h2>
         </div>
         <div class="head-side">
-          <p>Rezumo tailors, scores and fixes your CV for every job.</p>
-          <a class="cta cta-small" [href]="startHref()">Start free</a>
+          <p>{{ 'home.features.side' | transloco }}</p>
+          <a class="cta cta-small" [href]="startHref() | lp">{{ 'common.startFree' | transloco }}</a>
         </div>
       </header>
 
       <ul class="grid" role="list">
         <!-- 01 Tailor -->
         <li class="card wide" appReveal (revealed)="play('tailor')" [class.play]="played().has('tailor')">
-          <p class="num">01 · Tailor to job</p>
-          <h3>Tailor your CV to any job.</h3>
-          <p class="desc">Paste a job ad. Review every change before it’s saved.</p>
+          <p class="num">{{ 'home.features.tailor.num' | transloco }}</p>
+          <h3>{{ 'home.features.tailor.title' | transloco }}</h3>
+          <p class="desc">{{ 'home.features.tailor.desc' | transloco }}</p>
           <figure class="visual tailor">
-            <figcaption class="sr-only">Example: the match score rises from {{ before }} to {{ after }} after tailoring, with 3 changes to review.</figcaption>
+            <figcaption class="sr-only">{{ 'home.features.tailor.caption' | transloco: { before, after } }}</figcaption>
             <div class="tailor-row" aria-hidden="true">
               <div class="doc job">
-                <p class="doc-label">Job ad</p>
-                <p class="doc-title">Frontend Developer</p>
+                <p class="doc-label">{{ 'home.features.tailor.jobAd' | transloco }}</p>
+                <p class="doc-title">{{ 'home.features.tailor.jobTitle' | transloco }}</p>
                 <span class="line w90"></span>
-                <p class="req">Requires <b>React</b>, <b>TypeScript</b> and <b>REST APIs</b></p>
+                <p class="req" [innerHTML]="'home.features.tailor.requires' | transloco"></p>
                 <span class="line w70"></span>
                 <span class="line w80"></span>
                 <span class="line w60"></span>
@@ -63,7 +64,7 @@ const IMPORT_CHECKS = ['Contact details', 'Experience', 'Education', 'Skills'];
               <div class="cv-col">
                 <div class="doc cv">
                   <div class="cv-top">
-                    <p class="doc-label">Your CV</p>
+                    <p class="doc-label">{{ 'home.features.tailor.yourCv' | transloco }}</p>
                     <p class="match">
                       <s [attr.data-tone]="tone(before)">{{ before }}</s>
                       <span class="to">→</span>
@@ -72,14 +73,14 @@ const IMPORT_CHECKS = ['Contact details', 'Experience', 'Education', 'Skills'];
                   </div>
                   <span class="line w60 strong"></span>
                   <span class="line w90"></span>
-                  <p class="hl hl-1">Built UIs in <mark>React</mark> and <mark>TypeScript</mark></p>
+                  <p class="hl hl-1" [innerHTML]="'home.features.tailor.line1' | transloco"></p>
                   <span class="line w80"></span>
-                  <p class="hl hl-2">Connected <mark>REST APIs</mark> to the dashboard</p>
+                  <p class="hl hl-2" [innerHTML]="'home.features.tailor.line2' | transloco"></p>
                 </div>
                 <div class="review">
-                  <span>3 changes</span>
-                  <span class="btn accept">Accept</span>
-                  <span class="btn reject">Reject</span>
+                  <span>{{ 'home.features.tailor.changes' | transloco }}</span>
+                  <span class="btn accept">{{ 'home.features.tailor.accept' | transloco }}</span>
+                  <span class="btn reject">{{ 'home.features.tailor.reject' | transloco }}</span>
                 </div>
               </div>
             </div>
@@ -88,16 +89,16 @@ const IMPORT_CHECKS = ['Contact details', 'Experience', 'Education', 'Skills'];
 
         <!-- 02 ATS score -->
         <li class="card" appReveal (revealed)="playAts($event)" [class.play]="played().has('ats')">
-          <p class="num">02 · ATS score</p>
-          <h3>Know your score before you apply.</h3>
-          <p class="desc">See what helps and what hurts your CV.</p>
+          <p class="num">{{ 'home.features.ats.num' | transloco }}</p>
+          <h3>{{ 'home.features.ats.title' | transloco }}</h3>
+          <p class="desc">{{ 'home.features.ats.desc' | transloco }}</p>
           <figure class="visual ats">
-            <figcaption class="sr-only">Example: an ATS score of {{ atsScore }} with a breakdown for content, format, keywords and impact.</figcaption>
+            <figcaption class="sr-only">{{ 'home.features.ats.caption' | transloco: { score: atsScore } }}</figcaption>
             <app-score-ring class="ring" [value]="atsValue()" />
             <ul class="bars" role="list" aria-hidden="true">
               @for (bar of atsBars; track bar.label; let i = $index) {
                 <li [style.--i]="i">
-                  <span>{{ bar.label }}</span>
+                  <span>{{ bar.label | transloco }}</span>
                   <span class="bar"><span [attr.data-tone]="tone(bar.value)" [style.--w]="bar.value + '%'"></span></span>
                 </li>
               }
@@ -107,11 +108,11 @@ const IMPORT_CHECKS = ['Contact details', 'Experience', 'Education', 'Skills'];
 
         <!-- 03 Keywords (highlighted) -->
         <li class="card blue tall" appReveal (revealed)="play('keywords')" [class.play]="played().has('keywords')">
-          <p class="num">03 · Keywords</p>
-          <h3>Every keyword the job asks for.</h3>
-          <p class="desc">Missing keywords, added where they fit.</p>
+          <p class="num">{{ 'home.features.keywords.num' | transloco }}</p>
+          <h3>{{ 'home.features.keywords.title' | transloco }}</h3>
+          <p class="desc">{{ 'home.features.keywords.desc' | transloco }}</p>
           <figure class="visual keywords">
-            <figcaption class="sr-only">Example: keywords from a job ad found in the CV, with {{ missing.length }} still missing.</figcaption>
+            <figcaption class="sr-only">{{ 'home.features.keywords.caption' | transloco: { count: missing.length } }}</figcaption>
             <ul class="kw" role="list" aria-hidden="true">
               @for (k of keywords; track k; let i = $index) {
                 <li [style.--i]="i"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>{{ k }}</li>
@@ -125,34 +126,34 @@ const IMPORT_CHECKS = ['Contact details', 'Experience', 'Education', 'Skills'];
 
         <!-- 04 Rewrite -->
         <li class="card" appReveal (revealed)="play('rewrite')" [class.play]="played().has('rewrite')">
-          <p class="num">04 · Rewrite</p>
-          <h3>Weak bullets, rewritten.</h3>
-          <p class="desc">Clear, specific and measurable.</p>
+          <p class="num">{{ 'home.features.rewrite.num' | transloco }}</p>
+          <h3>{{ 'home.features.rewrite.title' | transloco }}</h3>
+          <p class="desc">{{ 'home.features.rewrite.desc' | transloco }}</p>
           <figure class="visual rewrite">
-            <figcaption class="sr-only">Example: “Helped with website updates” becomes “{{ rewrite }}”.</figcaption>
+            <figcaption class="sr-only">{{ 'home.features.rewrite.caption' | transloco: { before: ('home.features.rewrite.before' | transloco), after: rewrite() } }}</figcaption>
             <div aria-hidden="true">
-              <p class="old"><span>Helped with website updates</span></p>
-              <p class="new">@for (ch of rewriteChars; track $index) {<span class="ch" [style.--i]="$index">{{ ch }}</span>}<span class="caret"></span></p>
-              <span class="impact">+ Impact</span>
+              <p class="old"><span>{{ 'home.features.rewrite.before' | transloco }}</span></p>
+              <p class="new">@for (ch of rewriteChars(); track $index) {<span class="ch" [style.--i]="$index">{{ ch }}</span>}<span class="caret"></span></p>
+              <span class="impact">{{ 'home.features.rewrite.impact' | transloco }}</span>
             </div>
           </figure>
         </li>
 
         <!-- 05 Import -->
         <li class="card" appReveal (revealed)="play('import')" [class.play]="played().has('import')">
-          <p class="num">05 · Import</p>
-          <h3>Start from your old CV.</h3>
-          <p class="desc">Upload a PDF or Word file. We fill in the rest.</p>
+          <p class="num">{{ 'home.features.import.num' | transloco }}</p>
+          <h3>{{ 'home.features.import.title' | transloco }}</h3>
+          <p class="desc">{{ 'home.features.import.desc' | transloco }}</p>
           <figure class="visual import">
-            <figcaption class="sr-only">Example: an old CV imported, with contact details, experience, education and skills found.</figcaption>
+            <figcaption class="sr-only">{{ 'home.features.import.caption' | transloco }}</figcaption>
             <div aria-hidden="true">
               <p class="file">
                 <svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5" /></svg>
-                <span class="name">old-cv.pdf</span><span class="ok">Imported</span>
+                <span class="name">{{ 'home.features.import.file' | transloco }}</span><span class="ok">{{ 'home.features.import.imported' | transloco }}</span>
               </p>
               <ul class="checks" role="list">
                 @for (c of importChecks; track c; let i = $index) {
-                  <li [style.--i]="i"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>{{ c }}</li>
+                  <li [style.--i]="i"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>{{ c | transloco }}</li>
                 }
               </ul>
             </div>
@@ -161,11 +162,11 @@ const IMPORT_CHECKS = ['Contact details', 'Experience', 'Education', 'Skills'];
 
         <!-- 06 Export -->
         <li class="card" appReveal (revealed)="play('export')" [class.play]="played().has('export')">
-          <p class="num">06 · Export</p>
-          <h3>A clean, ATS-friendly PDF.</h3>
-          <p class="desc">Ready to send, no watermark.</p>
+          <p class="num">{{ 'home.features.export.num' | transloco }}</p>
+          <h3>{{ 'home.features.export.title' | transloco }}</h3>
+          <p class="desc">{{ 'home.features.export.desc' | transloco }}</p>
           <figure class="visual export">
-            <figcaption class="sr-only">Example: a CV downloaded as an ATS-friendly PDF.</figcaption>
+            <figcaption class="sr-only">{{ 'home.features.export.caption' | transloco }}</figcaption>
             <div aria-hidden="true">
               <div class="paper">
                 <span class="line w60 strong"></span>
@@ -176,7 +177,7 @@ const IMPORT_CHECKS = ['Contact details', 'Experience', 'Education', 'Skills'];
               </div>
               <p class="file">
                 <span class="pdf-icon">PDF</span>
-                <span class="name">cv-frontend.pdf</span>
+                <span class="name">{{ 'home.features.export.file' | transloco }}</span>
                 <svg class="dl" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" /></svg>
               </p>
             </div>
@@ -185,11 +186,11 @@ const IMPORT_CHECKS = ['Contact details', 'Experience', 'Education', 'Skills'];
 
         <!-- 07 Germany -->
         <li class="card" appReveal (revealed)="play('germany')" [class.play]="played().has('germany')">
-          <p class="num">07 · Germany</p>
-          <h3>Made for jobs in Germany.</h3>
-          <p class="desc">German and English CVs, Werkstudent and internship ready.</p>
+          <p class="num">{{ 'home.features.germany.num' | transloco }}</p>
+          <h3>{{ 'home.features.germany.title' | transloco }}</h3>
+          <p class="desc">{{ 'home.features.germany.desc' | transloco }}</p>
           <figure class="visual germany">
-            <figcaption class="sr-only">Example: switch the CV between English and German, with Lebenslauf and Werkstudent options.</figcaption>
+            <figcaption class="sr-only">{{ 'home.features.germany.caption' | transloco }}</figcaption>
             <div class="de-row" aria-hidden="true">
               <span class="toggle"><span class="knob"></span><span class="en">EN</span><span class="de">DE</span></span>
               <span class="chip" style="--i: 0">Lebenslauf</span>
@@ -200,16 +201,16 @@ const IMPORT_CHECKS = ['Contact details', 'Experience', 'Education', 'Skills'];
 
         <!-- 08 Privacy -->
         <li class="card" appReveal (revealed)="play('privacy')" [class.play]="played().has('privacy')">
-          <p class="num">08 · Privacy</p>
-          <h3>Your data stays in the EU.</h3>
-          <p class="desc">Delete your account and data in one click.</p>
+          <p class="num">{{ 'home.features.privacy.num' | transloco }}</p>
+          <h3>{{ 'home.features.privacy.title' | transloco }}</h3>
+          <p class="desc">{{ 'home.features.privacy.desc' | transloco }}</p>
           <figure class="visual privacy">
-            <figcaption class="sr-only">Example: data stored in the EU, with one button to delete everything.</figcaption>
+            <figcaption class="sr-only">{{ 'home.features.privacy.caption' | transloco }}</figcaption>
             <div class="eu-row" aria-hidden="true">
               <span class="lock"><svg viewBox="0 0 24 24"><path d="M7 11V8a5 5 0 0 1 10 0v3M5 11h14v10H5z" /></svg></span>
               <span class="delete">
                 <svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13" /></svg>
-                Delete everything
+                {{ 'home.features.privacy.delete' | transloco }}
               </span>
             </div>
           </figure>
@@ -217,27 +218,27 @@ const IMPORT_CHECKS = ['Contact details', 'Experience', 'Education', 'Skills'];
 
         <!-- Coming soon -->
         <li class="card wide soon" appReveal>
-          <p class="num">09 · Coming soon</p>
+          <p class="num">{{ 'home.features.soon.num' | transloco }}</p>
           <div class="soon-row">
             <div class="soon-item">
               <span class="soon-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 6h16v12H4zM4 7l8 6 8-6" /></svg></span>
               <div>
-                <h3>Cover letters in seconds <span class="soon-badge">Soon</span></h3>
-                <p class="desc">A letter written for the job ad, from your CV.</p>
+                <h3>{{ 'home.features.soon.coverTitle' | transloco }} <span class="soon-badge">{{ 'common.soon' | transloco }}</span></h3>
+                <p class="desc">{{ 'home.features.soon.coverDesc' | transloco }}</p>
               </div>
             </div>
             <div class="soon-item">
               <span class="soon-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h4v14H4zM10 5h4v9h-4zM16 5h4v6h-4z" /></svg></span>
               <div>
-                <h3>Application tracker <span class="soon-badge">Soon</span></h3>
-                <p class="desc">Every application and its CV in one place.</p>
+                <h3>{{ 'home.features.soon.trackerTitle' | transloco }} <span class="soon-badge">{{ 'common.soon' | transloco }}</span></h3>
+                <p class="desc">{{ 'home.features.soon.trackerDesc' | transloco }}</p>
               </div>
             </div>
           </div>
         </li>
       </ul>
 
-      <p class="note">Examples only. Not real user data.</p>
+      <p class="note">{{ 'home.features.note' | transloco }}</p>
     </section>
   `,
   styles: `
@@ -448,8 +449,8 @@ export class FeaturesSection {
   readonly atsBars = ATS_BARS;
   readonly keywords = KEYWORDS;
   readonly missing = MISSING_KEYWORDS;
-  readonly rewrite = REWRITE;
-  readonly rewriteChars = [...REWRITE];
+  readonly rewrite = translateSignal('home.features.rewrite.after');
+  readonly rewriteChars = computed(() => [...this.rewrite()]);
   readonly importChecks = IMPORT_CHECKS;
   readonly tone = scoreTone;
   readonly played = signal(new Set<CardId>());

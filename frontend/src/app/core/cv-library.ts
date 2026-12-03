@@ -74,7 +74,7 @@ export class CvLibrary {
       // Deleted elsewhere: the next save creates it again, with this template.
       if (error instanceof HttpErrorResponse && error.status === 404) return;
       this.state.set('error');
-      this.error.set(CvFlow.message(error, 'Your template choice couldn’t be saved.'));
+      this.error.set(CvFlow.message(error, 'errors.templateNotSaved'));
     }
   }
 
@@ -116,7 +116,7 @@ export class CvLibrary {
       return true;
     } catch (error) {
       this.state.set('error');
-      this.error.set(CvFlow.message(error, 'Saving failed. Please try again.'));
+      this.error.set(CvFlow.message(error, 'errors.saveFailed'));
       return false;
     }
   }

@@ -7,7 +7,7 @@
     (dragleave)="dragLeave($event)"
     (drop)="drop($event)"
   >
-    <label class="sr-only" for="smart-prompt-input">What do you want to do with your CV?</label>
+    <label class="sr-only" for="smart-prompt-input">{{ 'smartPrompt.label' | transloco }}</label>
     <div class="field">
       <textarea
         #box
@@ -22,7 +22,7 @@
       @if (!text()) {
         <!-- Re-created on every change so the fade-in replays; screen readers get the label instead. -->
         @for (i of [example()]; track i) {
-          <span class="placeholder" aria-hidden="true">{{ examples[i] }}</span>
+          <span class="placeholder" aria-hidden="true">{{ examples[i] | transloco }}</span>
         }
       }
     </div>
@@ -32,8 +32,8 @@
         <button
           class="icon-button"
           type="button"
-          [attr.aria-label]="file() ? 'Choose another CV file' : 'Attach a CV file (PDF or Word)'"
-          title="Attach a CV (PDF or Word, up to 5 MB)"
+          [attr.aria-label]="(file() ? 'smartPrompt.another' : 'smartPrompt.attach') | transloco"
+          [title]="'smartPrompt.attachTitle' | transloco"
           (click)="browse()"
         >
           <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -44,12 +44,12 @@
         @if (file(); as f) {
           <span class="attached">
             <span class="attached-name" [title]="f.name">{{ f.name }}</span>
-            <button class="remove" type="button" [attr.aria-label]="'Remove ' + f.name" (click)="removeFile()">
+            <button class="remove" type="button" [attr.aria-label]="'smartPrompt.remove' | transloco: { name: f.name }" (click)="removeFile()">
               <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" /></svg>
             </button>
           </span>
         } @else {
-          <span class="hint">{{ dragging() ? 'Drop your CV here' : 'Attach or drop your CV' }}</span>
+          <span class="hint">{{ (dragging() ? 'smartPrompt.drop' : 'smartPrompt.attachHint') | transloco }}</span>
         }
         <input
           #picker
@@ -62,7 +62,7 @@
         />
       </div>
       <button class="cta go" type="button" [attr.aria-busy]="busy()" [disabled]="busy()" (click)="go()">
-        Go ✨
+        {{ 'smartPrompt.go' | transloco }}
       </button>
     </div>
   </div>
@@ -71,9 +71,9 @@
     <p class="error" id="smart-prompt-error" role="alert">{{ error() }}</p>
   }
 
-  <ul class="chips" role="list" aria-label="Suggestions">
+  <ul class="chips" role="list" [attr.aria-label]="'smartPrompt.suggestions' | transloco">
     @for (chip of chips; track chip.label) {
-      <li><button class="chip" type="button" (click)="useChip(chip.text)">{{ chip.label }}</button></li>
+      <li><button class="chip" type="button" (click)="useChip(t(chip.text))">{{ chip.label | transloco }}</button></li>
     }
   </ul>
 </div>

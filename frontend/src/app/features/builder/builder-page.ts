@@ -11,7 +11,9 @@ import {
   viewChild,
 } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
+import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { CvApi } from '../../core/cv-api';
+import { I18n, LocalizePath } from '../../core/i18n';
 import { CvFlow } from '../../core/cv-flow';
 import { FitSuggestion, fitSuggestions } from '../../core/fit-suggestions';
 import { Navigation } from '../../core/navigation';
@@ -49,12 +51,14 @@ function storedZoom(): Zoom {
  */
 @Component({
   selector: 'app-builder-page',
-  imports: [AnalyzerPanel, ContentEditor, CvSheet, DesignerPanel, JobMatcherPanel],
+  imports: [AnalyzerPanel, ContentEditor, CvSheet, DesignerPanel, JobMatcherPanel, LocalizePath, TranslocoPipe],
   templateUrl: './builder-page.html',
   styleUrl: './builder-page.scss',
   providers: [BuilderStore],
 })
 export class BuilderPage {
+  private readonly i18n = inject(I18n);
+  private readonly transloco = inject(TranslocoService);
   readonly store = inject(BuilderStore);
   private readonly api = inject(CvApi);
   private readonly flow = inject(CvFlow);
@@ -104,22 +108,22 @@ export class BuilderPage {
   readonly busy = signal<'export' | 'duplicate' | 'delete' | null>(null);
   readonly untitled = UNTITLED;
   readonly tabs: { id: BuilderTab; label: string }[] = [
-    { id: 'content', label: 'Content Editor' },
-    { id: 'design', label: 'Designer' },
-    { id: 'analyze', label: 'Analyzer' },
-    { id: 'match', label: 'Job Matcher' },
-    { id: 'cover', label: 'Cover Letter' },
+    { id: 'content', label: 'builder.tabs.content' },
+    { id: 'design', label: 'builder.tabs.design' },
+    { id: 'analyze', label: 'builder.tabs.analyze' },
+    { id: 'match', label: 'builder.tabs.match' },
+    { id: 'cover', label: 'builder.tabs.cover' },
   ];
   readonly issueCount = computed(() => (this.store.analysis() ? this.store.openIssues().length : 0));
   readonly saveLabel = computed(() => {
     switch (this.store.saveState()) {
       case 'pending':
       case 'saving':
-        return 'Saving…';
+        return 'builder.save.saving';
       case 'saved':
-        return 'Saved ✓';
+        return 'builder.save.saved';
       case 'error':
-        return 'Not saved';
+        return 'builder.save.error';
       default:
         return '';
     }
@@ -144,7 +148,7 @@ export class BuilderPage {
         }
         // /builder/new (the "+ New CV" buttons): create an empty CV, then show it at its own URL.
         const created = await this.store.create(this.flow.template());
-        if (created) await this.router.navigateByUrl(`/builder/${created}`, { replaceUrl: true });
+        if (created) await this.router.navigateByUrl(this.i18n.path(`/builder/${created}`), { replaceUrl: true });
       })();
     });
     // Fit width follows the preview's size.
@@ -162,8 +166,8 @@ export class BuilderPage {
       onCleanup(() => observer.disconnect());
     });
     effect(() => {
-      const title = this.store.title().trim() || UNTITLED;
-      untracked(() => (document.title = `${title} — CV Builder — Rezumo`));
+      const title = this.store.title().trim() || this.transloco.translate('builder.untitled');
+      untracked(() => (document.title = this.transloco.translate('title.builderNamed', { title })));
     });
     inject(DestroyRef).onDestroy(() => {
       subscription.unsubscribe();
@@ -182,7 +186,7 @@ export class BuilderPage {
     // Without a CV the request goes on to /check, which shows it.
     if (latest) this.prompts.take();
     const url = latest ?`/builder/${latest}${tab ? `?tab=${encodeURIComponent(tab)}` : ''}` : '/check';
-    await this.router.navigateByUrl(url, { replaceUrl: true });
+    await this.router.navigateByUrl(this.i18n.path(url), { replaceUrl: true });
   }
 
   /** ?tab=analyze opens that tab once; the parameter is then dropped so a refresh starts normally. */
@@ -258,7 +262,7 @@ export class BuilderPage {
       const copy = await this.api.duplicate(this.store.id());
       await this.navigation.go(`/builder/${copy.id}`);
     } catch (error) {
-      this.store.error.set(CvFlow.message(error, 'This CV couldn’t be duplicated.'));
+      this.store.error.set(CvFlow.message(error, 'dashboard.errors.duplicate'));
     } finally {
       this.busy.set(null);
     }
@@ -284,7 +288,7 @@ export class BuilderPage {
       this.deleteDialog()?.nativeElement.close();
       await this.navigation.go('/dashboard');
     } catch (error) {
-      this.store.error.set(CvFlow.message(error, 'This CV couldn’t be deleted.'));
+      this.store.error.set(CvFlow.message(error, 'dashboard.errors.delete'));
     } finally {
       this.busy.set(null);
     }

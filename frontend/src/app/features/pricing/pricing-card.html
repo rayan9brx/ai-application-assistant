@@ -2,31 +2,31 @@
 @let d = display();
 <article class="card" [attr.aria-labelledby]="'plan-' + p.id">
   <div class="head">
-    <h2 [id]="'plan-' + p.id">{{ p.name }}</h2>
+    <h2 [id]="'plan-' + p.id">{{ p.name | transloco }}</h2>
     @if (p.highlight) {
-      <span class="highlight">{{ p.highlight }}</span>
+      <span class="highlight">{{ p.highlight | transloco }}</span>
     }
   </div>
-  <p class="tagline">{{ p.tagline }}</p>
+  <p class="tagline">{{ p.tagline | transloco }}</p>
 
   <p class="price">
     <span class="amount">{{ d.amount }}</span
     >&ngsp;
     @if (d.suffix) {
-      <span class="suffix">{{ d.suffix }}</span>
+      <span class="suffix">{{ d.suffix | transloco }}</span>
     }
   </p>
-  <p class="note">{{ d.note }}</p>
+  <p class="note">{{ d.note | transloco: d.params }}</p>
 
-  <a class="cta" [class.cta-secondary]="p.cta.style === 'secondary'" [href]="href()">{{
-    p.cta.label
+  <a class="cta" [class.cta-secondary]="p.cta.style === 'secondary'" [href]="href() | lp">{{
+    p.cta.label | transloco
   }}</a>
 
-  <ul class="features" role="list" [attr.aria-label]="p.name + ' features'">
+  <ul class="features" role="list" [attr.aria-label]="'pricing.card.features' | transloco: { name: (p.name | transloco) }">
     @for (feature of p.features; track feature) {
       <li>
         <svg appCheckIcon></svg>
-        {{ feature }}
+        {{ feature | transloco }}
       </li>
     }
   </ul>

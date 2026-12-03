@@ -1,20 +1,25 @@
 import { Component, computed, input } from '@angular/core';
+import { TranslocoPipe } from '@jsverse/transloco';
+import { LocalizePath } from '../core/i18n';
 import { TOOLS_HREF, itemBySlug } from '../core/menu-config';
 
 /** Generic placeholder page for tools that are not built yet. */
 @Component({
   selector: 'app-coming-soon',
+  imports: [LocalizePath, TranslocoPipe],
   template: `
     <section class="coming-soon" aria-labelledby="coming-soon-title">
-      <p class="pill-badge">Coming soon</p>
-      <h1 id="coming-soon-title">{{ item()?.title ?? 'This tool' }} is on its way</h1>
+      <p class="pill-badge">{{ 'comingSoon.badge' | transloco }}</p>
+      <h1 id="coming-soon-title">{{ 'comingSoon.heading' | transloco: { name: ((item()?.title ?? 'comingSoon.title') | transloco) } }}</h1>
       <p class="lede">
-        {{ item()?.description ? item()!.description + '. ' : '' }}We're still building this tool.
-        In the meantime, you can check and improve your CV with the CV Checker.
+        @if (item()?.description; as description) {
+          {{ description | transloco }}.
+        }
+        {{ 'comingSoon.text' | transloco }}
       </p>
       <div class="actions">
-        <a class="cta" href="/check">Check my CV</a>
-        <a class="secondary" [href]="toolsHref">See all tools</a>
+        <a class="cta" [href]="'/check' | lp">{{ 'comingSoon.check' | transloco }}</a>
+        <a class="secondary" [href]="toolsHref | lp">{{ 'comingSoon.allTools' | transloco }}</a>
       </div>
     </section>
   `,

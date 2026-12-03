@@ -5,6 +5,9 @@ import { routes } from '../app.routes';
 import { MENU_ITEMS } from '../core/menu-config';
 import { Navigation } from '../core/navigation';
 import { ServicesMenu } from './services-menu';
+import { translocoTesting } from '../testing/transloco-testing';
+
+beforeEach(() => TestBed.configureTestingModule({ imports: [translocoTesting()] }));
 
 const key = (target: Element, name: string) =>
   target.dispatchEvent(

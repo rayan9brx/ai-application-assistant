@@ -1,13 +1,13 @@
 @if (fullScreen()) {
   <div class="app-shell">
-    <a class="skip-link" href="#main">Skip to main content</a>
+    <a class="skip-link" href="#main">{{ 'common.skipToContent' | transloco }}</a>
     <main id="main" tabindex="-1">
       <router-outlet />
     </main>
   </div>
 } @else if (builder()) {
   <div class="app-shell builder-shell">
-    <a class="skip-link" href="#main">Skip to main content</a>
+    <a class="skip-link" href="#main">{{ 'common.skipToContent' | transloco }}</a>
     <main id="main" tabindex="-1">
       <router-outlet />
     </main>
@@ -15,13 +15,15 @@
   <app-onboarding-dialog />
 } @else if (appLayout()) {
   <!-- Logged-in pages: sidebar + top bar. -->
+  <app-lang-banner />
   <app-shell>
     <router-outlet />
   </app-shell>
   <app-onboarding-dialog />
 } @else {
   <div class="app-shell public-page">
-    <a class="skip-link" href="#main">Skip to main content</a>
+    <a class="skip-link" href="#main">{{ 'common.skipToContent' | transloco }}</a>
+    <app-lang-banner />
     <app-navbar [links]="navLinks" />
     <main class="workspace" id="main" tabindex="-1">
       <router-outlet />

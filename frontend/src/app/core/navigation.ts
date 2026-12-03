@@ -1,5 +1,6 @@
 import { Injectable, Injector, afterNextRender, inject, signal } from '@angular/core';
 import { NavigationEnd, Router } from '@angular/router';
+import { langOf, localizeUrl } from './i18n-paths';
 
 /** Build-time prerendering runs without `location`; it then starts at '/' and follows the router. */
 const hasLocation = typeof location !== 'undefined';
@@ -37,11 +38,14 @@ export class Navigation {
     // In-page anchors on the current page keep the browser's native scrolling.
     if (link.pathname === location.pathname && link.hash) return false;
     event.preventDefault();
-    void this.go(link.pathname + link.search + link.hash);
+    // Links with hreflang (the language switch, pages in one language) go exactly there.
+    void this.go(link.pathname + link.search + link.hash, link.hasAttribute('hreflang'));
     return true;
   }
 
-  async go(url: string): Promise<boolean> {
+  /** Navigates to `url` in the current language (/pricing becomes /de/pricing in German) unless `exact`. */
+  async go(url: string, exact = false): Promise<boolean> {
+    if (!exact) url = localizeUrl(url, langOf(this.path() + this.search()));
     const target = new URL(url, location.origin);
     const done = await this.router.navigateByUrl(target.pathname + target.search + target.hash);
     if (done) {

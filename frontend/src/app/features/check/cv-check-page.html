@@ -3,8 +3,8 @@
     <section class="results" aria-labelledby="results-title">
       <header class="results-head">
         <div>
-          <p class="pill-badge">CV Checker</p>
-          <h1 id="results-title">Your CV report</h1>
+          <p class="pill-badge">{{ 'check.badge' | transloco }}</p>
+          <h1 id="results-title">{{ 'check.reportTitle' | transloco }}</h1>
         </div>
         <div class="toolbar">
           <button
@@ -14,7 +14,7 @@
             [disabled]="!!flow.busy()"
             (click)="flow.rescore()"
           >
-            {{ flow.busy() === 'rescore' ? 'Re-scoring…' : 'Re-score' }}
+            {{ (flow.busy() === 'rescore' ? 'check.rescoring' : 'check.rescore') | transloco }}
           </button>
           <button
             class="cta cta-small"
@@ -22,7 +22,7 @@
             [disabled]="!!flow.busy()"
             (click)="flow.download()"
           >
-            {{ flow.busy() === 'download' ? 'Creating PDF…' : 'Download PDF' }}
+            {{ (flow.busy() === 'download' ? 'check.creatingPdf' : 'check.downloadPdf') | transloco }}
           </button>
           @if (flow.stale()) {
             <!-- Scores save themselves; this keeps text edits without re-scoring. -->
@@ -32,7 +32,7 @@
               [disabled]="!!flow.busy() || library.state() === 'saving'"
               (click)="library.save()"
             >
-              {{ library.state() === 'saving' ? 'Saving…' : 'Save changes' }}
+              {{ (library.state() === 'saving' ? 'check.saving' : 'check.saveChanges') | transloco }}
             </button>
           }
           <button
@@ -41,7 +41,7 @@
             [disabled]="!!flow.busy() || openingBuilder() || library.state() === 'saving'"
             (click)="openBuilder()"
           >
-            {{ openingBuilder() ? 'Opening…' : 'Edit in CV Builder' }}
+            {{ (openingBuilder() ? 'check.opening' : 'check.editInBuilder') | transloco }}
           </button>
           <button
             class="cta cta-small cta-secondary"
@@ -49,26 +49,26 @@
             [disabled]="!!flow.busy() || openingTailor() || library.state() === 'saving'"
             (click)="openTailor()"
           >
-            {{ openingTailor() ? 'Opening…' : 'Tailor to a job ✨' }}
+            {{ (openingTailor() ? 'check.opening' : 'check.tailorToJob') | transloco }}
           </button>
-          <button class="link-button" type="button" (click)="startOver()">Start over</button>
+          <button class="link-button" type="button" (click)="startOver()">{{ 'check.startOver' | transloco }}</button>
         </div>
       </header>
       @if (library.state() === 'saving') {
-        <p class="hint" role="status">Saving to your account…</p>
+        <p class="hint" role="status">{{ 'check.savingAccount' | transloco }}</p>
       } @else if (library.state() === 'saved') {
         <p class="hint saved" role="status">
-          Saved to your account. New scores are added to its history.
-          <a href="/dashboard">Go to dashboard</a>
+          {{ 'check.savedAccount' | transloco }}
+          <a [href]="'/dashboard' | lp">{{ 'check.goDashboard' | transloco }}</a>
         </p>
       } @else if (library.state() === 'error') {
-        <p class="error" role="alert">{{ library.error() }}</p>
+        <p class="error" role="alert">{{ library.error() | transloco }}</p>
       }
       @if (flow.stale()) {
-        <p class="hint" role="status">You changed your CV. Re-score to see your new score.</p>
+        <p class="hint" role="status">{{ 'check.stale' | transloco }}</p>
       }
       @if (flow.error()) {
-        <p class="error" role="alert">{{ flow.error() }}</p>
+        <p class="error" role="alert">{{ flow.error() | transloco }}</p>
       }
 
       <div class="results-grid">
@@ -79,21 +79,21 @@
         <div class="work-column">
           <section aria-labelledby="issues-title">
             <h2 id="issues-title">
-              Fix these issues <span class="count">{{ flow.score()!.issues.length }}</span>
+              {{ 'check.fixIssues' | transloco }} <span class="count">{{ flow.score()!.issues.length }}</span>
             </h2>
             <div class="issues">
               @for (issue of flow.score()!.issues; track issue.problem) {
                 <app-issue-card [issue]="issue" />
               } @empty {
-                <p class="muted">No issues found. Nice work.</p>
+                <p class="muted">{{ 'check.noIssues' | transloco }}</p>
               }
             </div>
           </section>
 
           <section aria-labelledby="editor-title">
-            <h2 id="editor-title">Your CV text</h2>
+            <h2 id="editor-title">{{ 'check.cvText' | transloco }}</h2>
             <p class="muted">
-              Edit anything here. Accepted fixes appear in this text, and the PDF is made from it.
+              {{ 'check.cvTextHint' | transloco }}
             </p>
             <textarea
               id="cv-editor"
@@ -103,14 +103,13 @@
               [value]="flow.cvText()"
               (input)="flow.setText(value($event))"
             ></textarea>
-            <p class="count-line">{{ flow.cvText().length }} / 30,000 characters</p>
+            <p class="count-line">{{ 'check.chars' | transloco: { n: flow.cvText().length } }}</p>
           </section>
 
           <section aria-labelledby="design-title">
-            <h2 id="design-title">Template and preview</h2>
+            <h2 id="design-title">{{ 'check.designTitle' | transloco }}</h2>
             <p class="muted">
-              Pick a template for your PDF. Every template is ATS-friendly: one column of real text
-              with standard headings.
+              {{ 'check.designHint' | transloco }}
             </p>
             <app-template-picker
               class="picker"
@@ -133,7 +132,7 @@
               [disabled]="!!flow.busy()"
               (click)="flow.download()"
             >
-              {{ flow.busy() === 'download' ? 'Creating PDF…' : 'Download PDF (' + templateName() + ')' }}
+              {{ flow.busy() === 'download' ? ('check.creatingPdf' | transloco) : ('check.downloadPdfNamed' | transloco: { name: templateName() | transloco }) }}
             </button>
           </section>
         </div>
@@ -142,13 +141,13 @@
   }
   @case ('input') {
     <section class="intro" aria-labelledby="check-title">
-      <p class="pill-badge">CV Checker</p>
-      <h1 id="check-title">How strong is your CV?</h1>
-      <p class="lede">Get your ATS score and see exactly what to fix, in under a minute.</p>
+      <p class="pill-badge">{{ 'check.badge' | transloco }}</p>
+      <h1 id="check-title">{{ 'check.title' | transloco }}</h1>
+      <p class="lede">{{ 'check.lede' | transloco }}</p>
       @if (promptHint(); as hint) {
         <div class="prompt-hint" role="status">
-          <p class="prompt-asked">You asked: “{{ hint.text.length > 160 ? hint.text.slice(0, 160) + '…' : hint.text }}”</p>
-          <p>{{ hintAdvice(hint.route) }}</p>
+          <p class="prompt-asked">{{ 'check.youAsked' | transloco: { text: hint.text.length > 160 ? hint.text.slice(0, 160) + '…' : hint.text } }}</p>
+          <p>{{ hintAdvice(hint.route) | transloco }}</p>
         </div>
       }
     </section>
@@ -173,7 +172,7 @@
               <span class="file-name">{{ picked.name }}</span>
               <span class="file-size">{{ size(picked.size) }}</span>
             </span>
-            <button class="remove" type="button" aria-label="Remove file" (click)="removeFile()">×</button>
+            <button class="remove" type="button" [attr.aria-label]="'check.removeFile' | transloco" (click)="removeFile()">×</button>
           </div>
         } @else {
           <button
@@ -196,29 +195,29 @@
                 <path d="M14 3v5h5M9 13h6M9 17h4" />
               </svg>
             </span>
-            <span class="drop-title">Drop your CV here</span>
-            <span class="drop-sub">or click to upload · PDF or Word, up to 5 MB</span>
+            <span class="drop-title">{{ 'check.drop' | transloco }}</span>
+            <span class="drop-sub">{{ 'check.dropSub' | transloco }}</span>
           </button>
         }
-        <button class="text-link" type="button" (click)="usePaste()">or paste text instead</button>
+        <button class="text-link" type="button" (click)="usePaste()">{{ 'check.usePaste' | transloco }}</button>
       } @else {
-        <label class="field-label" for="cv-paste">Your CV</label>
+        <label class="field-label" for="cv-paste">{{ 'check.yourCv' | transloco }}</label>
         <textarea
           #pasteBox
           id="cv-paste"
           rows="12"
-          placeholder="Paste the full text of your CV"
+          [placeholder]="'check.pastePlaceholder' | transloco"
           [value]="pasted()"
           (input)="pasted.set(value($event))"
         ></textarea>
         @if (pasted().trim().length < 50) {
-          <p class="muted small">Paste at least a few lines of your CV.</p>
+          <p class="muted small">{{ 'check.pasteMore' | transloco }}</p>
         }
-        <button class="text-link" type="button" (click)="mode.set('file')">or upload a file instead</button>
+        <button class="text-link" type="button" (click)="mode.set('file')">{{ 'check.useFile' | transloco }}</button>
       }
 
       <button class="text-link tailor-link" type="button" (click)="openTailor()">
-        Applying for a specific job? Tailor your CV to it →
+        {{ 'check.tailorLink' | transloco }}
       </button>
 
       @if (uploadError()) {
@@ -226,55 +225,55 @@
       }
       @if (flow.error()) {
         <div class="error retry-error" role="alert">
-          <p>{{ flow.error() }}</p>
+          <p>{{ flow.error() | transloco }}</p>
           @if (canScore()) {
             <button class="cta cta-small cta-secondary" type="button" (click)="retry()">
-              Try again
+              {{ 'check.tryAgain' | transloco }}
             </button>
           }
         </div>
       }
       @if (file() || mode() === 'paste') {
         <button class="cta score-button" type="button" [disabled]="!canScore()" (click)="score()">
-          Score my CV ✨
+          {{ 'check.scoreMyCv' | transloco }}
         </button>
       }
     </div>
 
     <p class="privacy">
       <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" /><path d="M8 11V7a4 4 0 0 1 8 0v4" /></svg>
-      Stored securely in the EU · delete anytime in Settings
+      {{ 'check.privacy' | transloco }}
     </p>
 
     <section class="benefits" aria-labelledby="benefits-title">
-      <h2 id="benefits-title" class="section-label">What you'll get</h2>
+      <h2 id="benefits-title" class="section-label">{{ 'check.benefits' | transloco }}</h2>
       <ul>
         <li>
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>
-          ATS score
+          {{ 'check.benefit.score' | transloco }}
         </li>
         <li>
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6" /><path d="m20 20-4.5-4.5M9 11h4" /></svg>
-          Missing keywords
+          {{ 'check.benefit.keywords' | transloco }}
         </li>
         <li>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6" /></svg>
-          AI fixes
+          {{ 'check.benefit.fixes' | transloco }}
         </li>
       </ul>
     </section>
 
     @if (savedCvs().length) {
       <section class="saved" aria-labelledby="saved-title">
-        <h2 id="saved-title" class="section-label">Or check a saved CV</h2>
+        <h2 id="saved-title" class="section-label">{{ 'check.savedTitle' | transloco }}</h2>
         <div class="chips">
           @for (cv of savedCvs(); track cv.id) {
             <button class="chip" type="button" [disabled]="!!loadingSaved()" (click)="scoreSaved(cv)">
-              <span class="chip-title">{{ loadingSaved() === cv.id ? 'Opening…' : cv.title }}</span>
+              <span class="chip-title">{{ loadingSaved() === cv.id ? ('check.opening' | transloco) : cv.title }}</span>
               @if (cv.lastScore !== null) {
-                <app-score-ring class="chip-ring" [value]="cv.lastScore" [attr.aria-label]="'Last score ' + cv.lastScore" role="img" />
+                <app-score-ring class="chip-ring" [value]="cv.lastScore" [attr.aria-label]="'dashboard.lastScore' | transloco: { score: cv.lastScore }" role="img" />
               } @else {
-                <span class="chip-none">Not scored</span>
+                <span class="chip-none">{{ 'dashboard.notScored' | transloco }}</span>
               }
             </button>
           }
@@ -283,15 +282,15 @@
     }
 
     <p class="template-note">
-      Template: <strong>{{ templateName() }}</strong>. You can change it after scoring.
-      <a [href]="templatesHref">See all templates</a>
+      <span [innerHTML]="'check.templateNote' | transloco: { name: templateName() | transloco }"></span>
+      <a [href]="templatesHref | lp">{{ 'check.seeTemplates' | transloco }}</a>
     </p>
   }
   @default {
     <section class="working" aria-live="polite" aria-busy="true">
       <span class="spinner big" aria-hidden="true"></span>
-      <h1>{{ progress() }}</h1>
-      <p class="muted">This usually takes 20–40 seconds. Keep this tab open.</p>
+      <h1>{{ progress() | transloco }}</h1>
+      <p class="muted">{{ 'check.working' | transloco }}</p>
     </section>
   }
 }

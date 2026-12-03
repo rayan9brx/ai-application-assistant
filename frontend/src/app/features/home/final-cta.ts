@@ -1,4 +1,6 @@
 import { Component, computed, inject } from '@angular/core';
+import { TranslocoPipe } from '@jsverse/transloco';
+import { LocalizePath } from '../../core/i18n';
 import { AuthService } from '../../core/auth.service';
 import { scoreTone } from '../../core/score-tone';
 import { Reveal } from './reveal';
@@ -8,15 +10,16 @@ const MATCH_SCORE = 89;
 /** The closing call to action: copy on the left, an example tailored CV with its job match on the right. */
 @Component({
   selector: 'app-final-cta',
+  imports: [LocalizePath, TranslocoPipe],
   hostDirectives: [Reveal],
   template: `
     <section class="final" aria-labelledby="final-title">
       <div class="copy">
-        <h2 id="final-title" class="section-title">Your next interview starts with a better CV.</h2>
-        <p class="sub section-lede">Tailor your CV to every job in about a minute. Free during beta.</p>
+        <h2 id="final-title" class="section-title">{{ 'home.finalCta.title' | transloco }}</h2>
+        <p class="sub section-lede">{{ 'home.finalCta.sub' | transloco }}</p>
         <div class="actions">
-          <a class="cta cta-secondary" [href]="tailorHref()">Tailor my CV for free</a>
-          <a class="text-link on-blue" href="/pricing">See pricing <span aria-hidden="true">→</span></a>
+          <a class="cta cta-secondary" [href]="tailorHref() | lp">{{ 'home.finalCta.tailor' | transloco }}</a>
+          <a class="text-link on-blue" [href]="'/pricing' | lp">{{ 'home.finalCta.pricing' | transloco }} <span aria-hidden="true">→</span></a>
         </div>
       </div>
 
@@ -60,19 +63,19 @@ const MATCH_SCORE = 89;
 
         <div class="match">
           <div class="match-head">
-            <span class="match-label">Job match</span>
-            <span class="badge" [attr.data-tone]="tone">Strong</span>
+            <span class="match-label">{{ 'home.finalCta.jobMatch' | transloco }}</span>
+            <span class="badge" [attr.data-tone]="tone">{{ 'home.finalCta.strong' | transloco }}</span>
           </div>
           <p class="match-score">{{ score }}%</p>
           <div class="bar" [attr.data-tone]="tone"><span [style.width.%]="score"></span></div>
-          <p class="match-kicker">Keywords matched</p>
+          <p class="match-kicker">{{ 'home.finalCta.keywordsMatched' | transloco }}</p>
           <ul class="chips">
             @for (keyword of keywords; track keyword) {
               <li [attr.data-tone]="tone">{{ keyword }}</li>
             }
           </ul>
-          <p class="match-job">Northwind Labs · Frontend Developer</p>
-          <p class="match-note">Example</p>
+          <p class="match-job">{{ 'home.finalCta.job' | transloco }}</p>
+          <p class="match-note">{{ 'home.finalCta.example' | transloco }}</p>
         </div>
       </div>
     </section>

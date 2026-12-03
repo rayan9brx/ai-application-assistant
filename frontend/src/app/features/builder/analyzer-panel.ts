@@ -1,37 +1,38 @@
 import { Component, inject } from '@angular/core';
-import { SectionKind, kindForHeading, sectionInfo } from '../../core/cv-builder';
+import { TranslocoPipe } from '@jsverse/transloco';
+import { SectionKind, kindForHeading } from '../../core/cv-builder';
 import { CvIssue, CvScore } from '../../core/cv-flow';
 import { ScoreGauge } from '../../shared/score-gauge';
 import { ScoreRing } from '../../shared/score-ring';
 import { BuilderStore } from './builder-store';
 
 const CATEGORIES: { key: keyof CvScore['categories']; label: string }[] = [
-  { key: 'content', label: 'Content' },
-  { key: 'format', label: 'Format' },
-  { key: 'optimization', label: 'Optimization' },
-  { key: 'bestPractices', label: 'Best practices' },
-  { key: 'applicationReady', label: 'Application ready' },
+  { key: 'content', label: 'check.report.cat.content' },
+  { key: 'format', label: 'check.report.cat.format' },
+  { key: 'optimization', label: 'check.report.cat.optimization' },
+  { key: 'bestPractices', label: 'check.report.cat.bestPractices' },
+  { key: 'applicationReady', label: 'check.report.cat.applicationReady' },
 ];
 
 /** The ATS analysis of the builder's current content; an issue jumps to its section. */
 @Component({
   selector: 'app-analyzer-panel',
-  imports: [ScoreGauge, ScoreRing],
+  imports: [ScoreGauge, ScoreRing, TranslocoPipe],
   template: `
     @let score = store.analysis();
     <section class="card head">
       <div>
-        <h3>ATS analysis</h3>
+        <h3>{{ 'builder.analyze.title' | transloco }}</h3>
         @if (!score) {
-          <p class="muted">Check how recruiters and applicant tracking systems will read this CV.</p>
+          <p class="muted">{{ 'builder.analyze.intro' | transloco }}</p>
         } @else if (store.analysisStale()) {
-          <p class="muted">Your CV changed since this analysis. Run it again to see the current score.</p>
+          <p class="muted">{{ 'builder.analyze.stale' | transloco }}</p>
         } @else {
-          <p class="muted">Up to date with your latest changes.</p>
+          <p class="muted">{{ 'builder.analyze.fresh' | transloco }}</p>
         }
       </div>
       <button type="button" class="accept" [disabled]="store.analyzing()" (click)="store.analyze()">
-        {{ store.analyzing() ? 'Analyzing…' : score ? 'Run again' : 'Analyze my CV' }}
+        {{ (store.analyzing() ? 'builder.analyze.analyzing' : score ? 'builder.analyze.again' : 'builder.analyze.run') | transloco }}
       </button>
     </section>
 
@@ -39,40 +40,40 @@ const CATEGORIES: { key: keyof CvScore['categories']; label: string }[] = [
       <section class="card overview" [class.stale]="store.analysisStale()">
         <div class="gauge">
           <app-score-gauge [score]="score.overall" />
-          <p class="label">{{ score.label }}</p>
+          <p class="label">{{ 'scoreLabels.' + score.label | transloco }}</p>
         </div>
         <ul class="rings" role="list">
           @for (category of categories; track category.key) {
             <li>
               <app-score-ring class="ring" [value]="score.categories[category.key]" />
-              <span>{{ category.label }}</span>
-              <span class="sr-only">{{ score.categories[category.key] }} out of 100</span>
+              <span>{{ category.label | transloco }}</span>
+              <span class="sr-only">{{ 'builder.analyze.outOf' | transloco: { n: score.categories[category.key] } }}</span>
             </li>
           }
         </ul>
       </section>
 
       <section class="card">
-        <h3>Issues <span class="muted">({{ store.openIssues().length }} open)</span></h3>
+        <h3>{{ 'builder.analyze.issues' | transloco }} <span class="muted">{{ 'builder.analyze.open' | transloco: { n: store.openIssues().length } }}</span></h3>
         <ul class="issues" role="list">
           @for (issue of store.openIssues(); track issue.section + issue.problem) {
             <li class="issue">
               <button type="button" class="issue-main" (click)="jump(issue)">
                 <span class="pill" [class.bad]="issue.severity === 'high'" [class.warn]="issue.severity === 'medium'"
-                  [class.good]="issue.severity === 'low'">{{ issue.severity }}</span>
+                  [class.good]="issue.severity === 'low'">{{ 'check.issue.severity.' + issue.severity | transloco }}</span>
                 <span class="issue-text">
                   <strong>{{ issue.section }}</strong>
                   <span>{{ issue.problem }}</span>
                   <span class="muted">{{ issue.suggestion }}</span>
                 </span>
-                <span class="go" aria-hidden="true">Go to {{ target(issue).label }} →</span>
+                <span class="go" aria-hidden="true">{{ 'builder.analyze.goTo' | transloco: { label: target(issue).label | transloco } }}</span>
               </button>
-              <button type="button" class="icon small" aria-label="Mark as done" title="Mark as done" (click)="store.dismiss(issue)">
+              <button type="button" class="icon small" [attr.aria-label]="'builder.analyze.done' | transloco" [title]="'builder.analyze.done' | transloco" (click)="store.dismiss(issue)">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7" /></svg>
               </button>
             </li>
           } @empty {
-            <li class="muted">No open issues. Nice work!</li>
+            <li class="muted">{{ 'builder.analyze.none' | transloco }}</li>
           }
         </ul>
       </section>
@@ -106,10 +107,10 @@ export class AnalyzerPanel {
   target(issue: CvIssue): { kind: SectionKind | 'contact'; label: string } {
     const text = `${issue.section} ${issue.problem}`;
     if (/contact|e-?mail|phone|linkedin|address|name/i.test(issue.section)) {
-      return { kind: 'contact', label: 'Contact Information' };
+      return { kind: 'contact', label: 'builder.contactInfo' };
     }
     const kind = kindForHeading(issue.section) ?? kindForHeading(text) ?? 'summary';
-    return { kind, label: sectionInfo(kind).label };
+    return { kind, label: 'builder.sections.' + kind };
   }
 
   jump(issue: CvIssue): void {

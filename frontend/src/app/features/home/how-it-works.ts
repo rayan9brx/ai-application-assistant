@@ -1,4 +1,6 @@
 import { Component, signal } from '@angular/core';
+import { TranslocoPipe } from '@jsverse/transloco';
+
 import { scoreTone } from '../../core/score-tone';
 import { AtsScoreMock } from './ats-score-mock';
 import { BulletRewriteMock } from './bullet-rewrite-mock';
@@ -8,18 +10,18 @@ import { SectionHead } from './section-head';
 
 const STEPS = [
   {
-    title: 'Upload your CV',
-    text: 'PDF or Word. Get your ATS score in seconds.',
+    title: 'home.how.steps.0.title',
+    text: 'home.how.steps.0.text',
     icon: 'M12 16V4M7 9l5-5 5 5M5 15v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3',
   },
   {
-    title: 'Paste the job ad',
-    text: 'Paste the text or a link. See your match score and the keywords that matter.',
+    title: 'home.how.steps.1.title',
+    text: 'home.how.steps.1.text',
     icon: 'M9 4h6v3H9zM7 5.5H5.5v15h13v-15H17M9 12h6M9 16h4',
   },
   {
-    title: 'Review changes & download',
-    text: 'Accept or reject every change, then download an ATS-friendly PDF.',
+    title: 'home.how.steps.2.title',
+    text: 'home.how.steps.2.text',
     icon: 'M12 4v11M7 10l5 5 5-5M5 20h14',
   },
 ];
@@ -27,10 +29,10 @@ const STEPS = [
 /** Three steps side by side, each with a small product mockup that plays once in view. */
 @Component({
   selector: 'app-how-it-works',
-  imports: [AtsScoreMock, BulletRewriteMock, Reveal, SectionHead],
+  imports: [AtsScoreMock, BulletRewriteMock, Reveal, SectionHead, TranslocoPipe],
   template: `
     <section id="how-it-works" aria-labelledby="how-title">
-      <app-section-head pill="How it works" title="A CV made for every job, in three steps" headingId="how-title" />
+      <app-section-head [pill]="'home.how.pill' | transloco" [title]="'home.how.title' | transloco" headingId="how-title" />
       <ol class="steps" role="list" appReveal (revealed)="start($event)">
         @for (step of steps; track step.title; let i = $index) {
           <li class="step">
@@ -38,22 +40,22 @@ const STEPS = [
               <span class="number" aria-hidden="true">{{ i + 1 }}</span>
               <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path [attr.d]="step.icon" /></svg>
             </div>
-            <h3><span class="sr-only">Step {{ i + 1 }}: </span>{{ step.title }}</h3>
-            <p>{{ step.text }}</p>
+            <h3><span class="sr-only">{{ 'home.how.step' | transloco: { n: i + 1 } }}</span>{{ step.title | transloco }}</h3>
+            <p>{{ step.text | transloco }}</p>
             <div class="mock-area">
               @defer (on viewport) {
               @switch (i) {
                 @case (0) { <app-ats-score-mock [play]="playing()" [animate]="animate()" /> }
                 @case (1) {
                   <figure class="tailor">
-                    <figcaption class="sr-only">Example only: the CV matches the job ad {{ tailor.match }}% after tailoring.</figcaption>
+                    <figcaption class="sr-only">{{ 'home.how.tailorCaption' | transloco: { match: tailor.match } }}</figcaption>
                     <div aria-hidden="true">
-                      <p class="tailor-label">Job ad <span class="example-badge">Example</span></p>
-                      <p class="tailor-job">{{ tailor.job }}</p>
+                      <p class="tailor-label">{{ 'home.how.jobAd' | transloco }} <span class="example-badge">{{ 'home.how.example' | transloco }}</span></p>
+                      <p class="tailor-job">{{ tailor.job | transloco }}</p>
                       <p class="tailor-meta">{{ tailor.company }}</p>
                       <div class="tailor-match">
                         <span class="bar"><span [attr.data-tone]="tone" [style.width.%]="playing() ? tailor.match : 0"></span></span>
-                        <b [attr.data-tone]="tone">{{ tailor.match }}% match</b>
+                        <b [attr.data-tone]="tone">{{ 'home.how.match' | transloco: { match: tailor.match } }}</b>
                       </div>
                     </div>
                   </figure>
@@ -62,8 +64,8 @@ const STEPS = [
                   <app-bullet-rewrite-mock [play]="playing()" [animate]="animate()" />
                   <p class="pdf" aria-hidden="true">
                     <svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5" /></svg>
-                    <span>{{ tailor.file }}</span>
-                    <span class="pdf-tag">ATS-friendly</span>
+                    <span>{{ tailor.file | transloco }}</span>
+                    <span class="pdf-tag">{{ 'home.how.atsFriendly' | transloco }}</span>
                   </p>
                 }
               }

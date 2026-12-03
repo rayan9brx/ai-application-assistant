@@ -1,9 +1,9 @@
 @let r = result();
 <div class="ats" [class.revealed]="revealed()">
-  <p class="ats-tab">Applicant Tracking System <span class="example-badge">Example</span></p>
+  <p class="ats-tab">{{ 'ats.tab' | transloco }} <span class="example-badge">{{ 'ats.example' | transloco }}</span></p>
   <div class="ats-panel">
     <div class="platforms">
-      <ul role="list" aria-label="Common ATS platforms">
+      <ul role="list" [attr.aria-label]="'ats.platforms' | transloco">
         @for (name of r.platforms; track name) {
           <li>
             @if (logo(name); as src) {
@@ -14,28 +14,23 @@
           </li>
         }
       </ul>
-      <p class="platforms-caption">
-        Works with CVs sent to common ATS platforms. Logos are trademarks of their owners. Rezumo is not
-        affiliated with them.
-      </p>
+      <p class="platforms-caption">{{ 'ats.platformsCaption' | transloco }}</p>
     </div>
 
     <div class="ats-inner">
       <figure class="cv-column">
-        <figcaption class="sr-only">
-          Example only: a fictional CV and a sample ATS result, not your result.
-        </figcaption>
+        <figcaption class="sr-only">{{ 'ats.caption' | transloco }}</figcaption>
         @if (!r.passed) {
-          <p class="filtered-badge"><span aria-hidden="true">✗</span> Filtered out by ATS</p>
+          <p class="filtered-badge"><span aria-hidden="true">✗</span> {{ 'ats.filtered' | transloco }}</p>
         }
         <article
           app-cv-preview
           class="cv"
           [class.failed]="!r.passed"
-          aria-label="Example CV"
+          [attr.aria-label]="'ats.exampleCv' | transloco"
           [cv]="cv()"
         ></article>
-        <span class="page-tag" aria-hidden="true">Example</span>
+        <span class="page-tag" aria-hidden="true">{{ 'ats.example' | transloco }}</span>
       </figure>
 
       <div class="results">
@@ -45,19 +40,19 @@
             <path d="M6 8h10M6 13h16M6 17h16M6 21h12M6 25h14" />
           </svg>
           <div>
-            <p class="submission-title">Example CV</p>
-            <p class="submission-state">Submitted</p>
+            <p class="submission-title">{{ 'ats.exampleCv' | transloco }}</p>
+            <p class="submission-state">{{ 'ats.submitted' | transloco }}</p>
           </div>
           <p class="status" [class.passed]="r.passed">
             <span aria-hidden="true">{{ r.passed ? '✓' : '✗' }}</span>
-            {{ r.passed ? 'Passed' : 'Failed' }}
+            {{ (r.passed ? 'ats.passed' : 'ats.failed') | transloco }}
           </p>
         </div>
 
         <div class="match" [attr.data-tone]="tone()">
           <div>
-            <h3>Qualification Match</h3>
-            <p>Against the job description</p>
+            <h3>{{ 'ats.matchTitle' | transloco }}</h3>
+            <p>{{ 'ats.matchSub' | transloco }}</p>
           </div>
           <p class="match-value">
             <span aria-hidden="true">{{ shownMatch() }}%</span
@@ -66,7 +61,7 @@
           <div class="bar" aria-hidden="true"><span [style.width.%]="shownMatch()"></span></div>
         </div>
 
-        <h3 class="group-title">Parsed Fields</h3>
+        <h3 class="group-title">{{ 'ats.parsedFields' | transloco }}</h3>
         <ul class="fields" role="list">
           @for (field of r.fields; track field.label; let i = $index) {
             <li
@@ -78,7 +73,7 @@
           }
         </ul>
 
-        <h3 class="group-title">Hard Skills Matched</h3>
+        <h3 class="group-title">{{ 'ats.skillsMatched' | transloco }}</h3>
         <ul class="pills" role="list">
           @for (skill of r.matchedSkills; track skill; let i = $index) {
             <li
@@ -91,7 +86,7 @@
           }
         </ul>
 
-        <h3 class="group-title">Job Requirements Missing</h3>
+        <h3 class="group-title">{{ 'ats.missing' | transloco }}</h3>
         <ul class="pills" role="list">
           @for (skill of r.missingSkills; track skill; let i = $index) {
             <li

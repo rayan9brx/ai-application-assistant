@@ -1,5 +1,8 @@
 import { Component, ElementRef, computed, inject, input, signal, viewChild } from '@angular/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { AdminRole } from '../core/admin-role';
+import { I18n, LocalizePath } from '../core/i18n';
+import { LangSwitch } from './lang-switch';
 import { Logo } from '../shared/logo';
 import { APP_NAME } from '../core/brand';
 import { AuthService } from '../core/auth.service';
@@ -14,7 +17,7 @@ export interface NavLink {
 
 @Component({
   selector: 'app-navbar',
-  imports: [Logo, ServicesMenu, TemplatesMenu],
+  imports: [LangSwitch, LocalizePath, Logo, ServicesMenu, TemplatesMenu, TranslocoPipe],
   templateUrl: './navbar.html',
   styleUrl: './navbar.scss',
   host: {
@@ -31,6 +34,7 @@ export class Navbar {
   readonly role = inject(AdminRole);
   readonly appName = APP_NAME;
   private readonly navigation = inject(Navigation);
+  private readonly i18n = inject(I18n);
   private readonly menuButton = viewChild.required<ElementRef<HTMLButtonElement>>('menuButton');
   private readonly accountButton = viewChild<ElementRef<HTMLButtonElement>>('accountButton');
   private readonly accountMenu = viewChild<ElementRef<HTMLElement>>('accountMenu');
@@ -44,7 +48,7 @@ export class Navbar {
 
   /** Only real pages count as active; in-page section links like /#features never do. */
   isActive(link: NavLink): boolean {
-    return !link.href.includes('#') && this.navigation.path() === link.href;
+    return !link.href.includes('#') && this.navigation.path() === this.i18n.path(link.href);
   }
 
   toggleMenu(): void {

@@ -11,6 +11,9 @@ import { authInterceptor } from './auth.interceptor';
 import { AuthService } from './auth.service';
 import { CvFlow, CvScore } from './cv-flow';
 import { CvLibrary, titleFor } from './cv-library';
+import { translocoTesting } from '../testing/transloco-testing';
+
+beforeEach(() => TestBed.configureTestingModule({ imports: [translocoTesting()] }));
 
 /** Stands in for Supabase: tests flip the session and fire auth events by hand. */
 class FakeAuth {

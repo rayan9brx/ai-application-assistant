@@ -11,6 +11,8 @@ import {
   viewChild,
 } from '@angular/core';
 import { Router } from '@angular/router';
+import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
+import { I18n, LocalizePath } from '../../core/i18n';
 import { CvApi, CvSummary } from '../../core/cv-api';
 import { CvFlow, MAX_FILE_BYTES } from '../../core/cv-flow';
 import { CvLibrary } from '../../core/cv-library';
@@ -23,19 +25,21 @@ import { IssueCard } from './issue-card';
 import { ScoreReport } from './score-report';
 
 const SCORING_STEPS = [
-  'Checking ATS compatibility…',
-  'Looking for quick wins…',
-  'Writing your suggestions…',
+  'check.steps.ats',
+  'check.steps.wins',
+  'check.steps.writing',
 ];
 
 /** /check: Upload → Score → Fix → Download. Always a general ATS score; job matching lives on /tailor. */
 @Component({
   selector: 'app-cv-check-page',
-  imports: [CvSheet, IssueCard, ScoreReport, TemplatePicker, ScoreRing],
+  imports: [CvSheet, IssueCard, LocalizePath, ScoreReport, ScoreRing, TemplatePicker, TranslocoPipe],
   templateUrl: './cv-check-page.html',
   styleUrl: './cv-check-page.scss',
 })
 export class CvCheckPage {
+  readonly i18n = inject(I18n);
+  private readonly transloco = inject(TranslocoService);
   readonly flow = inject(CvFlow);
   readonly library = inject(CvLibrary);
   /** ?focus=fixes (AI Fixes) scrolls to the report's issues. Re-runs when only the query changes. */
@@ -56,14 +60,14 @@ export class CvCheckPage {
     if (this.flow.phase() !== 'results') {
       const file = this.mode() === 'file' ? this.file() : null;
       if (file) this.flow.handOff(file);
-      await this.router.navigateByUrl('/tailor');
+      await this.router.navigateByUrl(this.i18n.path('/tailor'));
       return;
     }
     this.openingTailor.set(true);
     try {
       const saved = this.flow.stale() || !this.flow.savedCvId() ? await this.library.save() : true;
       const id = this.flow.savedCvId();
-      await this.router.navigateByUrl(saved && id ? `/tailor?cv=${id}` : '/tailor');
+      await this.router.navigateByUrl(this.i18n.path(saved && id ? `/tailor?cv=${id}` : '/tailor'));
     } finally {
       this.openingTailor.set(false);
     }
@@ -76,7 +80,7 @@ export class CvCheckPage {
     try {
       const saved = this.flow.stale() || !this.flow.savedCvId() ? await this.library.save() : true;
       const id = this.flow.savedCvId();
-      if (saved && id) await this.router.navigateByUrl(`/builder/${id}`);
+      if (saved && id) await this.router.navigateByUrl(this.i18n.path(`/builder/${id}`));
     } finally {
       this.openingBuilder.set(false);
     }
@@ -99,7 +103,7 @@ export class CvCheckPage {
     this.mode() === 'file' ? !!this.file() : this.pasted().trim().length >= 50,
   );
   readonly progress = computed(() => {
-    if (this.flow.phase() === 'reading') return 'Reading your CV…';
+    if (this.flow.phase() === 'reading') return 'check.steps.reading';
     return SCORING_STEPS[this.step() % SCORING_STEPS.length];
   });
 
@@ -187,13 +191,13 @@ export class CvCheckPage {
   hintAdvice(route: PromptRoute): string {
     switch (route) {
       case 'tailor':
-        return 'To match your CV to a job, use “Tailor your CV to it” below.';
+        return 'check.hint.tailor';
       case 'fix':
-        return 'You don’t have a saved CV yet. Upload one and we’ll show you what to fix.';
+        return 'check.hint.fix';
       case 'score':
-        return 'Upload your CV to get your ATS score.';
+        return 'check.hint.score';
       default:
-        return 'Start with your score: upload your CV and we’ll show you exactly what to improve.';
+        return 'check.hint.default';
     }
   }
 
@@ -227,11 +231,11 @@ export class CvCheckPage {
 
   private select(file: File): void {
     if (!/\.(pdf|docx)$/i.test(file.name)) {
-      this.uploadError.set(`“${file.name}” isn’t a PDF or Word (.docx) file.`);
+      this.uploadError.set(this.transloco.translate('errors.notPdfOrWord', { name: file.name }));
       return;
     }
     if (file.size > MAX_FILE_BYTES) {
-      this.uploadError.set(`“${file.name}” is larger than 5 MB.`);
+      this.uploadError.set(this.transloco.translate('errors.over5mb', { name: file.name }));
       return;
     }
     this.uploadError.set('');
@@ -266,7 +270,7 @@ export class CvCheckPage {
       this.flow.loadSaved(cv.id, saved.content.text, '', null, null, saved.template);
       await this.flow.startWithText(saved.content.text);
     } catch (error) {
-      this.flow.error.set(CvFlow.message(error, 'We couldn’t open this CV. Please try again.'));
+      this.flow.error.set(CvFlow.message(error, 'check.errors.open'));
     } finally {
       this.loadingSaved.set(null);
     }

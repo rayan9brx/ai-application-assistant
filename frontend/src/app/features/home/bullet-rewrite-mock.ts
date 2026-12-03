@@ -1,4 +1,5 @@
 import { Component, DestroyRef, effect, inject, input, signal, untracked } from '@angular/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { SAMPLE_REWRITE } from './home-samples';
 
 const SWAP_DELAY_MS = 700;
@@ -6,23 +7,24 @@ const SWAP_DELAY_MS = 700;
 /** Before/after bullet point; the weak line is struck through and the rewrite slides in. */
 @Component({
   selector: 'app-bullet-rewrite-mock',
+  imports: [TranslocoPipe],
   template: `
     <figure class="mock" [class.rewritten]="rewritten()">
       <figcaption class="head">
-        Experience · one bullet point <span class="hint example-badge">Example</span>
+        {{ 'home.rewriteMock.head' | transloco }} <span class="hint example-badge">{{ 'home.rewriteMock.example' | transloco }}</span>
       </figcaption>
       <div class="line before">
-        <span class="tag">Before</span>
+        <span class="tag">{{ 'home.rewriteMock.before' | transloco }}</span>
         <p>
-          <span class="sr-only">Before: </span><span class="strike">{{ sample.before }}</span>
+          <span class="sr-only">{{ 'home.rewriteMock.beforeSr' | transloco }}</span><span class="strike">{{ sample.before | transloco }}</span>
         </p>
       </div>
       <div class="arrow" aria-hidden="true">
         <svg viewBox="0 0 16 16"><path d="M8 3v10M4 9l4 4 4-4" /></svg>
       </div>
       <div class="line after">
-        <span class="tag ai"><span aria-hidden="true">✦</span> {{ sample.tag }}</span>
-        <p><span class="sr-only">After: </span>{{ sample.after }}</p>
+        <span class="tag ai"><span aria-hidden="true">✦</span> {{ sample.tag | transloco }}</span>
+        <p><span class="sr-only">{{ 'home.rewriteMock.afterSr' | transloco }}</span>{{ sample.after | transloco }}</p>
       </div>
     </figure>
   `,

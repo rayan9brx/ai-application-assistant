@@ -3,62 +3,70 @@ import { ResolveFn, Router, Routes } from '@angular/router';
 import { adminGuard } from './core/admin-role';
 import { authGuard, guestGuard } from './core/auth.guard';
 import { TEMPLATES_HREF, templateById } from './core/cv-templates';
+import { Lang, langGuard } from './core/i18n';
+import { localizeUrl } from './core/i18n-paths';
 import { itemBySlug } from './core/menu-config';
+import { TranslocoService } from '@jsverse/transloco';
 
-export const SITE_TITLE = 'Rezumo — Your application workspace';
+/** Route titles are keys in src/assets/i18n/<lang>.json (translated by the title strategy in core/i18n.ts). */
+export const SITE_TITLE = 'title.home';
 
 /** The public guide pages (features/content); prerendered like the other public pages. */
 const contentPage = () => import('./features/content/content-page').then((m) => m.ContentPage);
 
-const comingSoonTitle: ResolveFn<string> = (route) =>
-  `${itemBySlug(route.paramMap.get('slug') ?? '')?.title ?? 'Coming soon'} — Rezumo`;
+const comingSoonTitle: ResolveFn<string> = (route) => {
+  const t = inject(TranslocoService);
+  const item = itemBySlug(route.paramMap.get('slug') ?? '');
+  return t.translate('title.tool', { name: t.translate(item?.title ?? 'comingSoon.title') });
+};
 
-export const routes: Routes = [
+/** The pages both languages have; German ones under /de. */
+const pageRoutes = (lang: Lang): Routes => [
   { path: '', title: SITE_TITLE, loadComponent: () => import('./features/home/home-page').then((m) => m.HomePage) },
   {
     path: 'check',
-    title: 'CV Checker — Rezumo',
+    title: 'title.check',
     canActivate: [authGuard],
     loadComponent: () => import('./features/check/cv-check-page').then((m) => m.CvCheckPage),
   },
   {
     path: 'tailor',
-    title: 'Tailor your CV to a job — Rezumo',
+    title: 'title.tailor',
     canActivate: [authGuard],
     loadComponent: () => import('./features/tailor/tailor-page').then((m) => m.TailorPage),
   },
   {
     path: 'pricing',
-    title: 'Pricing — Rezumo',
+    title: 'title.pricing',
     loadComponent: () => import('./features/pricing/pricing-page').then((m) => m.PricingPage),
   },
   {
     path: 'templates',
-    title: 'ATS-friendly CV templates — Rezumo',
+    title: 'title.templates',
     loadComponent: () => import('./features/templates/templates-page').then((m) => m.TemplatesPage),
   },
   // The old detail pages: /templates/modern → /templates#modern (unknown names → /templates).
   {
     path: 'templates/:name',
     redirectTo: ({ params }) =>
-      inject(Router).createUrlTree([TEMPLATES_HREF], {
+      inject(Router).createUrlTree([localizeUrl(TEMPLATES_HREF, lang)], {
         fragment: templateById(params['name'])?.id,
       }),
   },
   {
     path: 'examples',
-    title: 'CV examples — Rezumo',
+    title: 'title.examples',
     loadComponent: () => import('./features/examples/examples-page').then((m) => m.ExamplesPage),
   },
   {
     path: 'examples/cover-letters',
-    title: 'Cover Letter Examples — Rezumo',
-    data: { soonTitle: 'Cover Letter Examples', soonDescription: 'Effective cover letter samples' },
+    title: 'title.coverLetterExamples',
+    data: { soonTitle: 'comingSoon.coverLetterExamples.title', soonDescription: 'comingSoon.coverLetterExamples.description' },
     loadComponent: () => import('./shared/coming-soon').then((m) => m.ComingSoon),
   },
   {
     path: 'tools',
-    title: 'All tools — Rezumo',
+    title: 'title.tools',
     loadComponent: () => import('./features/tools/tools-page').then((m) => m.ToolsPage),
   },
   {
@@ -67,63 +75,87 @@ export const routes: Routes = [
     loadComponent: () => import('./shared/coming-soon').then((m) => m.ComingSoon),
   },
   {
-    path: 'tailor-cv-to-job-description',
-    title: 'Tailor your CV to a job description — Rezumo',
-    data: { contentPage: 'tailor-en' },
-    loadComponent: contentPage,
-  },
-  {
-    path: 'ats-cv-checker',
-    title: 'Free ATS CV checker — Rezumo',
-    data: { contentPage: 'ats-en' },
-    loadComponent: contentPage,
-  },
-  {
-    path: 'compare/rezumo-vs-chatgpt',
-    title: 'Rezumo vs ChatGPT for your CV — Rezumo',
-    data: { contentPage: 'vs-chatgpt' },
-    loadComponent: contentPage,
-  },
-  {
-    path: 'de/lebenslauf-an-stellenanzeige-anpassen',
-    title: 'Lebenslauf an Stellenanzeige anpassen — Rezumo',
-    data: { contentPage: 'tailor-de' },
-    loadComponent: contentPage,
-  },
-  {
-    path: 'de/lebenslauf-ats-check',
-    title: 'Lebenslauf ATS-Check kostenlos — Rezumo',
-    data: { contentPage: 'ats-de' },
-    loadComponent: contentPage,
-  },
-  {
-    path: 'de/lebenslauf-werkstudent',
-    title: 'Lebenslauf für Werkstudenten — Rezumo',
-    data: { contentPage: 'werkstudent-de' },
-    loadComponent: contentPage,
-  },
-  {
     path: 'login',
-    title: 'Log in — Rezumo',
+    title: 'title.login',
     canActivate: [guestGuard],
     loadComponent: () => import('./features/auth/login-page').then((m) => m.LoginPage),
   },
   {
     path: 'signup',
-    title: 'Create your account — Rezumo',
+    title: 'title.signup',
     canActivate: [guestGuard],
     loadComponent: () => import('./features/auth/signup-page').then((m) => m.SignupPage),
   },
   {
     path: 'reset-password',
-    title: 'Reset your password — Rezumo',
+    title: 'title.resetPassword',
     loadComponent: () => import('./features/auth/reset-password-page').then((m) => m.ResetPasswordPage),
+  },
+  {
+    path: 'dashboard',
+    title: 'title.dashboard',
+    canActivate: [authGuard],
+    loadComponent: () => import('./features/dashboard/dashboard-page').then((m) => m.DashboardPage),
+  },
+  {
+    path: 'documents',
+    title: 'title.documents',
+    canActivate: [authGuard],
+    loadComponent: () => import('./features/documents/documents-page').then((m) => m.DocumentsPage),
+  },
+  {
+    path: 'builder/:cvId',
+    title: 'title.builder',
+    canActivate: [authGuard],
+    loadComponent: () => import('./features/builder/builder-page').then((m) => m.BuilderPage),
+  },
+  {
+    // The top bar's "Cover letters" tab; the tool isn't built yet.
+    path: 'cover-letters',
+    title: 'title.coverLetters',
+    canActivate: [authGuard],
+    data: { slug: 'cover-letter-generator' },
+    loadComponent: () => import('./shared/coming-soon').then((m) => m.ComingSoon),
+  },
+  {
+    path: 'settings',
+    title: 'title.settings',
+    canActivate: [authGuard],
+    loadComponent: () => import('./features/settings/settings-page').then((m) => m.SettingsPage),
+  },
+  {
+    path: 'admin',
+    title: 'title.admin',
+    canActivate: [adminGuard],
+    loadComponent: () => import('./features/admin/admin-page').then((m) => m.AdminPage),
+  },
+];
+
+/** English-only pages: the English guides and the legal pages (whose German text is ?lang=de). */
+const englishRoutes: Routes = [
+  {
+    path: 'tailor-cv-to-job-description',
+    title: 'title.tailorGuide',
+    data: { contentPage: 'tailor-en' },
+    loadComponent: contentPage,
+  },
+  {
+    path: 'ats-cv-checker',
+    title: 'title.atsGuide',
+    data: { contentPage: 'ats-en' },
+    loadComponent: contentPage,
+  },
+  {
+    path: 'compare/rezumo-vs-chatgpt',
+    title: 'title.vsChatgpt',
+    data: { contentPage: 'vs-chatgpt' },
+    loadComponent: contentPage,
   },
   // Legal pages, in English and German (?lang=de); the texts live in public/legal/*.{en,de}.md.
   {
     path: 'imprint',
-    title: 'Imprint (Impressum) — Rezumo',
-    data: { legalDoc: 'imprint', title: 'Imprint (Impressum)' },
+    title: 'title.imprint',
+    data: { legalDoc: 'imprint', title: 'legal.imprint' },
     loadComponent: () => import('./features/legal/legal-page').then((m) => m.LegalPage),
   },
   /*
@@ -150,58 +182,62 @@ export const routes: Routes = [
    */
   {
     path: 'privacy',
-    title: 'Privacy Policy (Datenschutzerklärung) — Rezumo',
-    data: { legalDoc: 'privacy', title: 'Privacy Policy (Datenschutzerklärung)' },
+    title: 'title.privacy',
+    data: { legalDoc: 'privacy', title: 'legal.privacy' },
     loadComponent: () => import('./features/legal/legal-page').then((m) => m.LegalPage),
   },
   {
     path: 'terms',
-    title: 'Terms of Service (AGB) — Rezumo',
-    data: { legalDoc: 'terms', title: 'Terms of Service (AGB)' },
+    title: 'title.terms',
+    data: { legalDoc: 'terms', title: 'legal.terms' },
     loadComponent: () => import('./features/legal/legal-page').then((m) => m.LegalPage),
   },
   // German paths people may type or link to; they open the German version.
   { path: 'impressum', redirectTo: '/imprint?lang=de' },
   { path: 'datenschutz', redirectTo: '/privacy?lang=de' },
   { path: 'agb', redirectTo: '/terms?lang=de' },
+];
+
+/** German-only pages: the German guides; the legal pages open in German. */
+const germanRoutes: Routes = [
   {
-    path: 'dashboard',
-    title: 'Dashboard — Rezumo',
-    canActivate: [authGuard],
-    loadComponent: () => import('./features/dashboard/dashboard-page').then((m) => m.DashboardPage),
+    path: 'lebenslauf-an-stellenanzeige-anpassen',
+    title: 'Lebenslauf an Stellenanzeige anpassen — Rezumo',
+    data: { contentPage: 'tailor-de' },
+    loadComponent: contentPage,
   },
   {
-    path: 'documents',
-    title: 'My Documents — Rezumo',
-    canActivate: [authGuard],
-    loadComponent: () => import('./features/documents/documents-page').then((m) => m.DocumentsPage),
+    path: 'lebenslauf-ats-check',
+    title: 'Lebenslauf ATS-Check kostenlos — Rezumo',
+    data: { contentPage: 'ats-de' },
+    loadComponent: contentPage,
   },
   {
-    path: 'builder/:cvId',
-    title: 'CV Builder — Rezumo',
-    canActivate: [authGuard],
-    loadComponent: () => import('./features/builder/builder-page').then((m) => m.BuilderPage),
+    path: 'lebenslauf-werkstudent',
+    title: 'Lebenslauf für Werkstudenten — Rezumo',
+    data: { contentPage: 'werkstudent-de' },
+    loadComponent: contentPage,
+  },
+  { path: 'imprint', redirectTo: '/imprint?lang=de' },
+  { path: 'privacy', redirectTo: '/privacy?lang=de' },
+  { path: 'terms', redirectTo: '/terms?lang=de' },
+  { path: 'impressum', redirectTo: '/imprint?lang=de' },
+  { path: 'datenschutz', redirectTo: '/privacy?lang=de' },
+  { path: 'agb', redirectTo: '/terms?lang=de' },
+];
+
+export const routes: Routes = [
+  {
+    path: 'de',
+    canActivate: [langGuard],
+    runGuardsAndResolvers: 'always',
+    // Unknown paths showed the landing page before the router; keep that.
+    children: [...pageRoutes('de'), ...germanRoutes, { path: '**', redirectTo: '' }],
   },
   {
-    // The top bar's "Cover letters" tab; the tool isn't built yet.
-    path: 'cover-letters',
-    title: 'Cover letters — Rezumo',
-    canActivate: [authGuard],
-    data: { slug: 'cover-letter-generator' },
-    loadComponent: () => import('./shared/coming-soon').then((m) => m.ComingSoon),
+    path: '',
+    canActivate: [langGuard],
+    runGuardsAndResolvers: 'always',
+    children: [...pageRoutes('en'), ...englishRoutes, { path: '**', redirectTo: '' }],
   },
-  {
-    path: 'settings',
-    title: 'Settings — Rezumo',
-    canActivate: [authGuard],
-    loadComponent: () => import('./features/settings/settings-page').then((m) => m.SettingsPage),
-  },
-  {
-    path: 'admin',
-    title: 'Admin — Rezumo',
-    canActivate: [adminGuard],
-    loadComponent: () => import('./features/admin/admin-page').then((m) => m.AdminPage),
-  },
-  // Unknown paths showed the landing page before the router; keep that.
-  { path: '**', redirectTo: '' },
 ];

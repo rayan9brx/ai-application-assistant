@@ -1,28 +1,28 @@
 <div class="shell" [class.drawer-open]="drawerOpen()" [class.admin-layout]="adminLayout()">
-  <a class="skip-link" href="#main">Skip to main content</a>
+  <a class="skip-link" href="#main">{{ 'common.skipToContent' | transloco }}</a>
 
   @if (!adminLayout()) {
   @if (drawerOpen()) {
     <div class="scrim" aria-hidden="true" (click)="closeDrawer()"></div>
   }
-  <aside class="sidebar" id="app-sidebar" aria-label="App" [attr.inert]="drawerHidden() ? '' : null">
+  <aside class="sidebar" id="app-sidebar" [attr.aria-label]="'shell.app' | transloco" [attr.inert]="drawerHidden() ? '' : null">
     <div class="sidebar-top">
-      <a class="logo" href="/dashboard" [attr.aria-label]="appName + ' dashboard'"><app-logo [size]="26" /></a>
-      <button type="button" class="icon-button close" aria-label="Close menu" (click)="closeDrawer()">
+      <a class="logo" [href]="'/dashboard' | lp" [attr.aria-label]="'shell.dashboardHome' | transloco: { name: appName }"><app-logo [size]="26" /></a>
+      <button type="button" class="icon-button close" [attr.aria-label]="'nav.closeMenu' | transloco" (click)="closeDrawer()">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
       </button>
     </div>
 
-    <a class="new-cv" href="/builder/new"><span aria-hidden="true">+</span> New CV</a>
+    <a class="new-cv" [href]="'/builder/new' | lp"><span aria-hidden="true">+</span> {{ 'shell.newCv' | transloco }}</a>
 
-    <nav aria-label="Main">
+    <nav [attr.aria-label]="'shell.mainNav' | transloco">
       <ul role="list">
         @for (item of nav; track item.label) {
           <li>
-            <a class="nav-item" [href]="item.href" [class.active]="active(item)" [class.highlight]="item.highlight"
+            <a class="nav-item" [href]="item.href | lp" [class.active]="active(item)" [class.highlight]="item.highlight"
               [attr.aria-current]="active(item) ? 'page' : null">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path [attr.d]="item.icon" /></svg>
-              <span class="nav-label">{{ item.label }}</span>
+              <span class="nav-label">{{ item.label | transloco }}</span>
             </a>
           </li>
         }
@@ -32,15 +32,15 @@
     <div class="sidebar-bottom">
       <!-- Admins have no limits, so no usage card or upgrade prompt. -->
       @if (!role.isAdmin() && usage.meters().length) {
-        <section class="usage" aria-label="Your usage">
+        <section class="usage" [attr.aria-label]="'shell.usage' | transloco">
           @for (m of usage.meters(); track m.label) {
             <div class="meter">
               <p>
-                <span>{{ m.label }}</span>
+                <span>{{ m.label | transloco }}</span>
                 <strong>{{ m.used }} / {{ m.limit ?? '∞' }}</strong>
               </p>
               @if (m.limit) {
-                <span class="track" role="progressbar" [attr.aria-label]="m.label"
+                <span class="track" role="progressbar" [attr.aria-label]="m.label | transloco"
                   [attr.aria-valuenow]="m.used" aria-valuemin="0" [attr.aria-valuemax]="m.limit">
                   <span [style.width.%]="m.percent" [class.full]="m.percent >= 100"></span>
                 </span>
@@ -48,15 +48,17 @@
             </div>
           }
           @if (usage.plan() === 'free') {
-            <a class="upgrade" href="/pricing">Upgrade</a>
+            <a class="upgrade" [href]="'/pricing' | lp">{{ 'shell.upgrade' | transloco }}</a>
           }
         </section>
       }
       <!-- German law wants these one click away from every page. -->
-      <nav class="legal" aria-label="Legal">
-        <a href="/imprint">Imprint</a><span aria-hidden="true">·</span><a href="/privacy">Privacy</a
-        ><span aria-hidden="true">·</span><a href="/terms">Terms</a>
+      <nav class="legal" [attr.aria-label]="'shell.legal' | transloco">
+        <a [href]="'/imprint' | lp">{{ 'footer.imprint' | transloco }}</a><span aria-hidden="true">·</span
+        ><a [href]="'/privacy' | lp">{{ 'footer.privacy' | transloco }}</a><span aria-hidden="true">·</span
+        ><a [href]="'/terms' | lp">{{ 'footer.terms' | transloco }}</a>
       </nav>
+      <app-lang-switch />
     </div>
   </aside>
   }
@@ -64,23 +66,23 @@
   <div class="main-area">
     <header class="topbar">
       @if (adminLayout()) {
-        <a class="back-link" href="/dashboard"><span aria-hidden="true">←</span> Back to app</a>
+        <a class="back-link" [href]="'/dashboard' | lp"><span aria-hidden="true">←</span> {{ 'shell.backToApp' | transloco }}</a>
         <div class="menu-wrap">
           <button #servicesButton type="button" class="services-button" aria-controls="services-menu"
             [attr.aria-expanded]="openMenu() === 'services'" (click)="toggle('services')">
-            Services
+            {{ 'nav.services' | transloco }}
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
           </button>
           @if (openMenu() === 'services') {
-            <nav class="menu menu-left" id="services-menu" aria-label="Services">
+            <nav class="menu menu-left" id="services-menu" [attr.aria-label]="'nav.services' | transloco">
               @for (item of services; track item.label) {
-                <a [href]="item.href">{{ item.label }}</a>
+                <a [href]="item.href | lp">{{ item.label | transloco }}</a>
               }
             </nav>
           }
         </div>
       } @else {
-        <button #menuButton type="button" class="icon-button hamburger" aria-label="Open menu"
+        <button #menuButton type="button" class="icon-button hamburger" [attr.aria-label]="'nav.openMenu' | transloco"
           aria-controls="app-sidebar" [attr.aria-expanded]="drawerOpen()" (click)="openDrawer()">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
         </button>
@@ -88,22 +90,22 @@
 
       <div class="actions">
         @if (role.isAdmin()) {
-          <span class="admin-badge">Admin</span>
+          <span class="admin-badge">{{ 'common.admin' | transloco }}</span>
         } @else if (usage.plan() === 'free') {
-          <a class="upgrade small" href="/pricing">Upgrade</a>
+          <a class="upgrade small" [href]="'/pricing' | lp">{{ 'shell.upgrade' | transloco }}</a>
         }
 
         <div class="menu-wrap">
-          <button #bellButton type="button" class="icon-button" aria-label="Notifications"
+          <button #bellButton type="button" class="icon-button" [attr.aria-label]="'shell.notifications' | transloco"
             aria-controls="notifications-menu" [attr.aria-expanded]="openMenu() === 'bell'" (click)="toggle('bell')">
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <path d="M6 16V11a6 6 0 1 1 12 0v5l1.5 2h-15zM10 20a2 2 0 0 0 4 0" />
             </svg>
           </button>
           @if (openMenu() === 'bell') {
-            <div class="menu" id="notifications-menu" role="region" aria-label="Notifications">
-              <p class="menu-title">Notifications</p>
-              <p class="empty">No notifications yet</p>
+            <div class="menu" id="notifications-menu" role="region" [attr.aria-label]="'shell.notifications' | transloco">
+              <p class="menu-title">{{ 'shell.notifications' | transloco }}</p>
+              <p class="empty">{{ 'shell.noNotifications' | transloco }}</p>
             </div>
           }
         </div>
@@ -112,23 +114,23 @@
           <button #avatarButton type="button" class="avatar" aria-controls="account-menu"
             [attr.aria-expanded]="openMenu() === 'account'" (click)="toggle('account')">
             <span aria-hidden="true">{{ initial() }}</span>
-            <span class="sr-only">Account menu for {{ auth.displayName() }}</span>
+            <span class="sr-only">{{ 'nav.accountMenu' | transloco: { name: auth.displayName() } }}</span>
           </button>
           @if (openMenu() === 'account') {
             <div class="menu" id="account-menu">
               <p class="menu-title ellipsis">{{ auth.displayName() }}</p>
-              <a href="/settings">Settings</a>
-              <a href="/settings#settings-preferences">Job preferences</a>
+              <a [href]="'/settings' | lp">{{ 'common.settings' | transloco }}</a>
+              <a [href]="'/settings#settings-preferences' | lp">{{ 'shell.jobPreferences' | transloco }}</a>
               @if (role.isAdmin()) {
-                <a href="/admin">Admin</a>
+                <a [href]="'/admin' | lp">{{ 'common.admin' | transloco }}</a>
               }
-              <div class="theme-switch" role="radiogroup" aria-label="Theme">
+              <div class="theme-switch" role="radiogroup" [attr.aria-label]="'shell.theme' | transloco">
                 @for (t of themes; track t.id) {
                   <button type="button" role="radio" [attr.aria-checked]="theme.choice() === t.id"
-                    (click)="theme.set(t.id)">{{ t.label }}</button>
+                    (click)="theme.set(t.id)">{{ t.label | transloco }}</button>
                 }
               </div>
-              <button type="button" (click)="logOut()">Log out</button>
+              <button type="button" (click)="logOut()">{{ 'common.logOut' | transloco }}</button>
             </div>
           }
         </div>

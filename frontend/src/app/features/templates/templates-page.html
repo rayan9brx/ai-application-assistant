@@ -1,19 +1,16 @@
 <header class="intro">
   <div>
-    <p class="eyebrow">CV Templates</p>
-    <h1 id="templates-title">Discover the best ATS CV templates</h1>
+    <p class="eyebrow">{{ 'templatesPage.eyebrow' | transloco }}</p>
+    <h1 id="templates-title">{{ 'templatesPage.title' | transloco }}</h1>
   </div>
-  <p class="lede">
-    Every template is built to pass applicant tracking systems: one column of real text with
-    standard headings. Pick a style, make it yours and start in minutes.
-  </p>
+  <p class="lede">{{ 'templatesPage.lede' | transloco }}</p>
 </header>
 
-<nav class="type-cards" aria-label="Template types">
+<nav class="type-cards" [attr.aria-label]="'templatesPage.types' | transloco">
   <ul role="list">
     @for (section of sections; track section.template) {
       <li>
-        <a class="type-card" [href]="'/templates#' + section.template">
+        <a class="type-card" [href]="'/templates#' + section.template | lp">
           <app-cv-sheet
             class="type-thumb"
             [text]="sample"
@@ -24,8 +21,8 @@
           <span class="type-foot">
             <app-template-icon [template]="section.template" />
             <span>
-              <span class="type-name">{{ section.name }}</span>
-              <span class="type-pill">{{ section.pill }}</span>
+              <span class="type-name">{{ section.name | transloco }}</span>
+              <span class="type-pill">{{ section.pill | transloco }}</span>
             </span>
           </span>
         </a>
@@ -34,42 +31,42 @@
   </ul>
 </nav>
 
-<div class="customize" role="group" aria-label="Customize all previews">
+<div class="customize" role="group" [attr.aria-label]="'templatesPage.customizeAll' | transloco">
   <div class="customize-inner">
-    <span class="customize-label">Customize</span>
-    <div class="dots" role="radiogroup" aria-label="Accent color">
+    <span class="customize-label">{{ 'templatesPage.customize' | transloco }}</span>
+    <div class="dots" role="radiogroup" [attr.aria-label]="'templatesPage.accent' | transloco">
       @for (c of colors; track c.id) {
         <button
           type="button"
           class="dot"
           role="radio"
           [attr.aria-checked]="color() === c.id"
-          [attr.aria-label]="c.label"
-          [title]="c.label"
+          [attr.aria-label]="c.label | transloco"
+          [title]="c.label | transloco"
           [style.--dot]="c.value"
           (click)="color.set(c.id)"
         ></button>
       }
     </div>
     <label class="font">
-      <span class="sr-only">Font</span>
+      <span class="sr-only">{{ 'templatesPage.font' | transloco }}</span>
       <select [value]="fontId()" (change)="setFont($event)">
         @for (f of fonts; track f.id) {
-          <option [value]="f.id" [selected]="fontId() === f.id">{{ f.label }}</option>
+          <option [value]="f.id" [selected]="fontId() === f.id">{{ f.label | transloco }}</option>
         }
       </select>
     </label>
     <button type="button" class="toggle" [attr.aria-pressed]="dividers()" (click)="dividers.set(!dividers())">
-      <span class="switch" aria-hidden="true"></span> Dividers
+      <span class="switch" aria-hidden="true"></span> {{ 'templatesPage.dividers' | transloco }}
     </button>
     <button type="button" class="toggle" [attr.aria-pressed]="indent()" (click)="indent.set(!indent())">
-      <span class="switch" aria-hidden="true"></span> Indent
+      <span class="switch" aria-hidden="true"></span> {{ 'templatesPage.indent' | transloco }}
     </button>
   </div>
 </div>
 
 @if (error()) {
-  <p class="error" role="alert">{{ error() }}</p>
+  <p class="error" role="alert">{{ error() | transloco }}</p>
 }
 
 @for (section of sections; track section.template) {
@@ -77,15 +74,15 @@
   <section class="type" [id]="section.template" [attr.aria-labelledby]="section.template + '-title'">
     <div class="type-head">
       <div>
-        <p class="eyebrow">{{ section.pill }}</p>
-        <h2 [id]="section.template + '-title'">{{ section.headline }}</h2>
-        <p class="type-text">{{ section.text }}</p>
+        <p class="eyebrow">{{ section.pill | transloco }}</p>
+        <h2 [id]="section.template + '-title'">{{ section.headline | transloco }}</h2>
+        <p class="type-text">{{ section.text | transloco }}</p>
       </div>
       <div class="arrows">
         <button
           type="button"
           class="arrow"
-          [attr.aria-label]="'Previous ' + section.name + ' variant'"
+          [attr.aria-label]="'templatesPage.previous' | transloco: { name: (section.name | transloco) }"
           [disabled]="activeIndex(section.template) === 0"
           (click)="move(track, -1)"
         >
@@ -94,7 +91,7 @@
         <button
           type="button"
           class="arrow"
-          [attr.aria-label]="'Next ' + section.name + ' variant'"
+          [attr.aria-label]="'templatesPage.next' | transloco: { name: (section.name | transloco) }"
           [disabled]="activeIndex(section.template) === section.variants.length - 1"
           (click)="move(track, 1)"
         >
@@ -116,8 +113,8 @@
               [decorative]="true"
             />
             <div class="actions">
-              <a class="cta cta-small" [href]="customizeHref(section.template)" (click)="choose(section.template)"
-                >Customize<span class="sr-only"> {{ section.name }} – {{ variant.name }}</span></a
+              <a class="cta cta-small" [href]="customizeHref(section.template) | lp" (click)="choose(section.template)"
+                >{{ 'templatesPage.customize' | transloco }}<span class="sr-only"> {{ section.name | transloco }} – {{ variant.name | transloco }}</span></a
               >
               @if (auth.signedIn()) {
                 <button
@@ -126,10 +123,10 @@
                   [disabled]="!!downloading()"
                   (click)="download(section.template, section.template + variant.id)"
                 >
-                  {{ downloading() === section.template + variant.id ? 'Creating PDF…' : 'Download PDF' }}
+                  {{ (downloading() === section.template + variant.id ? 'templatesPage.creatingPdf' : 'templatesPage.downloadPdf') | transloco }}
                 </button>
               } @else {
-                <a class="cta cta-small cta-secondary" [href]="downloadHref(section.template)">Download PDF</a>
+                <a class="cta cta-small cta-secondary" [href]="downloadHref(section.template) | lp">{{ 'templatesPage.downloadPdf' | transloco }}</a>
               }
             </div>
           </div>
@@ -138,14 +135,14 @@
     </ul>
 
     <p class="variant" aria-live="polite">
-      <span class="variant-name">{{ active.name }}</span>
-      <span class="variant-description">{{ active.description }}</span>
+      <span class="variant-name">{{ active.name | transloco }}</span>
+      <span class="variant-description">{{ active.description | transloco }}</span>
       <span class="variant-count">{{ activeIndex(section.template) + 1 }} / {{ section.variants.length }}</span>
     </p>
   </section>
 }
 
-<section class="features" aria-label="What you get">
+<section class="features" [attr.aria-label]="'templatesPage.whatYouGet' | transloco">
   <ul role="list">
     @for (feature of features; track feature.title) {
       <li>
@@ -164,22 +161,22 @@
             }
           </svg>
         </span>
-        <span class="feature-title">{{ feature.title }}</span>
-        <span class="feature-text">{{ feature.text }}</span>
+        <span class="feature-title">{{ feature.title | transloco }}</span>
+        <span class="feature-text">{{ feature.text | transloco }}</span>
       </li>
     }
   </ul>
 </section>
 
 <section class="faq" aria-labelledby="templates-faq-title">
-  <h2 id="templates-faq-title">Questions about ATS CV templates</h2>
+  <h2 id="templates-faq-title">{{ 'templatesPage.faqTitle' | transloco }}</h2>
   @for (item of faq; track item.q) {
     <details>
       <summary>
-        {{ item.q }}
+        {{ item.q | transloco }}
         <svg class="chevron" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" /></svg>
       </summary>
-      <p>{{ item.a }}</p>
+      <p>{{ item.a | transloco }}</p>
     </details>
   }
 </section>

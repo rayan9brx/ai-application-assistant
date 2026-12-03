@@ -2,6 +2,8 @@ import { Component, computed, inject, input, signal } from '@angular/core';
 import { AuthService, signupUrl } from '../../core/auth.service';
 import { safeNext } from '../../core/auth.guard';
 import { AuthShell } from './auth-shell';
+import { TranslocoPipe } from '@jsverse/transloco';
+import { LocalizePath } from '../../core/i18n';
 import { GoogleButton } from './google-button';
 import { Navigation } from '../../core/navigation';
 import { Onboarding } from '../onboarding/onboarding';
@@ -9,22 +11,22 @@ import { Onboarding } from '../onboarding/onboarding';
 /** /login */
 @Component({
   selector: 'app-login-page',
-  imports: [AuthShell, GoogleButton],
+  imports: [AuthShell, GoogleButton, LocalizePath, TranslocoPipe],
   template: `
     <app-auth-shell>
       <section aria-labelledby="login-title">
-        <h1 id="login-title">Welcome back</h1>
-        <p class="subtitle">Your saved CVs and scores are waiting.</p>
+        <h1 id="login-title">{{ 'auth.login.title' | transloco }}</h1>
+        <p class="subtitle">{{ 'auth.login.subtitle' | transloco }}</p>
         @if (returnUrl()) {
-          <p class="return-note" role="status">Log in to score your CV</p>
+          <p class="return-note" role="status">{{ 'auth.login.returnNote' | transloco }}</p>
         }
 
         <app-google-button class="social" [busy]="googleBusy()" (pressed)="google()" />
-        <p class="divider" role="separator">OR</p>
+        <p class="divider" role="separator">{{ 'auth.or' | transloco }}</p>
 
         <form (submit)="submit($event)" novalidate>
           <div class="field">
-            <label for="login-email">Your email</label>
+            <label for="login-email">{{ 'auth.email' | transloco }}</label>
             <input id="login-email" name="email" type="email" autocomplete="email" required
               placeholder="you@example.com" [attr.aria-invalid]="!!error() || null"
               [attr.aria-describedby]="error() ? 'login-error' : null"
@@ -32,15 +34,15 @@ import { Onboarding } from '../onboarding/onboarding';
           </div>
           <div class="field">
             <div class="label-row">
-              <label for="login-password">Your password</label>
-              <a class="link" href="/reset-password">Forgot password?</a>
+              <label for="login-password">{{ 'auth.password' | transloco }}</label>
+              <a class="link" [href]="'/reset-password' | lp">{{ 'auth.login.forgot' | transloco }}</a>
             </div>
             <div class="password">
               <input id="login-password" name="password" autocomplete="current-password" required
                 [type]="showPassword() ? 'text' : 'password'" [attr.aria-invalid]="!!error() || null"
                 [value]="password()" (input)="password.set(value($event))" />
               <button type="button" class="eye" [attr.aria-pressed]="showPassword()"
-                [attr.aria-label]="showPassword() ? 'Hide password' : 'Show password'"
+                [attr.aria-label]="(showPassword() ? 'auth.hidePassword' : 'auth.showPassword') | transloco"
                 (click)="showPassword.set(!showPassword())">
                 <svg viewBox="0 0 20 20" aria-hidden="true">
                   <path d="M1.5 10S4.5 4.5 10 4.5s8.5 5.5 8.5 5.5-3 5.5-8.5 5.5S1.5 10 1.5 10z" />
@@ -51,15 +53,15 @@ import { Onboarding } from '../onboarding/onboarding';
             </div>
           </div>
           <button class="primary" type="submit" [disabled]="busy()">
-            @if (busy()) { <span class="spinner" aria-hidden="true"></span> Logging in… }
-            @else { Log in }
+            @if (busy()) { <span class="spinner" aria-hidden="true"></span> {{ 'auth.login.busy' | transloco }} }
+            @else { {{ 'auth.login.submit' | transloco }} }
           </button>
           @if (error()) {
-            <p class="error" id="login-error" role="alert">{{ error() }}</p>
+            <p class="error" id="login-error" role="alert">{{ error() | transloco }}</p>
           }
         </form>
 
-        <p class="alt">New here? <a class="link" [href]="signupHref()">Create a free account</a></p>
+        <p class="alt">{{ 'auth.login.newHere' | transloco }} <a class="link" [href]="signupHref() | lp">{{ 'auth.login.create' | transloco }}</a></p>
       </section>
     </app-auth-shell>
   `,
@@ -84,7 +86,7 @@ export class LoginPage {
     event.preventDefault();
     if (this.busy()) return;
     if (!this.email().trim() || !this.password()) {
-      this.error.set('Enter your email and password.');
+      this.error.set('auth.errors.missing');
       return;
     }
     this.busy.set(true);
@@ -94,7 +96,7 @@ export class LoginPage {
       await this.auth.signIn(this.email().trim(), this.password());
       await this.navigation.go(safeNext(this.returnUrl()));
     } catch (error) {
-      this.error.set(AuthService.message(error, 'Logging in failed. Please try again.'));
+      this.error.set(AuthService.message(error, 'auth.errors.loginFailed'));
     } finally {
       this.busy.set(false);
     }
@@ -108,7 +110,7 @@ export class LoginPage {
       this.rememberReturnUrl();
       await this.auth.signInWithGoogle(safeNext(this.returnUrl()));
     } catch (error) {
-      this.error.set(AuthService.message(error, 'Logging in with Google failed. Please try again.'));
+      this.error.set(AuthService.message(error, 'auth.errors.googleLoginFailed'));
       this.googleBusy.set(false);
     }
   }

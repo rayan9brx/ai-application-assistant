@@ -1,4 +1,6 @@
 import { Component, inject } from '@angular/core';
+import { TranslocoPipe } from '@jsverse/transloco';
+import { LocalizePath } from '../../core/i18n';
 import { AuthService } from '../../core/auth.service';
 import { CvSheet } from '../../shared/cv-sheet';
 import { CV_EXAMPLES, TEMPLATES_HREF, templateById } from '../../core/cv-templates';
@@ -11,16 +13,13 @@ export const useExamplePath = (slug: string) => `${CHECK_HREF}?example=${slug}`;
 /** /examples: strong example CVs of fictional people, with why each one works. */
 @Component({
   selector: 'app-examples-page',
-  imports: [CvSheet, TemplateIcon],
+  imports: [CvSheet, LocalizePath, TemplateIcon, TranslocoPipe],
   template: `
     <section aria-labelledby="examples-title">
       <header class="intro">
-        <p class="eyebrow">Examples</p>
-        <h1 id="examples-title">CV examples that get interviews</h1>
-        <p class="lede">
-          Three strong CVs for jobs in Germany, each in one of our templates. The people are
-          fictional; the structure is what recruiters and applicant tracking systems look for.
-        </p>
+        <p class="eyebrow">{{ 'examples.eyebrow' | transloco }}</p>
+        <h1 id="examples-title">{{ 'examples.title' | transloco }}</h1>
+        <p class="lede">{{ 'examples.lede' | transloco }}</p>
       </header>
       <ol class="examples" role="list">
         @for (example of examples; track example.slug) {
@@ -30,21 +29,21 @@ export const useExamplePath = (slug: string) => `${CHECK_HREF}?example=${slug}`;
               <app-cv-sheet [text]="example.text" [template]="example.template" crop="1 / 1.2" [decorative]="true" />
             </div>
             <div class="info">
-              <h2 [id]="'example-' + example.slug">{{ example.role }}</h2>
+              <h2 [id]="'example-' + example.slug">{{ example.role | transloco }}</h2>
               <p class="meta">
-                <span>{{ example.city }}</span>
+                <span>{{ example.city | transloco }}</span>
                 <span aria-hidden="true">·</span>
-                <a class="template-link" [href]="templatesHref + '#' + example.template">
-                  <app-template-icon [template]="example.template" /> {{ template.name }} template
+                <a class="template-link" [href]="templatesHref + '#' + example.template | lp">
+                  <app-template-icon [template]="example.template" /> {{ 'examples.template' | transloco: { name: (template.name | transloco) } }}
                 </a>
               </p>
-              <h3>Why it works</h3>
+              <h3>{{ 'examples.why' | transloco }}</h3>
               <ul class="why">
                 @for (point of example.why; track point) {
-                  <li>{{ point }}</li>
+                  <li>{{ point | transloco }}</li>
                 }
               </ul>
-              <a class="cta use" [href]="auth.gate(usePath(example.slug))">Use this example</a>
+              <a class="cta use" [href]="auth.gate(usePath(example.slug)) | lp">{{ 'examples.use' | transloco }}</a>
             </div>
           </li>
         }

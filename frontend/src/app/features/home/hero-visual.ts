@@ -1,4 +1,5 @@
 import { Component, DestroyRef, afterNextRender, computed, inject, signal } from '@angular/core';
+import { TranslocoPipe } from '@jsverse/transloco';
 import { prefersReducedMotion } from '../../core/in-view';
 import { ScoreRing } from '../../shared/score-ring';
 import { SAMPLE_ATS_SCORE, SAMPLE_TAILOR } from './home-samples';
@@ -13,24 +14,20 @@ const ADDED = ['React', 'Scrum', 'CI/CD'];
  */
 @Component({
   selector: 'app-hero-visual',
-  imports: [ScoreRing],
+  imports: [ScoreRing, TranslocoPipe],
   template: `
     <figure class="visual">
-      <figcaption class="sr-only">
-        Example only: after tailoring to a job ad, the CV's ATS score rises from {{ from }} to {{ to }}
-        and the keywords React, Scrum and CI/CD are added.
-      </figcaption>
+      <figcaption class="sr-only">{{ 'home.heroVisual.caption' | transloco: { from, to } }}</figcaption>
       <div class="cards" aria-hidden="true">
         <div class="card job">
-          <p class="label">Job ad</p>
-          <p class="job-title">{{ job.job }}</p>
+          <p class="label">{{ 'home.heroVisual.jobAd' | transloco }}</p>
+          <p class="job-title">{{ job.job | transloco }}</p>
           <p class="meta">{{ job.company }}</p>
-          <p class="req">What you bring</p>
+          <p class="req">{{ 'home.heroVisual.bring' | transloco }}</p>
           <ul role="list">
-            <li><span class="dot"></span>3+ years with <b>React</b></li>
-            <li><span class="dot"></span>Experience in <b>Scrum</b> teams</li>
-            <li><span class="dot"></span><b>CI/CD</b> pipelines</li>
-            <li><span class="dot"></span>Good English, German a plus</li>
+            @for (req of requirements; track req) {
+              <li><span class="dot"></span><span [innerHTML]="req | transloco"></span></li>
+            }
           </ul>
         </div>
 
@@ -45,7 +42,7 @@ const ADDED = ['React', 'Scrum', 'CI/CD'];
           <span class="line w90"></span>
           <span class="line w75"></span>
           <span class="line w82"></span>
-          <p class="cv-section">Skills</p>
+          <p class="cv-section">{{ 'home.heroVisual.skills' | transloco }}</p>
           <ul class="chips" role="list">
             <li class="chip base">TypeScript</li>
             <li class="chip base">SQL</li>
@@ -98,6 +95,7 @@ export class HeroVisual {
   readonly from = SAMPLE_ATS_SCORE.from;
   readonly to = SAMPLE_ATS_SCORE.to;
   readonly added = ADDED;
+  readonly requirements = [1, 2, 3, 4].map((n) => `home.heroVisual.req${n}`);
   readonly score = signal<number>(SAMPLE_ATS_SCORE.from);
   private readonly progress = computed(() => (this.score() - this.from) / (this.to - this.from));
 

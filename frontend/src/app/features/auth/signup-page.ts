@@ -2,6 +2,8 @@ import { Component, computed, inject, input, signal } from '@angular/core';
 import { AuthService } from '../../core/auth.service';
 import { safeNext } from '../../core/auth.guard';
 import { AuthShell } from './auth-shell';
+import { TranslocoPipe } from '@jsverse/transloco';
+import { LocalizePath } from '../../core/i18n';
 import { GoogleButton } from './google-button';
 import { Navigation } from '../../core/navigation';
 import { Onboarding } from '../onboarding/onboarding';
@@ -11,42 +13,39 @@ export const MIN_PASSWORD = 8;
 /** /signup. ?returnUrl= is where the user goes after signing up (or confirming their email). */
 @Component({
   selector: 'app-signup-page',
-  imports: [AuthShell, GoogleButton],
+  imports: [AuthShell, GoogleButton, LocalizePath, TranslocoPipe],
   template: `
     <app-auth-shell>
       <section aria-labelledby="signup-title">
-        <h1 id="signup-title">Create your Rezumo account</h1>
-        <p class="subtitle">Free forever. No credit card required.</p>
+        <h1 id="signup-title">{{ 'auth.signup.title' | transloco }}</h1>
+        <p class="subtitle">{{ 'auth.signup.subtitle' | transloco }}</p>
         @if (returnUrl()) {
-          <p class="return-note" role="status">Create a free account to score your CV</p>
+          <p class="return-note" role="status">{{ 'auth.signup.returnNote' | transloco }}</p>
         }
 
         @if (confirmSent()) {
-          <p class="notice" role="status">
-            Check your inbox: we sent a confirmation link to {{ email() }}. Open it on this device to
-            finish signing up.
-          </p>
+          <p class="notice" role="status">{{ 'auth.signup.confirmSent' | transloco: { email: email() } }}</p>
         } @else {
           <app-google-button class="social" [busy]="googleBusy()" (pressed)="google()" />
-          <p class="divider" role="separator">OR</p>
+          <p class="divider" role="separator">{{ 'auth.or' | transloco }}</p>
 
           <form (submit)="submit($event)" novalidate>
             <div class="field">
-              <label for="signup-email">Your email</label>
+              <label for="signup-email">{{ 'auth.email' | transloco }}</label>
               <input id="signup-email" name="email" type="email" autocomplete="email" required
                 placeholder="you@example.com" [attr.aria-invalid]="!!error() || null"
                 [attr.aria-describedby]="error() ? 'signup-error' : null"
                 [value]="email()" (input)="email.set(value($event))" />
             </div>
             <div class="field">
-              <label for="signup-password">Your password</label>
+              <label for="signup-password">{{ 'auth.password' | transloco }}</label>
               <div class="password">
                 <input id="signup-password" name="password" autocomplete="new-password" required
                   [type]="showPassword() ? 'text' : 'password'" aria-describedby="signup-password-help"
                   [attr.aria-invalid]="!!error() || null"
                   [value]="password()" (input)="password.set(value($event))" />
                 <button type="button" class="eye" [attr.aria-pressed]="showPassword()"
-                  [attr.aria-label]="showPassword() ? 'Hide password' : 'Show password'"
+                  [attr.aria-label]="(showPassword() ? 'auth.hidePassword' : 'auth.showPassword') | transloco"
                   (click)="showPassword.set(!showPassword())">
                   <svg viewBox="0 0 20 20" aria-hidden="true">
                     <path d="M1.5 10S4.5 4.5 10 4.5s8.5 5.5 8.5 5.5-3 5.5-8.5 5.5S1.5 10 1.5 10z" />
@@ -55,23 +54,23 @@ export const MIN_PASSWORD = 8;
                   </svg>
                 </button>
               </div>
-              <p class="hint" id="signup-password-help">At least {{ minPassword }} characters</p>
+              <p class="hint" id="signup-password-help">{{ 'auth.minChars' | transloco: { n: minPassword } }}</p>
             </div>
             <button class="primary" type="submit" [disabled]="busy()">
-              @if (busy()) { <span class="spinner" aria-hidden="true"></span> Creating account… }
-              @else { Create free account }
+              @if (busy()) { <span class="spinner" aria-hidden="true"></span> {{ 'auth.signup.busy' | transloco }} }
+              @else { {{ 'auth.signup.submit' | transloco }} }
             </button>
             @if (error()) {
-              <p class="error" id="signup-error" role="alert">{{ error() }}</p>
+              <p class="error" id="signup-error" role="alert">{{ error() | transloco: { n: minPassword } }}</p>
             }
           </form>
           <p class="legal">
-            By signing up you agree to our <a href="/terms">Terms</a> and
-            <a href="/privacy">Privacy Policy</a>
+            {{ 'auth.signup.agreeA' | transloco }} <a [href]="'/terms' | lp">{{ 'auth.signup.terms' | transloco }}</a>
+            {{ 'auth.signup.and' | transloco }} <a [href]="'/privacy' | lp">{{ 'auth.signup.privacy' | transloco }}</a>
           </p>
         }
 
-        <p class="alt">Already have an account? <a class="link" [href]="loginHref()">Log in</a></p>
+        <p class="alt">{{ 'auth.signup.haveAccount' | transloco }} <a class="link" [href]="loginHref() | lp">{{ 'auth.signup.login' | transloco }}</a></p>
       </section>
     </app-auth-shell>
   `,
@@ -97,9 +96,9 @@ export class SignupPage {
     event.preventDefault();
     if (this.busy()) return;
     const email = this.email().trim();
-    if (!/^\S+@\S+\.\S+$/.test(email)) return this.error.set('Enter a valid email address.');
+    if (!/^\S+@\S+\.\S+$/.test(email)) return this.error.set('auth.errors.invalidEmail');
     if (this.password().length < MIN_PASSWORD)
-      return this.error.set(`Use a password of at least ${MIN_PASSWORD} characters.`);
+      return this.error.set('auth.errors.shortPassword');
     this.busy.set(true);
     this.error.set('');
     try {
@@ -110,7 +109,7 @@ export class SignupPage {
       if (signedIn) await this.navigation.go(destination);
       else this.confirmSent.set(true);
     } catch (error) {
-      this.error.set(AuthService.message(error, 'Signing up failed. Please try again.'));
+      this.error.set(AuthService.message(error, 'auth.errors.signupFailed'));
     } finally {
       this.busy.set(false);
     }
@@ -125,7 +124,7 @@ export class SignupPage {
       this.rememberReturnUrl();
       await this.auth.signInWithGoogle(safeNext(this.returnUrl()));
     } catch (error) {
-      this.error.set(AuthService.message(error, 'Signing up with Google failed. Please try again.'));
+      this.error.set(AuthService.message(error, 'auth.errors.googleSignupFailed'));
       this.googleBusy.set(false);
     }
   }

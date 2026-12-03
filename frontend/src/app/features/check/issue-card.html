@@ -2,13 +2,13 @@
 <article class="issue" [class.done]="state() === 'accepted' || state() === 'rejected'">
   <div class="head">
     <span class="severity" [attr.data-severity]="i.severity"
-      >{{ i.severity }}<span class="sr-only"> priority</span></span
+      >{{ 'check.issue.severity.' + i.severity | transloco }}<span class="sr-only">{{ 'check.issue.priority' | transloco }}</span></span
     >
     <span class="section">{{ i.section }}</span>
     @if (state() === 'accepted') {
-      <span class="status ok"><span aria-hidden="true">✓</span> Fixed</span>
+      <span class="status ok"><span aria-hidden="true">✓</span> {{ 'check.issue.fixed' | transloco }}</span>
     } @else if (state() === 'rejected') {
-      <span class="status">Skipped</span>
+      <span class="status">{{ 'check.issue.skipped' | transloco }}</span>
     }
   </div>
   <p class="problem">{{ i.problem }}</p>
@@ -22,46 +22,46 @@
       (click)="askAi()"
     >
       @if (state() === 'loading') {
-        <span class="spinner" aria-hidden="true"></span> Writing a fix…
+        <span class="spinner" aria-hidden="true"></span> {{ 'check.issue.writing' | transloco }}
       } @else {
-        <span aria-hidden="true">✦</span> Fix with AI
+        <span aria-hidden="true">✦</span> {{ 'check.issue.fixAi' | transloco }}
       }
     </button>
   }
 
   @if (state() === 'proposal' && fix(); as f) {
-    <div class="proposal" role="group" aria-label="AI suggestion">
-      <p class="tag">Current</p>
+    <div class="proposal" role="group" [attr.aria-label]="'check.issue.suggestion' | transloco">
+      <p class="tag">{{ 'check.issue.current' | transloco }}</p>
       <p class="before">{{ f.original }}</p>
-      <p class="tag ai"><span aria-hidden="true">✦</span> Suggested</p>
+      <p class="tag ai"><span aria-hidden="true">✦</span> {{ 'check.issue.suggested' | transloco }}</p>
       <p class="after">{{ f.replacement }}</p>
       @if (f.explanation) {
         <p class="why">{{ f.explanation }}</p>
       }
       @if (f.needsUserInput) {
         <p class="note">
-          Replace the [bracketed] parts with your real numbers before you send your CV.
+          {{ 'check.issue.brackets' | transloco }}
         </p>
       }
       <div class="actions">
         @if (f.found) {
-          <button class="cta cta-small" type="button" (click)="accept()">Accept</button>
+          <button class="cta cta-small" type="button" (click)="accept()">{{ 'check.issue.accept' | transloco }}</button>
         } @else {
           <button class="cta cta-small" type="button" (click)="copy()">
-            {{ copied() ? 'Copied' : 'Copy suggestion' }}
+            {{ (copied() ? 'check.issue.copied' : 'check.issue.copy') | transloco }}
           </button>
         }
-        <button class="cta cta-small cta-secondary" type="button" (click)="reject()">Reject</button>
+        <button class="cta cta-small cta-secondary" type="button" (click)="reject()">{{ 'check.issue.reject' | transloco }}</button>
       </div>
       @if (!f.found && !error()) {
         <p class="note">
-          We couldn’t match this to the exact text in your CV, so copy it in yourself.
+          {{ 'check.issue.noMatch' | transloco }}
         </p>
       }
     </div>
   }
 
   @if (error()) {
-    <p class="error" role="alert">{{ error() }}</p>
+    <p class="error" role="alert">{{ error() | transloco }}</p>
   }
 </article>

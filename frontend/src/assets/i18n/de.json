@@ -1,0 +1,1855 @@
+{
+  "lang": {
+    "label": "Sprache"
+  },
+  "langBanner": {
+    "label": "Sprache",
+    "text": "Diese Seite gibt es auch auf Deutsch →",
+    "close": "Hinweis schließen"
+  },
+  "common": {
+    "skipToContent": "Zum Inhalt springen",
+    "soon": "Bald",
+    "new": "Neu",
+    "viewAll": "Alle ansehen",
+    "dashboard": "Dashboard",
+    "admin": "Admin",
+    "settings": "Einstellungen",
+    "logIn": "Anmelden",
+    "logOut": "Abmelden",
+    "startFree": "Kostenlos starten",
+    "home": "{{name}} Startseite",
+    "close": "Schließen",
+    "cancel": "Abbrechen",
+    "save": "Speichern",
+    "saving": "Wird gespeichert…",
+    "delete": "Löschen",
+    "back": "Zurück",
+    "next": "Weiter",
+    "loading": "Wird geladen…",
+    "retry": "Nochmal versuchen",
+    "or": "oder",
+    "free": "Kostenlos"
+  },
+  "nav": {
+    "main": "Hauptnavigation",
+    "features": "Funktionen",
+    "whyAts": "Warum ATS wichtig ist",
+    "pricing": "Preise",
+    "services": "Tools",
+    "templates": "Vorlagen",
+    "cvTemplates": "Lebenslauf-Vorlagen",
+    "examples": "Beispiele",
+    "accountMenu": "Kontomenü von {{name}}",
+    "openMenu": "Menü öffnen",
+    "closeMenu": "Menü schließen"
+  },
+  "menu": {
+    "columns": {
+      "cv": "Lebenslauf-Tools",
+      "additional": "Weitere Tools"
+    },
+    "items": {
+      "ai-cv-builder": {
+        "title": "KI-Lebenslauf-Editor",
+        "description": "Lebenslauf smart erstellen"
+      },
+      "ai-cv-agent": {
+        "title": "KI-Lebenslauf-Agent",
+        "description": "Unser neues KI-Erlebnis für deinen Lebenslauf"
+      },
+      "cv-checker": {
+        "title": "Lebenslauf-Check",
+        "description": "Sofort Feedback bekommen"
+      },
+      "cv-keyword-scanner": {
+        "title": "Keyword-Scanner",
+        "description": "Bewerbung gezielt ausrichten"
+      },
+      "cv-bullet-point-writer": {
+        "title": "Stichpunkt-Schreiber",
+        "description": "Stärkere Inhalte im Lebenslauf"
+      },
+      "cv-summary-generator": {
+        "title": "Profil-Generator",
+        "description": "Kurzprofil für den Lebenslauf erstellen"
+      },
+      "cover-letter-generator": {
+        "title": "Anschreiben-Generator",
+        "description": "Persönliche Anschreiben"
+      },
+      "resignation-letter-generator": {
+        "title": "Kündigungsschreiben-Generator",
+        "description": "Im Guten gehen"
+      },
+      "job-search": {
+        "title": "Jobsuche",
+        "description": "Neue Chancen entdecken"
+      },
+      "ai-interview": {
+        "title": "KI-Interviewtraining",
+        "description": "Antworten üben"
+      },
+      "cv-examples": {
+        "title": "Lebenslauf-Beispiele",
+        "description": "Lass dich von starken Lebensläufen inspirieren"
+      },
+      "cover-letter-examples": {
+        "title": "Anschreiben-Beispiele",
+        "description": "Anschreiben, die überzeugen"
+      }
+    }
+  },
+  "cvTemplates": {
+    "classic": {
+      "name": "Klassisch",
+      "label": "Klassisch (empfohlen)",
+      "tagline": "Im Calibri-Stil, schwarz-weiß, einspaltig",
+      "description": "Der typische deutsche Lebenslauf: Schrift Carlito (Calibri), schwarzer Text, fette Überschriften über einer dünnen Linie und Daten rechtsbündig. Gemacht für Bewerbermanagementsysteme (ATS)."
+    },
+    "simple": {
+      "name": "Schlicht",
+      "tagline": "Klar, klassisch, einspaltig",
+      "description": "Ein klassisches Layout mit klaren schwarzen Überschriften. Passt für jede Branche und jedes ATS."
+    },
+    "modern": {
+      "name": "Modern",
+      "tagline": "Überschriften in Akzentfarbe, klare Abschnitte",
+      "description": "Name und Abschnittsüberschriften in einer Akzentfarbe, mit Trennlinien, damit man den Lebenslauf schnell überfliegen kann."
+    },
+    "compact": {
+      "name": "Kompakt",
+      "tagline": "Mehr Inhalt auf einer Seite",
+      "description": "Engere Ränder und Abstände: Mehr Berufserfahrung passt auf eine Seite, ohne gedrängt zu wirken."
+    },
+    "creative": {
+      "name": "Kreativ",
+      "tagline": "Farbiger Kopfbalken, trotzdem ATS-freundlich",
+      "description": "Ein farbiger Balken mit deinem Namen und deinen Kontaktdaten. Alles bleibt echter Text in einer Spalte."
+    },
+    "tags": {
+      "atsFriendly": "ATS-freundlich",
+      "onePage": "1 Seite",
+      "oneToTwoPages": "1–2 Seiten",
+      "recommended": "Empfohlen",
+      "classic": "Klassisch",
+      "accentColor": "Akzentfarbe",
+      "dense": "Kompakt",
+      "colorBar": "Farbbalken"
+    }
+  },
+  "footer": {
+    "tagline": "Passe deinen Lebenslauf an jede Stelle an – gemacht für Jobs in Deutschland.",
+    "product": "Produkt",
+    "resources": "Ratgeber",
+    "company": "Unternehmen",
+    "legal": "Rechtliches",
+    "tailorCv": "Lebenslauf anpassen",
+    "atsChecker": "Lebenslauf ATS-Check",
+    "cvBuilder": "Lebenslauf-Editor",
+    "templates": "Vorlagen",
+    "vsChatgpt": "Rezumo vs. ChatGPT",
+    "pricing": "Preise",
+    "faq": "FAQ",
+    "contact": "Kontakt",
+    "imprint": "Impressum",
+    "privacy": "Datenschutz",
+    "terms": "AGB",
+    "madeIn": "Made in Magdeburg",
+    "beta": "Kostenlose Beta"
+  },
+  "shell": {
+    "app": "App",
+    "dashboardHome": "{{name}} Dashboard",
+    "newCv": "Neuer Lebenslauf",
+    "mainNav": "Hauptmenü",
+    "usage": "Deine Nutzung",
+    "upgrade": "Upgrade",
+    "legal": "Rechtliches",
+    "backToApp": "Zurück zur App",
+    "notifications": "Benachrichtigungen",
+    "noNotifications": "Noch keine Benachrichtigungen",
+    "jobPreferences": "Jobwünsche",
+    "theme": "Design",
+    "themes": {
+      "light": "Hell",
+      "dark": "Dunkel",
+      "system": "System"
+    },
+    "nav": {
+      "dashboard": "Dashboard",
+      "tailor": "An Stelle anpassen",
+      "documents": "Meine Dokumente",
+      "check": "Lebenslauf-Check",
+      "fixes": "KI-Verbesserungen"
+    },
+    "meters": {
+      "cvs": "Lebensläufe",
+      "aiUses": "KI-Nutzungen diesen Monat"
+    }
+  },
+  "home": {
+    "hero": {
+      "title": "Mehr Vorstellungsgespräche mit einem Lebenslauf für jede Stelle",
+      "lede": "Füg eine Stellenanzeige ein. Rezumo passt deinen Lebenslauf daran an, zeigt dir deinen ATS-Score und gibt dir in einer Minute ein fertiges PDF.",
+      "ctaTailor": "Lebenslauf kostenlos anpassen",
+      "ctaCheck": "Lebenslauf-Score prüfen",
+      "trust": {
+        "0": "Kostenlos starten",
+        "1": "Keine Kreditkarte",
+        "2": "Daten in der EU gespeichert",
+        "3": "Lebensläufe auf Deutsch & Englisch"
+      }
+    },
+    "problem": {
+      "eyebrow": "Darum ist es wichtig",
+      "title": "Die meisten Lebensläufe werden aussortiert, bevor ein Mensch sie sieht.",
+      "text": "Ein ATS liest deinen Lebenslauf als reinen Text. Fehlen Keywords oder ist das Layout unübersichtlich, bist du raus.",
+      "cta": "Lebenslauf kostenlos prüfen"
+    },
+    "features": {
+      "eyebrow": "Alles in einem Tool",
+      "title": "Alles, was du fürs Vorstellungsgespräch brauchst.",
+      "side": "Rezumo passt deinen Lebenslauf an jede Stelle an, bewertet ihn und verbessert ihn.",
+      "tailor": {
+        "num": "01 · An Stelle anpassen",
+        "title": "Pass deinen Lebenslauf an jede Stelle an.",
+        "desc": "Stellenanzeige einfügen. Du prüfst jede Änderung, bevor sie gespeichert wird.",
+        "caption": "Beispiel: Der Match-Score steigt durch das Anpassen von {{before}} auf {{after}}, mit 3 Änderungen zum Prüfen.",
+        "jobAd": "Stellenanzeige",
+        "jobTitle": "Frontend-Entwickler:in",
+        "requires": "Gesucht: <b>React</b>, <b>TypeScript</b> und <b>REST APIs</b>",
+        "yourCv": "Dein Lebenslauf",
+        "line1": "UIs mit <mark>React</mark> und <mark>TypeScript</mark> gebaut",
+        "line2": "<mark>REST APIs</mark> ans Dashboard angebunden",
+        "changes": "3 Änderungen",
+        "accept": "Annehmen",
+        "reject": "Ablehnen"
+      },
+      "ats": {
+        "num": "02 · ATS-Score",
+        "title": "Kenn deinen Score, bevor du dich bewirbst.",
+        "desc": "Sieh, was deinem Lebenslauf hilft und was ihm schadet.",
+        "caption": "Beispiel: ein ATS-Score von {{score}}, aufgeschlüsselt nach Inhalt, Format, Keywords und Wirkung.",
+        "bars": {
+          "content": "Inhalt",
+          "format": "Format",
+          "keywords": "Keywords",
+          "impact": "Wirkung"
+        }
+      },
+      "keywords": {
+        "num": "03 · Keywords",
+        "title": "Jedes Keyword, das die Stelle verlangt.",
+        "desc": "Fehlende Keywords, genau dort ergänzt, wo sie passen.",
+        "caption": "Beispiel: Keywords aus einer Stellenanzeige, die im Lebenslauf gefunden wurden – {{count}} fehlen noch."
+      },
+      "rewrite": {
+        "num": "04 · Umformulieren",
+        "title": "Schwache Stichpunkte, neu formuliert.",
+        "desc": "Klar, konkret und messbar.",
+        "caption": "Beispiel: Aus „{{before}}“ wird „{{after}}“.",
+        "before": "Bei Website-Updates geholfen",
+        "after": "12 Landingpages mit React neu gestaltet",
+        "impact": "+ Wirkung"
+      },
+      "import": {
+        "num": "05 · Import",
+        "title": "Starte mit deinem alten Lebenslauf.",
+        "desc": "Lade ein PDF oder eine Word-Datei hoch. Den Rest übernehmen wir.",
+        "caption": "Beispiel: ein importierter alter Lebenslauf – Kontaktdaten, Berufserfahrung, Ausbildung und Kenntnisse wurden erkannt.",
+        "file": "alter-lebenslauf.pdf",
+        "imported": "Importiert",
+        "checks": {
+          "0": "Kontaktdaten",
+          "1": "Berufserfahrung",
+          "2": "Ausbildung",
+          "3": "Kenntnisse"
+        }
+      },
+      "export": {
+        "num": "06 · Export",
+        "title": "Ein sauberes, ATS-freundliches PDF.",
+        "desc": "Bereit zum Verschicken, ohne Wasserzeichen.",
+        "caption": "Beispiel: ein Lebenslauf, heruntergeladen als ATS-freundliches PDF.",
+        "file": "lebenslauf-frontend.pdf"
+      },
+      "germany": {
+        "num": "07 · Deutschland",
+        "title": "Gemacht für Jobs in Deutschland.",
+        "desc": "Lebensläufe auf Deutsch und Englisch, fit für Werkstudentenjobs und Praktika.",
+        "caption": "Beispiel: Lebenslauf zwischen Englisch und Deutsch umschalten, mit Optionen für Lebenslauf und Werkstudent."
+      },
+      "privacy": {
+        "num": "08 · Datenschutz",
+        "title": "Deine Daten bleiben in der EU.",
+        "desc": "Konto und Daten mit einem Klick löschen.",
+        "caption": "Beispiel: Daten in der EU gespeichert, mit einem Button zum Löschen von allem.",
+        "delete": "Alles löschen"
+      },
+      "soon": {
+        "num": "09 · Demnächst",
+        "coverTitle": "Anschreiben in Sekunden",
+        "coverDesc": "Ein Anschreiben passend zur Stellenanzeige, erstellt aus deinem Lebenslauf.",
+        "trackerTitle": "Bewerbungs-Tracker",
+        "trackerDesc": "Jede Bewerbung samt Lebenslauf an einem Ort."
+      },
+      "note": "Nur Beispiele. Keine echten Nutzerdaten."
+    },
+    "how": {
+      "pill": "So funktioniert’s",
+      "title": "Ein Lebenslauf für jede Stelle – in drei Schritten",
+      "step": "Schritt {{n}}: ",
+      "steps": {
+        "0": {
+          "title": "Lebenslauf hochladen",
+          "text": "PDF oder Word. In Sekunden bekommst du deinen ATS-Score."
+        },
+        "1": {
+          "title": "Stellenanzeige einfügen",
+          "text": "Text oder Link einfügen. Du siehst deinen Match-Score und die Keywords, auf die es ankommt."
+        },
+        "2": {
+          "title": "Änderungen prüfen & herunterladen",
+          "text": "Nimm jede Änderung an oder lehn sie ab und lade dann ein ATS-freundliches PDF herunter."
+        }
+      },
+      "tailorCaption": "Nur ein Beispiel: Nach dem Anpassen passt der Lebenslauf zu {{match}} % zur Stellenanzeige.",
+      "jobAd": "Stellenanzeige",
+      "example": "Beispiel",
+      "match": "{{match}} % Match",
+      "atsFriendly": "ATS-freundlich"
+    },
+    "why": {
+      "pill": "Warum Rezumo",
+      "title": "Gemacht für Jobsuchende in Deutschland",
+      "reasons": {
+        "0": {
+          "title": "Deutsche Lebenslauf-Standards",
+          "text": "Tabellarischer Lebenslauf auf Deutsch und Englisch, fit für Werkstudentenjobs und Praktika."
+        },
+        "1": {
+          "title": "Ehrliche Preise",
+          "text": "Keine versteckte Testphase, die zum Abo wird. Jederzeit kündbar."
+        },
+        "2": {
+          "title": "Datenschutz zuerst",
+          "text": "Deine Daten bleiben in der EU. Mit einem Klick löschst du alles."
+        },
+        "3": {
+          "title": "Mehr als ChatGPT",
+          "text": "ATS-Score, Verbesserungen und fertiges PDF an einem Ort – ganz ohne Prompts."
+        }
+      }
+    },
+    "templates": {
+      "pill": "Vorlagen",
+      "title": "Professionelle Vorlagen, die durchs ATS kommen",
+      "recommended": "Empfohlen",
+      "byRole": "Lebenslauf-Beispiele nach Beruf",
+      "browseAll": "Alle Beispiele ansehen",
+      "categories": {
+        "software-development": "Softwareentwicklung",
+        "data-analytics": "Daten & Analytics",
+        "working-student": "Werkstudent",
+        "it-support": "IT-Support",
+        "design-ux": "Design & UX",
+        "marketing": "Marketing",
+        "sales": "Vertrieb",
+        "finance": "Finanzen",
+        "hr": "Personalwesen",
+        "project-management": "Projektmanagement",
+        "customer-service": "Kundenservice",
+        "internship": "Praktikum"
+      }
+    },
+    "beforeAfter": {
+      "pill": "Vorher / nachher",
+      "title": "Von einer vagen Aufgabe zu einem klaren Ergebnis",
+      "text": "Rezumo macht aus schwachen Stichpunkten konkrete Erfolge – und nutzt dabei nur, was du selbst angibst."
+    },
+    "faq": {
+      "label": "FAQ",
+      "title": "Deine Fragen, beantwortet.",
+      "unsure": "Noch Fragen?",
+      "email": "Schreib uns.",
+      "items": {
+        "0": {
+          "question": "Was macht Rezumo?",
+          "answer": "Du fügst eine Stellenanzeige ein und lädst deinen Lebenslauf hoch. Rezumo zeigt dir deinen Match-Score, findet fehlende Keywords und formuliert deinen Lebenslauf passend zur Stelle um. Du prüfst jede Änderung und lädst ein sauberes PDF herunter."
+        },
+        "1": {
+          "question": "Ist Rezumo kostenlos?",
+          "answer": "Ja. Rezumo ist in der kostenlosen Beta und alle Funktionen sind gerade gratis. Keine Kreditkarte nötig."
+        },
+        "2": {
+          "question": "Kommt mein Lebenslauf durch Bewerbermanagementsysteme?",
+          "answer": "Rezumo nutzt schlichte, ATS-freundliche Layouts und prüft auf fehlende Keywords, damit ATS-Software deinen Lebenslauf richtig lesen kann. Kein Tool kann dir ein Vorstellungsgespräch garantieren – aber du vermeidest die häufigsten Gründe, warum Lebensläufe aussortiert werden."
+        },
+        "3": {
+          "question": "Erfindet die KI etwas dazu?",
+          "answer": "Nein. Rezumo formuliert nur um, was schon in deinem Lebenslauf steht. Es fügt nie Jobs, Kenntnisse oder Zahlen hinzu, die du nicht angegeben hast – und du nimmst jede Änderung an oder lehnst sie ab."
+        },
+        "4": {
+          "question": "Was ist der Unterschied zu ChatGPT?",
+          "answer": "ChatGPT gibt dir Text. Rezumo gibt dir ATS-Score, Keyword-Abgleich, eine Prüfung Änderung für Änderung und ein fertiges PDF an einem Ort – ganz ohne Prompts."
+        },
+        "5": {
+          "question": "Funktioniert es auch mit deutschen Lebensläufen?",
+          "answer": "Ja. Rezumo unterstützt Lebensläufe auf Deutsch und Englisch, auch den tabellarischen Lebenslauf sowie Bewerbungen für Werkstudentenjobs und Praktika."
+        },
+        "6": {
+          "question": "Sind meine Daten sicher?",
+          "answer": "Deine Daten werden in der EU gespeichert. Für die Ergebnisse verarbeitet unser KI-Anbieter (Anthropic) den Text deines Lebenslaufs. Du kannst dein Konto und alle Daten jederzeit löschen."
+        },
+        "7": {
+          "question": "Kann ich ein PDF oder eine Word-Datei herunterladen?",
+          "answer": "Du kannst ein ATS-freundliches PDF herunterladen. Der Word-Export kommt bald."
+        }
+      }
+    },
+    "finalCta": {
+      "title": "Dein nächstes Vorstellungsgespräch beginnt mit einem besseren Lebenslauf.",
+      "sub": "Pass deinen Lebenslauf in etwa einer Minute an jede Stelle an. Kostenlos während der Beta.",
+      "tailor": "Lebenslauf kostenlos anpassen",
+      "pricing": "Preise ansehen",
+      "jobMatch": "Job-Match",
+      "strong": "Stark",
+      "keywordsMatched": "Gefundene Keywords",
+      "job": "Northwind Labs · Frontend-Entwickler:in",
+      "example": "Beispiel"
+    },
+    "heroVisual": {
+      "caption": "Nur ein Beispiel: Nach dem Anpassen an eine Stellenanzeige steigt der ATS-Score des Lebenslaufs von {{from}} auf {{to}}, und die Keywords React, Scrum und CI/CD kommen dazu.",
+      "jobAd": "Stellenanzeige",
+      "bring": "Das bringst du mit",
+      "req1": "3+ Jahre Erfahrung mit <b>React</b>",
+      "req2": "Erfahrung in <b>Scrum</b>-Teams",
+      "req3": "<b>CI/CD</b>-Pipelines",
+      "req4": "Gutes Englisch, Deutsch von Vorteil",
+      "skills": "Kenntnisse"
+    },
+    "atsMock": {
+      "caption": "Nur ein Beispiel: Der ATS-Score steigt von {{from}} % auf {{to}} %, sobald die fehlenden Keywords ergänzt sind.",
+      "title": "ATS-Score",
+      "example": "Beispiel",
+      "ready": "Bereit zur Bewerbung",
+      "missing": "Keywords fehlen",
+      "group": "Keywords aus der Stellenanzeige"
+    },
+    "rewriteMock": {
+      "head": "Berufserfahrung · ein Stichpunkt",
+      "example": "Beispiel",
+      "before": "Vorher",
+      "beforeSr": "Vorher: ",
+      "afterSr": "Nachher: ",
+      "tag": "KI-Umformulierung",
+      "beforeText": "Zuständig für Website-Updates",
+      "afterText": "12 Landingpages mit React neu gestaltet und die Ladezeit um 40 % verkürzt"
+    },
+    "sample": {
+      "job": "Frontend-Entwickler (m/w/d)",
+      "file": "Lebenslauf_Frontend.pdf"
+    }
+  },
+  "ats": {
+    "tab": "Bewerbermanagementsystem (ATS)",
+    "example": "Beispiel",
+    "platforms": "Verbreitete ATS-Plattformen",
+    "platformsCaption": "Funktioniert mit Lebensläufen, die an verbreitete ATS-Plattformen gehen. Die Logos sind Marken ihrer Inhaber. Rezumo steht in keiner Verbindung zu ihnen.",
+    "caption": "Nur ein Beispiel: ein fiktiver Lebenslauf und ein Beispiel-Ergebnis, nicht dein Ergebnis.",
+    "filtered": "Vom ATS aussortiert",
+    "exampleCv": "Beispiel-Lebenslauf",
+    "submitted": "Eingereicht",
+    "passed": "Bestanden",
+    "failed": "Durchgefallen",
+    "matchTitle": "Qualifikations-Match",
+    "matchSub": "Im Abgleich mit der Stellenanzeige",
+    "parsedFields": "Erkannte Felder",
+    "skillsMatched": "Passende Hard Skills",
+    "missing": "Fehlende Anforderungen",
+    "problem": "Problem: ",
+    "fields": {
+      "name": "Name",
+      "contact": "Kontaktdaten",
+      "experience": "Berufserfahrung",
+      "skills": "Kenntnisse"
+    },
+    "values": {
+      "detected": "Erkannt",
+      "positions": "3 Stationen erkannt",
+      "bodyText": "Als Fließtext gelesen"
+    }
+  },
+  "title": {
+    "home": "Rezumo — Dein Arbeitsplatz für Bewerbungen",
+    "check": "Lebenslauf-Check — Rezumo",
+    "tailor": "Lebenslauf an eine Stelle anpassen — Rezumo",
+    "pricing": "Preise — Rezumo",
+    "templates": "ATS-freundliche Lebenslauf-Vorlagen — Rezumo",
+    "examples": "Lebenslauf-Beispiele — Rezumo",
+    "coverLetterExamples": "Anschreiben-Beispiele — Rezumo",
+    "tools": "Alle Tools — Rezumo",
+    "tool": "{{name}} — Rezumo",
+    "tailorGuide": "Lebenslauf an Stellenanzeige anpassen — Rezumo",
+    "atsGuide": "Lebenslauf ATS-Check kostenlos — Rezumo",
+    "vsChatgpt": "Rezumo vs. ChatGPT für deinen Lebenslauf — Rezumo",
+    "login": "Anmelden — Rezumo",
+    "signup": "Konto erstellen — Rezumo",
+    "resetPassword": "Passwort zurücksetzen — Rezumo",
+    "imprint": "Impressum — Rezumo",
+    "privacy": "Datenschutzerklärung — Rezumo",
+    "terms": "AGB — Rezumo",
+    "dashboard": "Dashboard — Rezumo",
+    "documents": "Meine Dokumente — Rezumo",
+    "builder": "Lebenslauf-Editor — Rezumo",
+    "builderNamed": "{{title}} — Lebenslauf-Editor — Rezumo",
+    "coverLetters": "Anschreiben — Rezumo",
+    "settings": "Einstellungen — Rezumo",
+    "admin": "Admin — Rezumo"
+  },
+  "seo": {
+    "home": "Rezumo ist ein KI-Lebenslauf-Editor für Jobsuchende in Deutschland. Pass deinen Lebenslauf an jede Stellenanzeige an, prüf ihn auf ATS-Tauglichkeit und exportier ein ATS-freundliches PDF. Kostenlos starten.",
+    "pricing": "Rezumo Preise: Starte kostenlos mit einem Lebenslauf, KI-Score und PDF-Download. Pro bietet unbegrenzte KI-Umformulierungen und Anpassungen an Stellen; Lifetime ist eine Einmalzahlung.",
+    "templates": "ATS-freundliche Lebenslauf-Vorlagen, auch im klassischen tabellarischen Format. Vorlage wählen, ausfüllen und ein PDF exportieren, das Bewerbermanagementsysteme lesen können.",
+    "examples": "Lebenslauf-Beispiele, die zeigen, wie ein klarer, ATS-freundlicher Lebenslauf aufgebaut ist – für Jobs in Deutschland und international.",
+    "tools": "Alle Rezumo-Tools für deine Bewerbung: Lebenslauf-Check, Keyword-Scanner, Anpassen an die Stellenanzeige und mehr.",
+    "tailorGuide": "Lebenslauf an die Stellenanzeige anpassen mit KI: Anzeige einfügen, Match-Score und fehlende Keywords sehen und jede Änderung einzeln annehmen oder ablehnen.",
+    "atsGuide": "Kostenloser ATS-Check für deinen Lebenslauf: So liest ein Bewerbermanagementsystem deinen Lebenslauf. Score und konkrete Verbesserungen vor der Bewerbung.",
+    "vsChatgpt": "Rezumo vs. ChatGPT für deinen Lebenslauf: ein sachlicher Vergleich – von ATS-Check und Anpassung bis zu Vorlagen, PDF-Export und Datenspeicherung.",
+    "werkstudent": "Lebenslauf für Werkstudentenjobs: Aufbau, was hineingehört und wie du ihn an die Stellenanzeige anpasst, mit ATS-freundlicher PDF-Vorlage.",
+    "imprint": "Impressum von Rezumo: Anbieter- und Kontaktangaben nach deutschem Recht.",
+    "privacy": "Datenschutzerklärung von Rezumo: welche Daten wir verarbeiten, warum, wo sie gespeichert werden und welche Rechte du nach der DSGVO hast.",
+    "terms": "Allgemeine Geschäftsbedingungen (AGB) von Rezumo."
+  },
+  "pricing": {
+    "eyebrow": "Preise",
+    "titleA": "Einfache Preise.",
+    "titleB": "Keine Überraschungen.",
+    "lede": "Starte kostenlos und upgrade, wenn du dich richtig ins Bewerben stürzt. Jederzeit kündbar.",
+    "plansLabel": "Tarife",
+    "compare": "Tarife vergleichen",
+    "faqTitle": "Häufige Fragen",
+    "ctaTitle": "Dein nächstes Vorstellungsgespräch beginnt mit einem besseren Lebenslauf",
+    "cta": "Lebenslauf kostenlos erstellen",
+    "billing": {
+      "label": "Abrechnungszeitraum",
+      "monthly": "Monatlich",
+      "yearly": "Jährlich",
+      "save": "{{n}} % sparen"
+    },
+    "card": {
+      "features": "Funktionen im Tarif {{name}}",
+      "freeNote": "Für immer kostenlos, ohne Kreditkarte",
+      "oneTime": "einmalig",
+      "onceNote": "Einmal zahlen, kein Abo",
+      "perMonth": "/Monat",
+      "billedYearly": "{{total}} pro Jahr, jährlich abgerechnet",
+      "billedMonthly": "Monatliche Abrechnung"
+    },
+    "table": {
+      "caption": "Funktionsvergleich aller Tarife",
+      "feature": "Funktion",
+      "included": "Enthalten",
+      "notIncluded": "Nicht enthalten"
+    },
+    "plans": {
+      "free": {
+        "name": "Free",
+        "tagline": "Zum Ausprobieren",
+        "features": {
+          "0": "1 Lebenslauf",
+          "1": "KI-Lebenslauf-Score",
+          "2": "3 KI-Umformulierungen von Stichpunkten",
+          "3": "Basis-Vorlagen",
+          "4": "PDF-Download"
+        },
+        "cta": "Jetzt starten"
+      },
+      "pro": {
+        "name": "Pro",
+        "tagline": "Für alle, die aktiv suchen",
+        "features": {
+          "0": "Unbegrenzt viele Lebensläufe",
+          "1": "Unbegrenzte KI-Umformulierungen & Kurzprofile",
+          "2": "ATS-Keyword-Scanner",
+          "3": "Lebenslauf an jede Stellenanzeige anpassen",
+          "4": "Anschreiben-Generator",
+          "5": "Alle Premium-Vorlagen",
+          "6": "Export als PDF & DOCX"
+        },
+        "highlight": "Am beliebtesten",
+        "cta": "Pro starten"
+      },
+      "lifetime": {
+        "name": "Lifetime",
+        "tagline": "Einmal zahlen, für immer nutzen",
+        "features": {
+          "0": "Alles aus Pro",
+          "1": "Alle zukünftigen Funktionen",
+          "2": "Bevorzugter Support"
+        },
+        "cta": "Lifetime-Zugang holen"
+      }
+    },
+    "rows": {
+      "cvs": "Lebensläufe",
+      "score": "KI-Lebenslauf-Score",
+      "rewrites": "KI-Umformulierungen von Stichpunkten",
+      "summaries": "KI-Kurzprofile",
+      "scanner": "ATS-Keyword-Scanner",
+      "tailor": "Lebenslauf an Stellenanzeige anpassen",
+      "coverLetter": "Anschreiben-Generator",
+      "templates": "Vorlagen",
+      "pdf": "PDF-Download",
+      "docx": "DOCX-Export",
+      "support": "Bevorzugter Support",
+      "billing": "Abrechnung"
+    },
+    "values": {
+      "unlimited": "Unbegrenzt",
+      "basic": "Basis",
+      "allPremium": "Alle Premium",
+      "free": "Kostenlos",
+      "monthlyOrYearly": "Monatlich oder jährlich",
+      "oneTime": "Einmalig"
+    },
+    "faq": {
+      "0": {
+        "question": "Kann ich Rezumo wirklich kostenlos nutzen?",
+        "answer": "Ja. Der Free-Tarif kostet nichts und braucht keine Kreditkarte. Er enthält einen Lebenslauf, einen KI-Score, drei KI-Umformulierungen von Stichpunkten, Basis-Vorlagen und den PDF-Download. Upgraden musst du nur, wenn du mehr brauchst."
+      },
+      "1": {
+        "question": "Kann ich jederzeit kündigen?",
+        "answer": "Ja. Pro wird monatlich oder jährlich abgerechnet und du kannst jederzeit kündigen. Pro bleibt bis zum Ende des bezahlten Zeitraums aktiv. Lifetime ist eine Einmalzahlung, da gibt es nichts zu kündigen."
+      },
+      "2": {
+        "question": "Sind meine Daten sicher?",
+        "answer": "Wir bauen Rezumo so, dass es die DSGVO einhält. Wenn du deinen Lebenslauf prüfst, wird er verschlüsselt an unseren Server geschickt, um den Text auszulesen, und für die Analyse an unseren KI-Anbieter (Anthropic). Ohne Konto wird dein Lebenslauf nie gespeichert: Dein Fortschritt bleibt in deinem Browser auf diesem Gerät. Speicherst du Lebensläufe in deinem Konto, liegen sie sicher in der EU – und du kannst sie oder dein ganzes Konto jederzeit in den Einstellungen löschen. Wir verkaufen deine Daten nie."
+      },
+      "3": {
+        "question": "Kommt mein Lebenslauf durch ATS-Systeme?",
+        "answer": "Garantieren kann das kein Tool, denn jedes Unternehmen richtet sein ATS anders ein. Rezumo hilft dir, die typischen Probleme zu vermeiden – etwa Layouts, die ein ATS nicht lesen kann, oder fehlende Keywords aus der Stellenanzeige. So hat dein Lebenslauf deutlich bessere Chancen."
+      },
+      "4": {
+        "question": "Was ist der Unterschied zwischen Pro und Lifetime?",
+        "answer": "Beide enthalten alle Pro-Funktionen. Pro ist ein Abo, das du jederzeit kündigen kannst. Lifetime ist eine Einmalzahlung und enthält zusätzlich alle zukünftigen Funktionen und bevorzugten Support."
+      },
+      "5": {
+        "question": "Gibt es Rabatte für Studierende?",
+        "answer": "Wir möchten Studierende gern unterstützen. Kontaktdaten für Rabattanfragen findest du hier bald."
+      }
+    }
+  },
+  "templatesPage": {
+    "eyebrow": "Lebenslauf-Vorlagen",
+    "title": "Die besten ATS-Vorlagen für deinen Lebenslauf",
+    "lede": "Jede Vorlage ist so gebaut, dass sie durch Bewerbermanagementsysteme kommt: eine Spalte mit echtem Text und Standard-Überschriften. Wähl einen Stil, mach ihn zu deinem und leg in wenigen Minuten los.",
+    "types": "Vorlagenarten",
+    "customizeAll": "Alle Vorschauen anpassen",
+    "customize": "Anpassen",
+    "accent": "Akzentfarbe",
+    "font": "Schrift",
+    "dividers": "Trennlinien",
+    "indent": "Einzug",
+    "previous": "Vorherige Variante von {{name}}",
+    "next": "Nächste Variante von {{name}}",
+    "creatingPdf": "PDF wird erstellt…",
+    "downloadPdf": "PDF herunterladen",
+    "pdfError": "Das PDF konnte nicht erstellt werden. Bitte versuch es noch mal.",
+    "whatYouGet": "Das bekommst du",
+    "faqTitle": "Fragen zu ATS-Lebenslauf-Vorlagen",
+    "colors": {
+      "indigo": "Indigo",
+      "navy": "Marineblau",
+      "teal": "Petrol",
+      "red": "Rot",
+      "amber": "Bernstein",
+      "charcoal": "Anthrazit"
+    },
+    "fonts": {
+      "sans": "Moderne Sans",
+      "serif": "Klassische Serif",
+      "arial": "Arial"
+    },
+    "sections": {
+      "classic": {
+        "pill": "Unsere Empfehlung",
+        "headline": "Klassische Lebenslauf-Vorlage",
+        "text": "Der typische deutsche Lebenslauf in einer Calibri-kompatiblen Schrift: schwarzer Text, fette Überschriften über einer dünnen Linie, Daten rechtsbündig und kleine Icons in der Kontaktzeile. Übersichtlich für Recruiter:innen und jedes Bewerbermanagementsystem.",
+        "variants": {
+          "standard": {
+            "name": "Klassisch",
+            "description": "Festes Schwarz-Weiß-Design; Farb- und Schriftoptionen ändern es nicht."
+          }
+        }
+      },
+      "simple": {
+        "pill": "Beliebt bei Recruiter:innen",
+        "headline": "Schlichte Lebenslauf-Vorlagen",
+        "text": "Klassische einspaltige Layouts, die Recruiter:innen in Sekunden erfassen. Die sichere Wahl für jede Branche und jedes Bewerbermanagementsystem.",
+        "variants": {
+          "classic": {
+            "name": "Klassisch",
+            "description": "Klare Überschriften über einer dünnen Linie: der zeitlose Standard."
+          },
+          "centered": {
+            "name": "Zentriert",
+            "description": "Name und Kontaktdaten zentriert – für einen förmlichen ersten Eindruck."
+          },
+          "minimal": {
+            "name": "Minimal",
+            "description": "Keine Linien, mehr Luft – nichts lenkt von deinen Inhalten ab."
+          }
+        }
+      },
+      "modern": {
+        "pill": "Für Tech & Start-ups",
+        "headline": "Moderne Lebenslauf-Vorlagen",
+        "text": "Überschriften in Akzentfarbe und klar getrennte Abschnitte, damit man deinen Lebenslauf schnell überfliegen kann. Gemacht für Jobs in Tech, Produkt und Start-ups.",
+        "variants": {
+          "accent": {
+            "name": "Akzentlinie",
+            "description": "Farbige Überschriften über einer passenden Linie."
+          },
+          "tinted": {
+            "name": "Getönte Überschriften",
+            "description": "Überschriften auf einem zarten Ton deiner Akzentfarbe."
+          },
+          "bold": {
+            "name": "Starker Kopfbereich",
+            "description": "Ein größerer Name mit kräftiger Akzentlinie unter dem Kopfbereich."
+          }
+        }
+      },
+      "compact": {
+        "pill": "Viel Inhalt, wenig Platz",
+        "headline": "Kompakte Lebenslauf-Vorlagen",
+        "text": "Enge Ränder und Abstände bringen mehr Berufserfahrung auf eine Seite, ohne gedrängt zu wirken. Ideal bei langer Laufbahn und vielen Projekten.",
+        "variants": {
+          "dense": {
+            "name": "Dicht",
+            "description": "Am meisten Inhalt pro Seite, mit dünnen Trennlinien."
+          },
+          "boxed": {
+            "name": "Hinterlegte Überschriften",
+            "description": "Überschriften auf einem hellen Band, zum schnellen Überfliegen."
+          }
+        }
+      },
+      "creative": {
+        "pill": "Für Design & Marketing",
+        "headline": "Kreative Lebenslauf-Vorlagen",
+        "text": "Ein kräftiger Farbbalken mit deinem Namen – darunter bleibt alles eine Spalte echter Text, den Bewerbermanagementsysteme lesen können.",
+        "variants": {
+          "bar": {
+            "name": "Farbbalken",
+            "description": "Dein Name in einem Balken über die ganze Breite in deiner Akzentfarbe."
+          },
+          "deep": {
+            "name": "Dunkler Balken",
+            "description": "Ein dunklerer Balken für einen selbstbewussten, hochwertigen Look."
+          },
+          "strip": {
+            "name": "Schmaler Streifen",
+            "description": "Ein schmaler Farbstreifen, darunter dein Name in deiner Akzentfarbe."
+          }
+        }
+      }
+    },
+    "features": {
+      "ats": {
+        "title": "ATS-freundliche Formate",
+        "text": "Eine Spalte echter Text mit Standard-Überschriften – so wird jede Zeile gelesen."
+      },
+      "pdf": {
+        "title": "PDF-Download",
+        "text": "Lade ein sauberes, textbasiertes PDF herunter, das überall gleich aussieht."
+      },
+      "ai": {
+        "title": "Stichpunkte von der KI",
+        "text": "Mach aus vagen Aufgaben mit einem Klick ergebnisorientierte Stichpunkte."
+      }
+    },
+    "faq": {
+      "0": {
+        "q": "Was macht eine Lebenslauf-Vorlage ATS-freundlich?",
+        "a": "Bewerbermanagementsysteme lesen deinen Lebenslauf als reinen Text. ATS-freundliche Vorlagen haben eine Spalte, echten (markierbaren) Text, Standard-Überschriften wie „Berufserfahrung“ und „Ausbildung“ und keine Tabellen, Textfelder oder Bilder für Inhalte. Alle unsere Vorlagen halten sich an diese Regeln."
+      },
+      "1": {
+        "q": "Schaden Farben und Schriften meinem ATS-Score?",
+        "a": "Nein. Ein ATS ignoriert Farben und liest gängige Schriften problemlos. Entscheidend ist die Struktur: Text, den das System in der richtigen Reihenfolge auslesen kann. Farbbalken und farbige Überschriften sind kein Problem, solange der Inhalt echter Text bleibt."
+      },
+      "2": {
+        "q": "Sollte mein Lebenslauf eine oder zwei Seiten lang sein?",
+        "a": "Für Studierende und bis etwa fünf Jahre Berufserfahrung ist eine Seite ideal. Mit mehr Erfahrung sind zwei Seiten völlig okay. Die kompakte Vorlage hilft dir, mehr auf eine Seite zu bringen, ohne dass es schwer lesbar wird."
+      },
+      "3": {
+        "q": "Kann ich die Vorlage später wechseln?",
+        "a": "Ja. Deine Inhalte werden getrennt vom Design gespeichert, du kannst die Vorlage also im Lebenslauf-Check jederzeit wechseln, bevor du dein PDF herunterlädst."
+      }
+    }
+  },
+  "examples": {
+    "eyebrow": "Beispiele",
+    "title": "Lebenslauf-Beispiele, die zu Vorstellungsgesprächen führen",
+    "lede": "Drei starke Lebensläufe für Jobs in Deutschland, jeder in einer unserer Vorlagen. Die Personen sind erfunden – die Struktur ist genau das, worauf Recruiter:innen und Bewerbermanagementsysteme achten.",
+    "template": "Vorlage {{name}}",
+    "why": "Warum er funktioniert",
+    "use": "Dieses Beispiel verwenden",
+    "items": {
+      "frontend-developer": {
+        "role": "Frontend-Entwickler:in",
+        "city": "Berlin",
+        "why": {
+          "0": "Jeder Stichpunkt beginnt mit einem Verb und endet mit einem Ergebnis, oft mit einer Zahl.",
+          "1": "Die Kenntnisse decken sich mit den Begriffen typischer Berliner Frontend-Stellenanzeigen (React, TypeScript, Testing).",
+          "2": "Links zu GitHub und einem Portfolio zeigen Recruiter:innen echte Arbeit."
+        }
+      },
+      "data-analyst": {
+        "role": "Data Analyst",
+        "city": "München",
+        "why": {
+          "0": "Das Kurzprofil sagt in einem Satz, was die Person macht und für wen.",
+          "1": "Die Ergebnisse sind messbar: eingesparte Stunden, höhere Genauigkeit, schnellere Reports.",
+          "2": "Ein schlichtes, klassisches Layout lässt Tools und Zahlen hervorstechen."
+        }
+      },
+      "it-working-student": {
+        "role": "Werkstudent:in IT",
+        "city": "Stuttgart",
+        "why": {
+          "0": "Wenig Berufserfahrung – deshalb bekommen Projekte und Studium richtig Platz.",
+          "1": "Die Verfügbarkeit (20 Stunden pro Woche) beantwortet die erste Frage, die Recruiter:innen stellen.",
+          "2": "Das kompakte Layout bringt Studium, Jobs und Projekte auf eine Seite."
+        }
+      }
+    }
+  },
+  "toolsPage": {
+    "title": "Alle Tools",
+    "lede": "Alles, was Rezumo für deinen Lebenslauf und deine Jobsuche bietet."
+  },
+  "comingSoon": {
+    "badge": "Demnächst",
+    "title": "Dieses Tool",
+    "heading": "{{name}} kommt bald",
+    "text": "Wir arbeiten noch an diesem Tool. Bis dahin kannst du deinen Lebenslauf mit dem Lebenslauf-Check prüfen und verbessern.",
+    "check": "Lebenslauf prüfen",
+    "allTools": "Alle Tools ansehen",
+    "coverLetterExamples": {
+      "title": "Anschreiben-Beispiele",
+      "description": "Anschreiben, die überzeugen"
+    }
+  },
+  "legal": {
+    "imprint": "Impressum",
+    "privacy": "Datenschutzerklärung",
+    "terms": "Allgemeine Geschäftsbedingungen (AGB)",
+    "eyebrow": "Rechtliches",
+    "hero": "AGB & Datenschutz",
+    "pagesLabel": "Rechtliche Seiten",
+    "contents": "Inhalt",
+    "onThisPage": "Auf dieser Seite",
+    "verdict": "Ausbaufähig",
+    "ctaText": "Erstell in wenigen Minuten einen Lebenslauf, der zu deinem Traumjob passt",
+    "cta": "Kostenlos testen",
+    "note": "Bei Abweichungen gilt die deutsche Fassung.",
+    "error": "Der Text konnte nicht geladen werden. Bitte lade die Seite neu.",
+    "pages": {
+      "terms": {
+        "label": "Nutzungsbedingungen",
+        "short": "AGB"
+      },
+      "privacy": {
+        "label": "Datenschutzerklärung",
+        "short": "Datenschutz"
+      },
+      "imprint": {
+        "label": "Impressum",
+        "short": "Impressum"
+      }
+    }
+  },
+  "auth": {
+    "email": "Deine E-Mail-Adresse",
+    "emailShort": "E-Mail",
+    "password": "Dein Passwort",
+    "showPassword": "Passwort anzeigen",
+    "hidePassword": "Passwort verbergen",
+    "or": "ODER",
+    "google": "Weiter mit Google",
+    "googleBusy": "Weiterleitung zu Google…",
+    "minChars": "Mindestens {{n}} Zeichen",
+    "minCharsDot": "Mindestens {{n}} Zeichen.",
+    "login": {
+      "title": "Willkommen zurück",
+      "subtitle": "Deine gespeicherten Lebensläufe und Scores warten schon.",
+      "returnNote": "Melde dich an, um deinen Lebenslauf bewerten zu lassen",
+      "forgot": "Passwort vergessen?",
+      "busy": "Anmeldung läuft…",
+      "submit": "Anmelden",
+      "newHere": "Neu hier?",
+      "create": "Kostenloses Konto erstellen"
+    },
+    "signup": {
+      "title": "Erstell dein Rezumo-Konto",
+      "subtitle": "Für immer kostenlos. Keine Kreditkarte nötig.",
+      "returnNote": "Erstell ein kostenloses Konto, um deinen Lebenslauf bewerten zu lassen",
+      "confirmSent": "Schau in dein Postfach: Wir haben einen Bestätigungslink an {{email}} geschickt. Öffne ihn auf diesem Gerät, um die Registrierung abzuschließen.",
+      "busy": "Konto wird erstellt…",
+      "submit": "Kostenloses Konto erstellen",
+      "agreeA": "Mit der Registrierung akzeptierst du unsere",
+      "terms": "AGB",
+      "and": "und",
+      "privacy": "Datenschutzerklärung",
+      "haveAccount": "Du hast schon ein Konto?",
+      "login": "Anmelden"
+    },
+    "reset": {
+      "newTitle": "Neues Passwort wählen",
+      "newLede": "Leg ein neues Passwort für {{email}} fest.",
+      "newPassword": "Neues Passwort",
+      "saving": "Wird gespeichert…",
+      "save": "Neues Passwort speichern",
+      "title": "Passwort zurücksetzen",
+      "lede": "Gib die E-Mail-Adresse deines Kontos ein und wir schicken dir einen Link, mit dem du ein neues Passwort festlegen kannst.",
+      "sent": "Falls ein Konto für {{email}} existiert, ist ein Link zum Zurücksetzen unterwegs. Schau in dein Postfach.",
+      "sending": "Wird gesendet…",
+      "send": "Link zum Zurücksetzen senden",
+      "back": "Zurück zur Anmeldung"
+    },
+    "errors": {
+      "missing": "Gib deine E-Mail-Adresse und dein Passwort ein.",
+      "loginFailed": "Die Anmeldung hat nicht geklappt. Bitte versuch es noch mal.",
+      "googleLoginFailed": "Die Anmeldung mit Google hat nicht geklappt. Bitte versuch es noch mal.",
+      "invalidEmail": "Gib eine gültige E-Mail-Adresse ein.",
+      "shortPassword": "Dein Passwort muss mindestens {{n}} Zeichen lang sein.",
+      "signupFailed": "Die Registrierung hat nicht geklappt. Bitte versuch es noch mal.",
+      "googleSignupFailed": "Die Registrierung mit Google hat nicht geklappt. Bitte versuch es noch mal.",
+      "sendFailed": "Wir konnten den Link nicht senden. Bitte versuch es noch mal.",
+      "saveFailed": "Dein neues Passwort konnte nicht gespeichert werden. Bitte versuch es noch mal.",
+      "network": "Der Anmeldedienst ist gerade nicht erreichbar. Versuch es noch mal.",
+      "invalidCredentials": "E-Mail-Adresse oder Passwort ist falsch.",
+      "alreadyRegistered": "Mit dieser E-Mail-Adresse gibt es schon ein Konto. Melde dich stattdessen an.",
+      "notConfirmed": "Bitte bestätige zuerst deine E-Mail-Adresse: Öffne den Link, den wir dir geschickt haben."
+    },
+    "preview": {
+      "nav": {
+        "dashboard": "Dashboard",
+        "check": "Lebenslauf-Check",
+        "fixes": "KI-Verbesserungen",
+        "tailor": "An Stelle anpassen"
+      },
+      "myCvs": "Meine Lebensläufe",
+      "sub": "4 Lebensläufe · zuletzt heute bearbeitet",
+      "newCv": "Neuen Lebenslauf erstellen",
+      "cvs": {
+        "frontend": "Frontend-Entwickler:in",
+        "werkstudent": "Werkstudent IT",
+        "data": "Data Analyst",
+        "internship": "Praktikum 2025"
+      },
+      "edited": {
+        "today": "Heute",
+        "twoDays": "Vor 2 Tagen",
+        "lastWeek": "Letzte Woche",
+        "threeWeeks": "Vor 3 Wochen"
+      },
+      "keywords": "KI-Keyword-Abgleich",
+      "score": "Score"
+    }
+  },
+  "errors": {
+    "offline": "Der Server ist gerade nicht erreichbar. Prüf deine Verbindung und versuch es noch mal.",
+    "fileTooLarge": "Deine Datei darf höchstens 5 MB groß sein.",
+    "unreadable": "Wir konnten diese Datei nicht lesen. Probier eine andere oder füg den Text deines Lebenslaufs ein.",
+    "pdfFailed": "Das PDF konnte nicht erstellt werden. Bitte versuch es noch mal.",
+    "tailorFailed": "Das Anpassen hat nicht geklappt. Bitte versuch es noch mal.",
+    "scoreFailed": "Die Bewertung hat nicht geklappt. Bitte versuch es noch mal.",
+    "templateNotSaved": "Deine Vorlagenwahl konnte nicht gespeichert werden.",
+    "saveFailed": "Speichern hat nicht geklappt. Bitte versuch es noch mal.",
+    "notPdfOrWord": "„{{name}}“ ist keine PDF- oder Word-Datei (.docx).",
+    "over5mb": "„{{name}}“ ist größer als 5 MB."
+  },
+  "scoreLabels": {
+    "Needs improvement": "Ausbaufähig",
+    "Good": "Gut",
+    "Excellent": "Sehr gut"
+  },
+  "time": {
+    "justNow": "gerade eben"
+  },
+  "dashboard": {
+    "welcome": "Willkommen zurück 👋",
+    "welcomeName": "Willkommen zurück, {{name}} 👋",
+    "tailorTitle": "Du bewirbst dich gerade?",
+    "tailorText": "Füg die Stellenanzeige ein und bekomm einen angepassten Lebenslauf – mit Match-Score und jeder Änderung zum Prüfen.",
+    "tailorGo": "Lebenslauf anpassen",
+    "checkTitle": "Lebenslauf-Check",
+    "checkText": "Dein ATS-Score in Sekunden",
+    "newTitle": "Neuen Lebenslauf erstellen",
+    "newText": "Von Grund auf neu erstellen oder einen hochladen",
+    "yourCvs": "Deine Lebensläufe",
+    "newCv": "+ Neuer Lebenslauf",
+    "sortBy": "Sortieren nach",
+    "sort": {
+      "edited": "Zuletzt bearbeitet",
+      "created": "Erstellt",
+      "score": "Score"
+    },
+    "view": "Ansicht",
+    "grid": "Rasteransicht",
+    "list": "Listenansicht",
+    "uploadText": "Klick, um einen Lebenslauf hochzuladen, oder zieh eine Datei hierher",
+    "uploadHint": "PDF oder Word (.docx), bis 5 MB",
+    "loading": "Deine Lebensläufe werden geladen…",
+    "first": "Lade deinen ersten Lebenslauf hoch und bekomm deinen Score",
+    "open": "{{title}} öffnen",
+    "noText": "Noch kein Text",
+    "edited": "bearbeitet {{ago}}",
+    "lastScore": "Letzter Score {{score}}",
+    "notScored": "Noch nicht bewertet",
+    "cols": {
+      "name": "Name",
+      "score": "Score",
+      "edited": "Zuletzt bearbeitet",
+      "created": "Erstellt",
+      "actions": "Aktionen"
+    },
+    "actionsFor": "Aktionen für {{title}}",
+    "menu": {
+      "open": "Öffnen",
+      "rename": "Umbenennen",
+      "duplicate": "Duplizieren",
+      "history": "Score-Verlauf",
+      "delete": "Löschen"
+    },
+    "renameTitle": "Lebenslauf umbenennen",
+    "newName": "Neuer Name",
+    "deleteTitle": "„{{title}}“ löschen?",
+    "deleteText": "Damit löschst du den Lebenslauf und seinen Score-Verlauf. Das lässt sich nicht rückgängig machen.",
+    "deleting": "Wird gelöscht…",
+    "historyTitle": "Score-Verlauf",
+    "historyLoading": "Verlauf wird geladen…",
+    "historyEmpty": "Noch keine Scores gespeichert. Öffne den Lebenslauf und lass ihn bewerten.",
+    "historyList": "Score-Verlauf, neueste zuerst",
+    "errors": {
+      "load": "Deine Lebensläufe konnten nicht geladen werden. Bitte lade die Seite neu.",
+      "duplicate": "Dieser Lebenslauf konnte nicht dupliziert werden.",
+      "rename": "Dieser Lebenslauf konnte nicht umbenannt werden.",
+      "delete": "Dieser Lebenslauf konnte nicht gelöscht werden.",
+      "history": "Der Score-Verlauf konnte nicht geladen werden."
+    },
+    "line": {
+      "fallback": "Lass uns deinen Lebenslauf fit für deinen nächsten Job machen.",
+      "roles": "Lass uns deinen Lebenslauf fit für Jobs in {{roles}}{{where}} machen.",
+      "anyRoles": "Lass uns deinen Lebenslauf fit für deine nächsten Jobs{{where}} machen.",
+      "more": "{{list}} und mehr",
+      "and": "und",
+      "or": "oder",
+      "in": " in {{places}}",
+      "inOrRemote": " in {{places}} oder remote",
+      "remote": " im Homeoffice",
+      "cv_quality": "Lass uns herausfinden, wie gut dein Lebenslauf wirklich ist.",
+      "ats": "Lass uns deinen Lebenslauf durch die ATS-Filter bringen.",
+      "tailor": "Lass uns deinen Lebenslauf an deinen Wunschjob anpassen.",
+      "job_search": "Lass uns deinen Lebenslauf fit für deine Jobsuche machen."
+    }
+  },
+  "documents": {
+    "title": "Meine Dokumente",
+    "search": "Dokumente durchsuchen",
+    "sortName": "Name",
+    "cvs": "Lebensläufe",
+    "newCv": "Neuer Lebenslauf",
+    "newCvText": "Mit einem leeren Lebenslauf starten",
+    "tailoredFor": "Angepasst für {{name}}",
+    "aJob": "eine Stelle",
+    "match": "{{score}} % Match",
+    "downloadPdf": "PDF herunterladen",
+    "noMatch": "Keine Lebensläufe passen zu „{{query}}“.",
+    "coverLetters": "Anschreiben",
+    "noLetters": "Noch keine Anschreiben"
+  },
+  "check": {
+    "badge": "Lebenslauf-Check",
+    "reportTitle": "Dein Lebenslauf-Report",
+    "rescoring": "Wird neu bewertet…",
+    "rescore": "Neu bewerten",
+    "creatingPdf": "PDF wird erstellt…",
+    "downloadPdf": "PDF herunterladen",
+    "downloadPdfNamed": "PDF herunterladen ({{name}})",
+    "saving": "Wird gespeichert…",
+    "saveChanges": "Änderungen speichern",
+    "opening": "Wird geöffnet…",
+    "editInBuilder": "Im Lebenslauf-Editor bearbeiten",
+    "tailorToJob": "An eine Stelle anpassen ✨",
+    "startOver": "Neu starten",
+    "savingAccount": "Wird in deinem Konto gespeichert…",
+    "savedAccount": "In deinem Konto gespeichert. Neue Scores landen in seinem Verlauf.",
+    "goDashboard": "Zum Dashboard",
+    "stale": "Du hast deinen Lebenslauf geändert. Bewerte ihn neu, um deinen neuen Score zu sehen.",
+    "fixIssues": "Das solltest du verbessern",
+    "noIssues": "Keine Probleme gefunden. Starke Arbeit!",
+    "cvText": "Text deines Lebenslaufs",
+    "cvTextHint": "Hier kannst du alles bearbeiten. Übernommene Verbesserungen landen in diesem Text, und daraus entsteht das PDF.",
+    "chars": "{{n}} / 30.000 Zeichen",
+    "designTitle": "Vorlage und Vorschau",
+    "designHint": "Wähl eine Vorlage für dein PDF. Jede Vorlage ist ATS-freundlich: eine Spalte echter Text mit Standard-Überschriften.",
+    "title": "Wie stark ist dein Lebenslauf?",
+    "lede": "Hol dir deinen ATS-Score und sieh genau, was du verbessern kannst – in unter einer Minute.",
+    "youAsked": "Deine Frage: „{{text}}“",
+    "hint": {
+      "tailor": "Um deinen Lebenslauf an eine Stelle anzupassen, nutz unten „An die Stelle anpassen“.",
+      "fix": "Du hast noch keinen gespeicherten Lebenslauf. Lad einen hoch und wir zeigen dir, was du verbessern kannst.",
+      "score": "Lad deinen Lebenslauf hoch und hol dir deinen ATS-Score.",
+      "default": "Fang mit deinem Score an: Lad deinen Lebenslauf hoch und wir zeigen dir genau, was du verbessern kannst."
+    },
+    "removeFile": "Datei entfernen",
+    "drop": "Zieh deinen Lebenslauf hierher",
+    "dropSub": "oder klick zum Hochladen · PDF oder Word, bis 5 MB",
+    "usePaste": "oder füg stattdessen Text ein",
+    "yourCv": "Dein Lebenslauf",
+    "pastePlaceholder": "Füg den kompletten Text deines Lebenslaufs ein",
+    "pasteMore": "Füg mindestens ein paar Zeilen deines Lebenslaufs ein.",
+    "useFile": "oder lad stattdessen eine Datei hoch",
+    "tailorLink": "Du bewirbst dich auf eine bestimmte Stelle? An die Stelle anpassen →",
+    "tryAgain": "Noch mal versuchen",
+    "scoreMyCv": "Lebenslauf bewerten ✨",
+    "privacy": "Sicher in der EU gespeichert · jederzeit in den Einstellungen löschbar",
+    "benefits": "Das bekommst du",
+    "benefit": {
+      "score": "ATS-Score",
+      "keywords": "Fehlende Keywords",
+      "fixes": "KI-Verbesserungen"
+    },
+    "savedTitle": "Oder prüf einen gespeicherten Lebenslauf",
+    "templateNote": "Vorlage: <strong>{{name}}</strong>. Du kannst sie nach der Bewertung ändern.",
+    "seeTemplates": "Alle Vorlagen ansehen",
+    "working": "Das dauert meist 20–40 Sekunden. Lass diesen Tab offen.",
+    "steps": {
+      "reading": "Dein Lebenslauf wird gelesen…",
+      "ats": "ATS-Kompatibilität wird geprüft…",
+      "wins": "Wir suchen schnelle Verbesserungen…",
+      "writing": "Deine Vorschläge werden geschrieben…"
+    },
+    "errors": {
+      "open": "Wir konnten diesen Lebenslauf nicht öffnen. Bitte versuch es noch mal.",
+      "fix": "Die KI-Verbesserung hat nicht geklappt. Bitte versuch es noch mal.",
+      "changed": "Dieser Text hat sich in deinem Lebenslauf geändert. Kopier den Vorschlag und füg ihn selbst ein.",
+      "copy": "Kopieren hat nicht geklappt. Markier den Text und kopier ihn selbst."
+    },
+    "report": {
+      "title": "Dein Lebenslauf-Score",
+      "overall": "Gesamtscore {{n}} von 100: ",
+      "since": "{{d}} seit deinem letzten Score",
+      "same": "Genauso wie dein letzter Score",
+      "categories": "Scores nach Kategorie",
+      "outOf": ": {{n}} von 100",
+      "jobMatch": "Passung zur Stelle",
+      "matched": "Gefundene Keywords",
+      "missing": "Fehlende Keywords",
+      "found": "Das hat das ATS erkannt",
+      "detected": "Erkannt",
+      "notFound": "Nicht gefunden",
+      "cat": {
+        "content": "Inhalt",
+        "format": "Format",
+        "optimization": "Optimierung",
+        "bestPractices": "Best Practices",
+        "applicationReady": "Bewerbungsreife"
+      },
+      "field": {
+        "name": "Name",
+        "contact": "Kontaktdaten",
+        "experience": "Berufserfahrung",
+        "education": "Ausbildung",
+        "skills": "Kenntnisse"
+      }
+    },
+    "issue": {
+      "severity": {
+        "high": "hoch",
+        "medium": "mittel",
+        "low": "niedrig"
+      },
+      "priority": " Priorität",
+      "fixed": "Erledigt",
+      "skipped": "Übersprungen",
+      "writing": "Verbesserung wird geschrieben…",
+      "fixAi": "Mit KI verbessern",
+      "suggestion": "KI-Vorschlag",
+      "current": "Aktuell",
+      "suggested": "Vorschlag",
+      "brackets": "Ersetz die Teile in [eckigen Klammern] durch deine echten Zahlen, bevor du deinen Lebenslauf verschickst.",
+      "accept": "Übernehmen",
+      "copied": "Kopiert",
+      "copy": "Vorschlag kopieren",
+      "reject": "Ablehnen",
+      "noMatch": "Wir konnten das nicht genau dem Text in deinem Lebenslauf zuordnen – kopier es also selbst hinein."
+    },
+    "tailor": {
+      "empty": "Dein Lebenslauf passt schon gut zu dieser Stelle – wir haben keine Zeilen gefunden, die sich umzuschreiben lohnen.",
+      "applied": "Übernommen",
+      "rejected": "Abgelehnt",
+      "missing": "Diese Zeile hat sich in deinem Lebenslauf geändert, deshalb wurde sie nicht übernommen.",
+      "notes": "Prüf das selbst"
+    }
+  },
+  "tailor": {
+    "progress": "Fortschritt",
+    "steps": {
+      "job": "Stellenanzeige",
+      "review": "Prüfen",
+      "done": "Fertig"
+    },
+    "working": "Dein Lebenslauf wird angepasst…",
+    "work": {
+      "reading": "Stellenanzeige wird gelesen",
+      "matching": "Deine Kenntnisse werden abgeglichen",
+      "rewriting": "Dein Lebenslauf wird umgeschrieben"
+    },
+    "stateDone": "(erledigt)",
+    "stateCurrent": "(läuft)",
+    "workingNote": "Dauert etwa eine Minute. Wir formulieren nur um, ordnen neu und heben hervor, was wirklich in deinem Lebenslauf steht.",
+    "title": "Pass deinen Lebenslauf an eine Stelle an",
+    "lede": "Füg eine Stellenanzeige ein. Wir passen deinen Lebenslauf in etwa einer Minute daran an.",
+    "jobAd": "Stellenanzeige",
+    "howAdd": "So fügst du die Stellenanzeige hinzu",
+    "pasteText": "Text einfügen",
+    "pasteLink": "Link einfügen",
+    "linkLabel": "Link zur Stellenanzeige",
+    "linkPlaceholder": "https://firma.de/jobs/frontend-entwickler",
+    "reading": "Wird gelesen…",
+    "loadAd": "Anzeige laden",
+    "linkHint": "Klappt mit den meisten Jobbörsen und Karriereseiten. Blockiert uns eine Seite, füg stattdessen den Text ein.",
+    "textLabel": "Text der Stellenanzeige",
+    "textPlaceholder": "Füg hier die ganze Stellenanzeige ein: Jobtitel, Unternehmen, Aufgaben und Anforderungen.\n\nJe mehr du einfügst, desto besser können wir deinen Lebenslauf anpassen.",
+    "detectedLabel": "Aus der Anzeige erkannt",
+    "detected": "Erkannt",
+    "company": "Unternehmen",
+    "jobTitle": "Jobtitel",
+    "editChip": "{{label}}: {{value}}. Bearbeiten",
+    "using": "Lebenslauf:",
+    "noCv": "Noch kein Lebenslauf.",
+    "choose": "Lebenslauf wählen",
+    "uploaded": "Vom Gerät hochgeladen",
+    "edited": "bearbeitet {{ago}}",
+    "tailoredFor": " · angepasst für {{name}}",
+    "aJob": "eine Stelle",
+    "uploadNew": "Neuen hochladen",
+    "go": "Lebenslauf anpassen ✨",
+    "usedAll": "Du hast diesen Monat alle KI-Nutzungen aufgebraucht.",
+    "upgrade": "Upgrade für unbegrenztes Anpassen",
+    "unchanged": "Dein ursprünglicher Lebenslauf bleibt unverändert.",
+    "usesLeft": " · Kostet 1 KI-Nutzung, noch {{n}} diesen Monat",
+    "blocked": {
+      "paste": "Füg eine Stellenanzeige ein, um weiterzumachen",
+      "more": "Füg etwas mehr von der Stellenanzeige ein, um weiterzumachen",
+      "cv": "Wähl einen Lebenslauf oder lad einen hoch, um weiterzumachen"
+    },
+    "reviewTitle": "Prüf deinen angepassten Lebenslauf",
+    "jobMatch": "Passung zur Stelle",
+    "matchBefore": "Passung vorher: {{n}} %",
+    "matchAfter": "Passung nachher: {{n}} %",
+    "before": "Vorher",
+    "after": "Nachher",
+    "added": "+{{n}} Keywords ergänzt",
+    "addedOne": "+1 Keyword ergänzt",
+    "acceptToAdd": "Übernimm Änderungen, um Keywords aus der Anzeige zu ergänzen",
+    "keywordsAdded": "Ergänzte Keywords",
+    "stillMissing": "Fehlt noch",
+    "onlyIfTrue": "· nur ergänzen, wenn es stimmt",
+    "keywordsMissing": "Noch fehlende Keywords",
+    "changes": "Änderungen",
+    "acceptedOf": "{{a}} von {{n}} übernommen",
+    "acceptAll": "Alle übernehmen",
+    "beforeSr": "Vorher: ",
+    "afterSr": "Nachher: ",
+    "conflict": "Diese Zeile wurde schon durch eine andere übernommene Änderung geändert.",
+    "accepted": "Übernommen ✓",
+    "accept": "Übernehmen",
+    "rejected": "Abgelehnt",
+    "reject": "Ablehnen",
+    "noChanges": "Keine Änderungen nötig. Dein Lebenslauf passt schon gut zu dieser Stelle.",
+    "notes": "Hinweise",
+    "preview": "Live-Vorschau des angepassten Lebenslaufs",
+    "back": "← Zurück",
+    "savesAs": "Wird gespeichert als",
+    "saving": "Wird gespeichert…",
+    "saveNew": "Als neuen Lebenslauf speichern",
+    "readyTitle": "Dein angepasster Lebenslauf ist fertig",
+    "savedIn": "In „Meine Dokumente“ gespeichert · geschätzte Passung {{n}} %",
+    "preparing": "Wird vorbereitet…",
+    "download": "PDF herunterladen",
+    "openBuilder": "Im Editor öffnen",
+    "another": "Für eine andere Stelle anpassen",
+    "groups": {
+      "title": "Zieltitel",
+      "summary": "Kurzprofil",
+      "bullets": "Stichpunkte",
+      "skills": "Reihenfolge der Kenntnisse"
+    },
+    "titleNamed": "Lebenslauf – {{name}}",
+    "titleDefault": "Lebenslauf – angepasst",
+    "loadedLink": "Vom Link geladen. Prüf, ob der Text die Stellenanzeige ist.",
+    "errors": {
+      "link": "Wir konnten die Stellenanzeige über diesen Link nicht lesen. Kopier den Text der Anzeige und füg ihn stattdessen ein.",
+      "save": "Dein Lebenslauf konnte nicht gespeichert werden. Bitte versuch es noch mal."
+    }
+  },
+  "builder": {
+    "label": "Lebenslauf-Editor",
+    "back": "Zurück zum Dashboard",
+    "cvTitle": "Titel des Lebenslaufs",
+    "untitled": "Lebenslauf ohne Titel",
+    "exporting": "Wird exportiert…",
+    "exportPdf": "Als PDF exportieren",
+    "menu": "Menü",
+    "rename": "Umbenennen",
+    "duplicate": "Duplizieren",
+    "delete": "Löschen",
+    "tools": "Editor-Werkzeuge",
+    "tabs": {
+      "content": "Inhalt",
+      "design": "Design",
+      "analyze": "Analyse",
+      "match": "Stellen-Abgleich",
+      "cover": "Anschreiben"
+    },
+    "openIssues": "{{n}} offene Punkte",
+    "noJob": "Noch keine Stellenbeschreibung",
+    "soon": "Bald",
+    "loading": "Dein Lebenslauf wird geladen…",
+    "preview": "Live-Vorschau",
+    "zoom": "Zoom der Vorschau",
+    "zoomOut": "Verkleinern",
+    "zoomIn": "Vergrößern",
+    "fitWidth": "An Breite anpassen",
+    "pages": "Dein Lebenslauf hat {{n}} Seiten",
+    "cutHint": "Die Abstände sind schon verkleinert. Damit er auf eine Seite passt, könntest du kürzen:",
+    "remove": "Entfernen",
+    "keep": "Behalten",
+    "shortenHint": "Die Abstände sind schon verkleinert. Kürz ein paar Stichpunkte, damit er auf eine Seite passt.",
+    "deleteTitle": "Diesen Lebenslauf löschen?",
+    "deleteText": "„{{title}}“ und sein Score-Verlauf werden gelöscht. Das lässt sich nicht rückgängig machen.",
+    "cancel": "Abbrechen",
+    "deleting": "Wird gelöscht…",
+    "save": {
+      "saving": "Wird gespeichert…",
+      "saved": "Gespeichert ✓",
+      "error": "Nicht gespeichert"
+    },
+    "fit": {
+      "certificate": "Zertifikat {{name}}",
+      "projectBullet": "Projekt-Stichpunkt {{name}}",
+      "skillGroup": "Kenntnis-Gruppe „{{name}}“",
+      "skillLine": "Kenntnis-Zeile {{name}}",
+      "job": "Job {{name}}",
+      "noDate": "Ohne Datum",
+      "project": "Projekt",
+      "skills": "Kenntnisse"
+    },
+    "contactInfo": "Kontaktdaten",
+    "sections": {
+      "target": "Zieltitel",
+      "summary": "Kurzprofil",
+      "experience": "Berufserfahrung",
+      "education": "Ausbildung",
+      "projects": "Projekte",
+      "skills": "Kenntnisse & Interessen",
+      "certifications": "Zertifikate & Weiterbildung",
+      "awards": "Auszeichnungen & Stipendien",
+      "volunteering": "Ehrenamt & Engagement",
+      "publications": "Veröffentlichungen"
+    },
+    "placeholders": {
+      "target": "z. B. Senior Software Engineer",
+      "summary": "Zwei, drei Sätze dazu, wer du bist und was du erreichst.",
+      "skills": "Java, Spring Boot, TypeScript…\nSprachen: Deutsch (Muttersprache), Englisch (C1)"
+    },
+    "entry": {
+      "experience": {
+        "title": "Jobtitel",
+        "org": "Unternehmen"
+      },
+      "education": {
+        "title": "Abschluss",
+        "org": "Hochschule/Schule"
+      },
+      "projects": {
+        "title": "Projekt",
+        "org": ""
+      },
+      "certifications": {
+        "title": "Zertifikat",
+        "org": "Aussteller"
+      },
+      "awards": {
+        "title": "Auszeichnung",
+        "org": "Verliehen von"
+      },
+      "volunteering": {
+        "title": "Rolle",
+        "org": "Organisation"
+      },
+      "publications": {
+        "title": "Titel",
+        "org": "Verlag"
+      }
+    },
+    "editor": {
+      "yourName": "Dein Name",
+      "doneContact": "Bearbeiten der Kontaktdaten beenden",
+      "editContact": "Kontaktdaten bearbeiten",
+      "contact": {
+        "name": "Vollständiger Name",
+        "email": "E-Mail",
+        "phone": "Telefon",
+        "location": "Wohnort",
+        "links": "Links"
+      },
+      "contactPlaceholders": {
+        "location": "Hamburg",
+        "name": "Jonas Weber",
+        "email": "du@beispiel.de",
+        "phone": "+49 40 5550 1234",
+        "links": "linkedin.com/in/…, github.com/…"
+      },
+      "moreLinks": "Weitere Links",
+      "linkLabelPlaceholder": "Portfolio",
+      "linkLabel": "Bezeichnung von Link {{n}}",
+      "linkUrl": "URL von Link {{n}}",
+      "removeLink": "Link {{n}} entfernen",
+      "addLink": "+ Link hinzufügen",
+      "maxLinks": "Bis zu {{n}} weitere Links.",
+      "reorder": "{{label}} verschieben (ziehen oder Pfeiltasten nutzen)",
+      "dragTitle": "Zum Verschieben ziehen",
+      "hidden": "Ausgeblendet",
+      "addTo": "Zu {{label}} hinzufügen",
+      "options": "Optionen für {{label}}",
+      "moveUp": "Nach oben",
+      "moveDown": "Nach unten",
+      "showSection": "Abschnitt einblenden",
+      "hideSection": "Abschnitt ausblenden",
+      "chars": "{{n}} / {{max}} Zeichen",
+      "tooLong": " · Länger als 2 Zeilen im Lebenslauf. Bleib bei etwa {{max}} Zeichen.",
+      "entryUp": "Eintrag nach oben",
+      "entryDown": "Eintrag nach unten",
+      "removeEntry": "Eintrag entfernen",
+      "projectTitle": "Projekttitel",
+      "year": "Jahr",
+      "link": "Link",
+      "optional": "(optional)",
+      "location": "Ort",
+      "start": "Beginn",
+      "end": "Ende",
+      "present": "Heute",
+      "bullets": "Stichpunkte",
+      "bullet": "Stichpunkt {{n}}",
+      "bulletPlaceholder": "Was hast du gemacht, und was kam dabei heraus?",
+      "removeBullet": "Stichpunkt {{n}} entfernen",
+      "addBullet": "+ Stichpunkt hinzufügen",
+      "addEntry": "+ {{label}} hinzufügen",
+      "brackets": "Ersetz den Teil in [eckigen Klammern] durch einen echten Wert, bevor du den Lebenslauf verschickst.",
+      "accept": "Übernehmen",
+      "discard": "Verwerfen",
+      "improving": "Wird verbessert…",
+      "improve": "✨ Mit KI verbessern",
+      "noBetter": "Keine bessere Version gefunden – diese Zeile liest sich schon gut.",
+      "rewriteFailed": "Das Umformulieren mit KI hat nicht geklappt. Bitte versuch es noch mal."
+    },
+    "design": {
+      "template": "Vorlage",
+      "templateHint": "Der PDF-Export nutzt diese Vorlage.",
+      "accent": "Akzentfarbe",
+      "accentHint": "Farben siehst du in der Live-Vorschau; das PDF behält die Farben der Vorlage.",
+      "font": "Schrift",
+      "fontSize": "Schriftgröße",
+      "spacing": "Abstände",
+      "dividers": "Trennlinien zwischen Abschnitten",
+      "indent": "Inhalte der Abschnitte einrücken",
+      "accents": {
+        "default": "Standard der Vorlage",
+        "indigo": "Indigo",
+        "navy": "Marineblau",
+        "teal": "Petrol",
+        "charcoal": "Anthrazit",
+        "burgundy": "Bordeaux",
+        "amber": "Bernstein"
+      },
+      "fonts": {
+        "sans": "Serifenlos",
+        "serif": "Serif",
+        "humanist": "Humanistisch"
+      },
+      "sizes": {
+        "small": "Klein",
+        "medium": "Mittel",
+        "large": "Groß"
+      },
+      "spacings": {
+        "tight": "Eng",
+        "normal": "Normal",
+        "relaxed": "Luftig"
+      }
+    },
+    "analyze": {
+      "title": "ATS-Analyse",
+      "intro": "Prüf, wie Recruiter:innen und Bewerbermanagementsysteme diesen Lebenslauf lesen.",
+      "stale": "Dein Lebenslauf hat sich seit dieser Analyse geändert. Starte sie noch mal, um den aktuellen Score zu sehen.",
+      "fresh": "Auf dem Stand deiner letzten Änderungen.",
+      "analyzing": "Wird analysiert…",
+      "again": "Noch mal analysieren",
+      "run": "Lebenslauf analysieren",
+      "outOf": "{{n}} von 100",
+      "issues": "Verbesserungspunkte",
+      "open": "({{n}} offen)",
+      "goTo": "Zu {{label}} →",
+      "done": "Als erledigt markieren",
+      "none": "Keine offenen Punkte. Starke Arbeit!"
+    },
+    "match": {
+      "title": "Du bewirbst dich auf eine bestimmte Stelle?",
+      "text": "Lass diesen Lebenslauf, wie er ist, und erstell eine angepasste Kopie für die Stellenanzeige – mit jeder Änderung zum Prüfen.",
+      "create": "Angepasste Version erstellen ✨",
+      "job": "Stellenbeschreibung",
+      "jobPlaceholder": "Füg die Stellenanzeige hier ein…",
+      "checking": "Wird geprüft…",
+      "again": "Passung noch mal prüfen",
+      "check": "Passung prüfen",
+      "tailoring": "Wird angepasst…",
+      "tailor": "✨ Mit KI anpassen",
+      "result": "Passung zur Stelle",
+      "stale": "Dein Lebenslauf oder die Stelle hat sich seit dieser Prüfung geändert.",
+      "fresh": "Wie gut deine echte Erfahrung die Anforderungen der Stelle abdeckt.",
+      "matched": "Gefundene Keywords",
+      "noneYet": "Noch keine",
+      "missing": "Fehlende Keywords",
+      "noneMissing": "Keine – super Abdeckung",
+      "onlyTrue": "Ergänz ein fehlendes Keyword nur, wenn es wirklich auf dich zutrifft.",
+      "suggested": "Vorgeschlagene Änderungen",
+      "before": "Vorher: ",
+      "after": "Nachher: ",
+      "applied": "Übernommen ✓",
+      "changed": "Diese Zeile wurde im Editor geändert – pass sie von Hand an.",
+      "apply": "Übernehmen",
+      "noChanges": "Keine Änderungen nötig – dein Lebenslauf passt schon gut zu dieser Stelle.",
+      "notes": "Hinweise"
+    },
+    "errors": {
+      "gone": "Diesen Lebenslauf gibt es nicht mehr.",
+      "open": "Dieser Lebenslauf konnte nicht geöffnet werden.",
+      "create": "Ein neuer Lebenslauf konnte nicht erstellt werden.",
+      "save": "Deine Änderungen konnten nicht gespeichert werden. Wir versuchen es gleich noch mal.",
+      "analysis": "Die Analyse hat nicht geklappt. Bitte versuch es noch mal."
+    }
+  },
+  "onboarding": {
+    "step": "Schritt {{n}} von {{total}}",
+    "skip": "Erst mal überspringen",
+    "progress": "Fortschritt beim Einrichten",
+    "addLocation": "Ort hinzufügen",
+    "remove": "{{name}} entfernen",
+    "locationPlaceholder": "Stadt oder Remote hinzufügen…",
+    "suggestions": "Vorschläge",
+    "back": "Zurück",
+    "continue": "Weiter",
+    "done": "Alles erledigt! 🎉",
+    "doneName": "Alles erledigt, {{name}}! 🎉",
+    "doneText": "Danke! Wir haben deine Antworten gespeichert – du kannst sie jederzeit in den Einstellungen ändern.",
+    "checkCv": "Jetzt Lebenslauf prüfen",
+    "goDashboard": "Zu meinem Dashboard",
+    "note": "Die Jobsuche kommt bald. Dann nutzen wir deine Präferenzen.",
+    "dismiss": "Schließen",
+    "cities": {
+      "Munich": "München",
+      "Cologne": "Köln",
+      "Hanover": "Hannover",
+      "Nuremberg": "Nürnberg",
+      "Berlin": "Berlin",
+      "Hamburg": "Hamburg",
+      "Frankfurt": "Frankfurt",
+      "Stuttgart": "Stuttgart",
+      "Düsseldorf": "Düsseldorf",
+      "Leipzig": "Leipzig",
+      "Dresden": "Dresden",
+      "Magdeburg": "Magdeburg",
+      "Remote": "Remote"
+    },
+    "challenge": {
+      "short": "Größte Herausforderung",
+      "title": "Was ist gerade deine größte Herausforderung?",
+      "o": {
+        "cv_quality": {
+          "label": "Ich weiß nicht, ob mein Lebenslauf gut genug ist"
+        },
+        "ats": {
+          "label": "Mein Lebenslauf kommt nicht durch ATS-Filter"
+        },
+        "tailor": {
+          "label": "Ich muss meinen Lebenslauf an eine bestimmte Stelle anpassen"
+        },
+        "job_search": {
+          "label": "Ich weiß nicht, auf welche Jobs ich mich bewerben soll"
+        }
+      }
+    },
+    "foundJobs": {
+      "short": "Passende Jobs gefunden",
+      "title": "Hast du schon Jobs gefunden, auf die du dich bewerben willst?",
+      "o": {
+        "one": {
+          "label": "Ja, eine bestimmte Stelle"
+        },
+        "many": {
+          "label": "Ja, viele Stellen"
+        },
+        "looking": {
+          "label": "Nein, ich suche noch"
+        },
+        "not_applying": {
+          "label": "Nein, ich bewerbe mich noch nicht aktiv"
+        }
+      }
+    },
+    "searchStatus": {
+      "short": "Stand der Jobsuche",
+      "title": "Wie steht es um deine Jobsuche?",
+      "o": {
+        "active": {
+          "label": "Aktiv auf der Suche",
+          "sub": "Bereit für Gespräche und bald einen Wechsel"
+        },
+        "open": {
+          "label": "Offen für Angebote",
+          "sub": "Suche nicht aktiv, bin aber offen für tolle Jobs"
+        },
+        "not_looking": {
+          "label": "Nicht auf der Suche",
+          "sub": "Bin erst mal nur neugierig"
+        }
+      }
+    },
+    "experienceLevel": {
+      "short": "Berufserfahrung",
+      "title": "Wie viel Berufserfahrung hast du?",
+      "o": {
+        "student": {
+          "label": "Studium / Praktikum",
+          "sub": "Noch im Studium oder erste Schritte"
+        },
+        "entry": {
+          "label": "Berufseinstieg",
+          "sub": "0–2 Jahre"
+        },
+        "mid": {
+          "label": "Mit Berufserfahrung",
+          "sub": "2–5 Jahre"
+        },
+        "senior": {
+          "label": "Senior",
+          "sub": "5+ Jahre"
+        },
+        "lead": {
+          "label": "Lead / Führungskraft",
+          "sub": "Verantwortung für ein Team"
+        }
+      }
+    },
+    "roles": {
+      "short": "Bereiche",
+      "title": "Welche Bereiche interessieren dich?",
+      "hint": "Wähl alles aus, was passt.",
+      "o": {
+        "engineering": {
+          "label": "Engineering",
+          "sub": "Software, Hardware und Daten"
+        },
+        "design": {
+          "label": "Design",
+          "sub": "UI/UX, Web- und Produktdesign"
+        },
+        "product": {
+          "label": "Produkt",
+          "sub": "Produktmanagement"
+        },
+        "data_ai": {
+          "label": "Daten & KI",
+          "sub": "Analytics, ML und Forschung"
+        },
+        "marketing": {
+          "label": "Marketing",
+          "sub": "Growth, Content und SEO"
+        },
+        "sales": {
+          "label": "Vertrieb",
+          "sub": "Vertrieb und Business Development"
+        },
+        "finance": {
+          "label": "Finanzen"
+        },
+        "hr": {
+          "label": "HR & Recruiting"
+        },
+        "operations": {
+          "label": "Operations"
+        },
+        "support": {
+          "label": "Kundenservice"
+        },
+        "other": {
+          "label": "Sonstiges"
+        }
+      }
+    },
+    "workModes": {
+      "short": "Arbeitsmodell",
+      "title": "Wo möchtest du arbeiten?",
+      "hint": "Wähl alles aus, was passt.",
+      "o": {
+        "onsite": {
+          "label": "Vor Ort",
+          "sub": "Im Büro"
+        },
+        "hybrid": {
+          "label": "Hybrid",
+          "sub": "Mix aus Büro und Homeoffice"
+        },
+        "remote": {
+          "label": "Remote",
+          "sub": "Von überall"
+        }
+      }
+    },
+    "locations": {
+      "short": "Bevorzugte Orte",
+      "title": "Wo möchtest du am liebsten arbeiten?"
+    },
+    "minSalary": {
+      "short": "Mindestgehalt",
+      "title": "Jährliches Mindestgehalt",
+      "hint": "Damit priorisieren wir passende Jobs. Stellen ohne Gehaltsangabe siehst du trotzdem.",
+      "o": {
+        "any": {
+          "label": "Egal"
+        },
+        "40k": {
+          "label": "ab 40.000 €"
+        },
+        "50k": {
+          "label": "ab 50.000 €"
+        },
+        "60k": {
+          "label": "ab 60.000 €"
+        },
+        "80k": {
+          "label": "ab 80.000 €"
+        },
+        "100k": {
+          "label": "ab 100.000 €"
+        }
+      }
+    }
+  },
+  "settings": {
+    "badge": "Einstellungen",
+    "title": "Dein Konto",
+    "name": "Name",
+    "nameSaved": "Dein Name ist gespeichert.",
+    "fullName": "Vollständiger Name",
+    "saving": "Wird gespeichert…",
+    "saveName": "Name speichern",
+    "password": "Passwort",
+    "passwordChanged": "Dein Passwort wurde geändert.",
+    "newPassword": "Neues Passwort",
+    "changePassword": "Passwort ändern",
+    "preferences": "Job-Präferenzen",
+    "plan": "Tarif",
+    "planLine": "Tarif <strong>{{plan}}</strong>",
+    "compareA": "Was Pro und Lifetime zusätzlich bieten, siehst du auf der",
+    "pricingPage": "Preisseite",
+    "loading": "Wird geladen…",
+    "deleteTitle": "Mein Konto löschen",
+    "deleteText": "Damit löschst du dein Konto, alle gespeicherten Lebensläufe, ihren Score-Verlauf und deine Job-Präferenzen endgültig. Das lässt sich nicht rückgängig machen.",
+    "howWe": "Wie wir deine Daten verarbeiten und löschen:",
+    "privacy": "Datenschutzerklärung",
+    "typeDelete": "Gib DELETE ein, um zu bestätigen",
+    "deleting": "Wird gelöscht…",
+    "deleteButton": "Mein Konto löschen",
+    "plans": {
+      "free": "Free",
+      "pro": "Pro",
+      "lifetime": "Lifetime"
+    },
+    "errors": {
+      "load": "Deine Einstellungen konnten nicht geladen werden.",
+      "name": "Dein Name konnte nicht gespeichert werden.",
+      "password": "Dein Passwort konnte nicht geändert werden.",
+      "delete": "Dein Konto konnte nicht gelöscht werden. Es wurde nichts gelöscht."
+    },
+    "prefs": {
+      "intro": "Damit passen wir Vorschläge an – und bald auch passende Jobs.",
+      "locationPlaceholder": "Stadt oder Remote eingeben und Enter drücken",
+      "saved": "Deine Job-Präferenzen sind gespeichert.",
+      "save": "Präferenzen speichern",
+      "errors": {
+        "load": "Deine Job-Präferenzen konnten nicht geladen werden.",
+        "save": "Deine Job-Präferenzen konnten nicht gespeichert werden."
+      }
+    }
+  },
+  "smartPrompt": {
+    "label": "Was möchtest du mit deinem Lebenslauf machen?",
+    "examples": {
+      "0": "Stellenanzeige oder Link einfügen…",
+      "1": "Prüfen, ob mein Lebenslauf durchs ATS kommt…",
+      "2": "Stellenanzeige oder Link einfügen…",
+      "3": "Meine Stichpunkte stärker machen…"
+    },
+    "chips": {
+      "tailor": {
+        "label": "An Stelle anpassen",
+        "text": "Pass meinen Lebenslauf an diese Stellenanzeige an: "
+      },
+      "score": {
+        "label": "Lebenslauf bewerten",
+        "text": "Bewerte meinen Lebenslauf und prüf, ob er durchs ATS kommt"
+      },
+      "fix": {
+        "label": "Schwachstellen verbessern",
+        "text": "Verbessere die Schwachstellen in meinem Lebenslauf"
+      },
+      "build": {
+        "label": "Neuen Lebenslauf erstellen",
+        "text": "Erstelle einen neuen Lebenslauf"
+      }
+    },
+    "another": "Andere Lebenslauf-Datei wählen",
+    "attach": "Lebenslauf-Datei anhängen (PDF oder Word)",
+    "attachTitle": "Lebenslauf anhängen (PDF oder Word, bis 5 MB)",
+    "remove": "{{name}} entfernen",
+    "drop": "Zieh deinen Lebenslauf hierher",
+    "attachHint": "Lebenslauf anhängen oder hierher ziehen",
+    "go": "Los ✨",
+    "suggestions": "Vorschläge"
+  },
+  "uploadBar": {
+    "remove": "{{name}} entfernen",
+    "ready": "Bereit zur Bewertung ·",
+    "another": "Andere wählen",
+    "upload": "Lad deinen Lebenslauf hoch",
+    "orDrop": " oder zieh ihn hierher – für deinen kostenlosen Score",
+    "dropHere": "Hier ablegen",
+    "hint": "PDF oder Word (.docx), bis 5 MB",
+    "scoring": "Wird bewertet…",
+    "score": "Lebenslauf bewerten",
+    "notPdf": "„{{name}}“ ist keine PDF- oder Word-Datei (.docx). Wähl eine PDF- oder Word-Datei (.docx).",
+    "tooBig": "„{{name}}“ ist {{size}} MB groß. Deine Datei darf höchstens 5 MB groß sein."
+  },
+  "templatePicker": {
+    "legend": "Vorlage"
+  }
+}

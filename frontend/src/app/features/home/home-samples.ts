@@ -1,10 +1,10 @@
-/** Fictional sample data for the homepage mockups; illustrations, not real results. */
+/** Fictional sample data for the homepage mockups; illustrations, not real results. Texts are translation keys. */
 
 /** Before/after bullet for the rewrite mockup. */
 export const SAMPLE_REWRITE = {
-  before: 'Responsible for website updates',
-  after: 'Redesigned 12 landing pages in React, improving load time by 40%',
-  tag: 'AI rewrite',
+  before: 'home.rewriteMock.beforeText',
+  after: 'home.rewriteMock.afterText',
+  tag: 'home.rewriteMock.tag',
 };
 
 /** Score change for the ATS mockup. */
@@ -16,8 +16,8 @@ export const SAMPLE_ATS_SCORE = {
 
 /** Job ad match for the tailoring mockup. */
 export const SAMPLE_TAILOR = {
-  job: 'Frontend Developer (m/w/d)',
+  job: 'home.sample.job',
   company: 'Northwind Labs · Hamburg',
   match: 92,
-  file: 'Lebenslauf_Frontend.pdf',
+  file: 'home.sample.file',
 };

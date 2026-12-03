@@ -1,4 +1,6 @@
 import { Component } from '@angular/core';
+import { TranslocoPipe } from '@jsverse/transloco';
+import { LocalizePath } from '../../core/i18n';
 import { CV_TEMPLATES, EXAMPLES_HREF, SAMPLE_CV, TEMPLATES_HREF } from '../../core/cv-templates';
 import { CvSheet } from '../../shared/cv-sheet';
 import { TemplateIcon } from '../../shared/template-icon';
@@ -7,6 +9,7 @@ import { SectionHead } from './section-head';
 
 interface Category {
   slug: string;
+  /** English name; the shown label is home.templates.categories.<slug>. */
   label: string;
   /** True when /examples already has an example CV for it. */
   ready?: boolean;
@@ -30,20 +33,20 @@ const CATEGORIES: readonly Category[] = [
 /** The five template previews (Classic first) and the CV example categories. */
 @Component({
   selector: 'app-templates-section',
-  imports: [CvSheet, SectionHead, TemplateIcon],
+  imports: [CvSheet, LocalizePath, SectionHead, TemplateIcon, TranslocoPipe],
   hostDirectives: [Reveal],
   template: `
     <section aria-labelledby="templates-title">
-      <app-section-head pill="Templates" title="Professional templates that pass ATS" headingId="templates-title" />
+      <app-section-head [pill]="'home.templates.pill' | transloco" [title]="'home.templates.title' | transloco" headingId="templates-title" />
       <ul class="templates" role="list">
         @for (t of templates; track t.id) {
           <li>
-            <a class="template" [href]="templatesHref + '#' + t.id">
+            <a class="template" [href]="templatesHref + '#' + t.id | lp">
               <app-cv-sheet class="thumb" [text]="sample" [template]="t.id" crop="3 / 4" [decorative]="true" />
               <span class="foot">
                 <app-template-icon [template]="t.id" />
-                <span class="name">{{ t.name }}</span>
-                @if (t.id === 'classic') { <span class="recommended">Recommended</span> }
+                <span class="name">{{ t.name | transloco }}</span>
+                @if (t.id === 'classic') { <span class="recommended">{{ 'home.templates.recommended' | transloco }}</span> }
               </span>
             </a>
           </li>
@@ -51,13 +54,13 @@ const CATEGORIES: readonly Category[] = [
       </ul>
 
       <div class="examples">
-        <h3>CV examples by role</h3>
+        <h3>{{ 'home.templates.byRole' | transloco }}</h3>
         <ul class="pills" role="list">
           @for (c of categories; track c.slug) {
-            <li><a class="pill" [href]="examplesHref + '?category=' + c.slug">{{ c.label }}</a></li>
+            <li><a class="pill" [href]="examplesHref + '?category=' + c.slug | lp">{{ 'home.templates.categories.' + c.slug | transloco }}</a></li>
           }
         </ul>
-        <a class="text-link" [href]="examplesHref">Browse all examples <span aria-hidden="true">→</span></a>
+        <a class="text-link" [href]="examplesHref | lp">{{ 'home.templates.browseAll' | transloco }} <span aria-hidden="true">→</span></a>
       </div>
     </section>
   `,

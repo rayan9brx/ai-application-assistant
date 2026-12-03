@@ -3,6 +3,7 @@ import { CanActivateFn, Router } from '@angular/router';
 import { AuthService } from './auth.service';
 import { CvApi } from './cv-api';
 import { excludeBrowser } from './page-view-tracker';
+import { langOf, localizeUrl } from './i18n-paths';
 
 /**
  * Whether the signed-in user is an admin, from /api/me. This only decides what the UI shows:
@@ -58,6 +59,7 @@ export const adminGuard: CanActivateFn = async (_route, state) => {
   const router = inject(Router);
   const role = inject(AdminRole);
   await auth.whenReady();
-  if (!auth.signedIn()) return router.createUrlTree(['/login'], { queryParams: { returnUrl: state.url } });
-  return (await role.check()) ? true : router.parseUrl('/dashboard');
+  const lang = langOf(state.url);
+  if (!auth.signedIn()) return router.parseUrl(localizeUrl(`/login?returnUrl=${encodeURIComponent(state.url)}`, lang));
+  return (await role.check()) ? true : router.parseUrl(localizeUrl('/dashboard', lang));
 };

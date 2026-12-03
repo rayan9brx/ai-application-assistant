@@ -1,110 +1,59 @@
 /**
  * The public, indexable pages: prerendered at build time (app.routes.server.ts) and given their
- * meta description, canonical URL and hreflang links by Seo. Keep public/sitemap.xml and
- * public/llms.txt in sync when you add or remove a page here.
+ * meta description, canonical URL and hreflang links by Seo. The descriptions are translation
+ * keys (`seo.<key>` in src/assets/i18n/<lang>.json). Keep public/sitemap.xml and public/llms.txt
+ * in sync when you add or remove a page here.
  */
+import { Lang } from './i18n-paths';
 
 /** The site's public origin, for canonical URLs, og:url and JSON-LD. Change it if the domain changes. */
 export const SITE_URL = 'https://rezumo.eu';
 
-export type PageLang = 'en' | 'de';
+export type PageLang = Lang;
 
 export interface PublicPage {
   /** Path with a leading slash, without query string ('/' for the homepage). */
   path: string;
   lang: PageLang;
-  description: string;
+  /** The description is `seo.<key>` in the page's language. */
+  key: string;
   /** The same page in each language (path + optional query); the page itself is included. */
   alternates?: Partial<Record<PageLang, string>>;
 }
 
+/** Pages with the same content in both languages: English at the path, German under /de. */
+const SHARED: readonly { path: string; key: string }[] = [
+  { path: '/', key: 'home' },
+  { path: '/pricing', key: 'pricing' },
+  { path: '/templates', key: 'templates' },
+  { path: '/examples', key: 'examples' },
+  { path: '/tools', key: 'tools' },
+];
+
+const germanPath = (path: string) => (path === '/' ? '/de' : `/de${path}`);
+
+const pair = (en: string, de: string) => ({ en, de });
+const TAILOR = pair('/tailor-cv-to-job-description', '/de/lebenslauf-an-stellenanzeige-anpassen');
+const ATS = pair('/ats-cv-checker', '/de/lebenslauf-ats-check');
+
 export const PUBLIC_PAGES: readonly PublicPage[] = [
-  {
-    path: '/',
-    lang: 'en',
-    description:
-      'Rezumo is an AI CV builder for job seekers in Germany. Tailor your CV to any job ad, check it for ATS compatibility and export an ATS-friendly PDF. Free to start.',
-  },
-  {
-    path: '/pricing',
-    lang: 'en',
-    description:
-      'Rezumo pricing: start free with one CV, an AI CV score and PDF download. Pro adds unlimited AI rewrites and CV tailoring; Lifetime is a one-time payment.',
-  },
-  {
-    path: '/templates',
-    lang: 'en',
-    description:
-      'ATS-friendly CV templates, including the tabular German Lebenslauf layout. Pick a template, fill it in and export a PDF that applicant tracking systems can read.',
-  },
-  {
-    path: '/examples',
-    lang: 'en',
-    description: 'CV examples that show how a clear, ATS-friendly CV is structured, for jobs in Germany and beyond.',
-  },
-  {
-    path: '/tools',
-    lang: 'en',
-    description: 'All Rezumo tools for your job application: CV Checker, keyword scanner, CV tailoring and more.',
-  },
-  {
-    path: '/tailor-cv-to-job-description',
-    lang: 'en',
-    description:
-      'Tailor your CV to a job description with AI: paste the job ad, see your match score and missing keywords, and accept or reject every suggested change.',
-    alternates: { en: '/tailor-cv-to-job-description', de: '/de/lebenslauf-an-stellenanzeige-anpassen' },
-  },
-  {
-    path: '/ats-cv-checker',
-    lang: 'en',
-    description:
-      'Free ATS CV checker: find out how an applicant tracking system reads your CV, get a score and a list of fixes before you apply.',
-    alternates: { en: '/ats-cv-checker', de: '/de/lebenslauf-ats-check' },
-  },
-  {
-    path: '/compare/rezumo-vs-chatgpt',
-    lang: 'en',
-    description:
-      'Rezumo vs ChatGPT for your CV: a factual comparison of what each tool does, from ATS checks and tailoring to templates, PDF export and where data is stored.',
-  },
-  {
-    path: '/de/lebenslauf-an-stellenanzeige-anpassen',
-    lang: 'de',
-    description:
-      'Lebenslauf an die Stellenanzeige anpassen mit KI: Anzeige einfügen, Match-Score und fehlende Keywords sehen und jede Änderung einzeln annehmen oder ablehnen.',
-    alternates: { en: '/tailor-cv-to-job-description', de: '/de/lebenslauf-an-stellenanzeige-anpassen' },
-  },
-  {
-    path: '/de/lebenslauf-ats-check',
-    lang: 'de',
-    description:
-      'Kostenloser ATS-Check für deinen Lebenslauf: So liest ein Bewerbermanagementsystem deinen Lebenslauf. Score und konkrete Verbesserungen vor der Bewerbung.',
-    alternates: { en: '/ats-cv-checker', de: '/de/lebenslauf-ats-check' },
-  },
-  {
-    path: '/de/lebenslauf-werkstudent',
-    lang: 'de',
-    description:
-      'Lebenslauf für Werkstudentenjobs: Aufbau, was hineingehört und wie du ihn an die Stellenanzeige anpasst, mit ATS-freundlicher PDF-Vorlage.',
-  },
-  {
-    path: '/imprint',
-    lang: 'en',
-    description: 'Imprint (Impressum) of Rezumo: the provider and contact details required by German law.',
-    alternates: { en: '/imprint', de: '/imprint?lang=de' },
-  },
-  {
-    path: '/privacy',
-    lang: 'en',
-    description: 'Privacy policy (Datenschutzerklärung) of Rezumo: what data we process, why, where it is stored and your rights under the GDPR.',
-    alternates: { en: '/privacy', de: '/privacy?lang=de' },
-  },
-  {
-    path: '/terms',
-    lang: 'en',
-    description: 'Terms of Service (AGB) of Rezumo.',
-    alternates: { en: '/terms', de: '/terms?lang=de' },
-  },
+  ...SHARED.flatMap(({ path, key }): PublicPage[] => {
+    const alternates = pair(path, germanPath(path));
+    return [
+      { path, lang: 'en', key, alternates },
+      { path: germanPath(path), lang: 'de', key, alternates },
+    ];
+  }),
+  { path: TAILOR.en, lang: 'en', key: 'tailorGuide', alternates: TAILOR },
+  { path: ATS.en, lang: 'en', key: 'atsGuide', alternates: ATS },
+  { path: '/compare/rezumo-vs-chatgpt', lang: 'en', key: 'vsChatgpt' },
+  { path: TAILOR.de, lang: 'de', key: 'tailorGuide', alternates: TAILOR },
+  { path: ATS.de, lang: 'de', key: 'atsGuide', alternates: ATS },
+  { path: '/de/lebenslauf-werkstudent', lang: 'de', key: 'werkstudent' },
+  // The legal pages show their German text with ?lang=de (one prerendered page each).
+  { path: '/imprint', lang: 'en', key: 'imprint', alternates: pair('/imprint', '/imprint?lang=de') },
+  { path: '/privacy', lang: 'en', key: 'privacy', alternates: pair('/privacy', '/privacy?lang=de') },
+  { path: '/terms', lang: 'en', key: 'terms', alternates: pair('/terms', '/terms?lang=de') },
 ];
 
 export function publicPage(path: string): PublicPage | undefined {
