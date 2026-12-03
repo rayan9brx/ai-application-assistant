@@ -26,7 +26,7 @@ import { CvTemplateId } from '../core/cv-templates';
   `,
   styles: `
     :host { display: inline-flex; flex: none; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 7px; background: var(--surface-muted); color: var(--text-secondary); }
-    :host([data-template='modern']) { background: var(--primary-50); color: var(--primary-600); }
+    :host([data-template='modern']) { background: var(--accent-soft); color: var(--accent); }
     :host([data-template='compact']) { background: var(--success-bg); color: var(--success-text); }
     :host([data-template='creative']) { background: var(--warning-bg); color: var(--warning-text); }
     svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; }

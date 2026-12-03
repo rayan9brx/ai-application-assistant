@@ -2,7 +2,7 @@
 :host { display: block; }
 h1 { color: var(--text); font-size: clamp(1.5rem, 2.6vw, 1.75rem); letter-spacing: -.6px; }
 .subtitle { margin-top: 6px; color: var(--text-muted); font-size: var(--text-sm); }
-.return-note { display: inline-flex; margin-top: 14px; padding: 6px 12px; border: 1px solid var(--border-strong); border-radius: 999px; background: color-mix(in srgb, var(--primary-400) 12%, transparent); color: var(--primary-200); font-size: 12.5px; font-weight: 600; }
+.return-note { display: inline-flex; margin-top: 14px; padding: 6px 12px; border: 1px solid var(--border-strong); border-radius: 999px; background: color-mix(in srgb, var(--accent) 12%, transparent); color: var(--border-strong); font-size: 12.5px; font-weight: 600; }
 .social { margin-top: 28px; }
 .divider { display: flex; align-items: center; gap: 14px; margin-block: 22px; color: var(--text-muted); font-size: 11px; font-weight: 600; letter-spacing: 1px; }
 .divider::before, .divider::after { content: ''; flex: 1; height: 1px; background: var(--surface-raised); }
@@ -16,7 +16,7 @@ input {
 }
 input::placeholder { color: var(--text-muted); }
 input:hover { border-color: var(--border-strong); }
-input:focus-visible { outline: none; border-color: var(--primary-400); box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary-400) 35%, transparent); }
+input:focus-visible { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 35%, transparent); }
 input[aria-invalid='true'] { border-color: var(--danger); }
 .password { position: relative; }
 .password input { padding-right: 48px; }
@@ -25,19 +25,19 @@ input[aria-invalid='true'] { border-color: var(--danger); }
   border-radius: 8px; background: transparent; color: var(--text-muted); transform: translateY(-50%);
 }
 .eye:hover { color: var(--text); }
-.eye:focus-visible { outline: 2px solid var(--primary-400); outline-offset: 0; }
+.eye:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 0; }
 .eye svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .hint { color: var(--text-muted); font-size: 12px; }
 .link { color: var(--accent); font-size: var(--text-sm); text-decoration: none; }
 .link:hover { color: var(--accent-hover); text-decoration: underline; }
-.link:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 3px; border-radius: 4px; }
+.link:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; border-radius: 4px; }
 .primary {
   width: 100%; min-height: 48px; margin-top: 6px; gap: 10px; border: 0; border-radius: 10px;
   background: var(--button-bg); color: var(--button-text); font-size: .9rem; font-weight: 700; transition: background-color .15s;
 }
 .primary:hover:not(:disabled) { background: var(--button-bg-hover); }
 .primary:disabled { opacity: .75; cursor: progress; }
-.primary:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
+.primary:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
 .spinner { width: 16px; height: 16px; border: 2px solid color-mix(in srgb, var(--button-text) 33%, transparent); border-top-color: var(--button-text); border-radius: 50%; animation: spin .7s linear infinite; }
 .legal { margin-top: 14px; color: var(--text-muted); font-size: 12px; text-align: center; }
 .legal a { color: var(--text-secondary); }

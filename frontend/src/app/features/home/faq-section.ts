@@ -74,7 +74,7 @@ const HOME_FAQ: readonly FaqItem[] = Array.from({ length: 8 }, (_, i) => ({
       width: 100%; padding: 18px 0; border: 0; background: none; cursor: pointer;
       font: inherit; font-size: var(--fs-body); font-weight: 500; line-height: 1.4; text-align: left; color: var(--text);
     }
-    .faq-q:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 4px; border-radius: var(--radius-sm); }
+    .faq-q:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; border-radius: var(--radius-sm); }
     .faq-icon { position: relative; flex: none; width: 18px; height: 18px; }
     .faq-icon::before, .faq-icon::after {
       content: ''; position: absolute; top: 50%; left: 0; width: 100%; height: 1.5px; margin-top: -.75px;

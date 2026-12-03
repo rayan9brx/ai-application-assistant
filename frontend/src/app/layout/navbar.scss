@@ -20,6 +20,7 @@
 ul { display: flex; gap: 2px; margin: 0; padding: 0; list-style: none; }
 .nav-link { display: flex; align-items: center; min-height: 40px; padding: 6px 12px; color: var(--text-secondary); font-size: var(--fs-small); font-weight: 500; text-decoration: none; white-space: nowrap; transition: color .15s, padding var(--t), min-height var(--t); }
 .nav-link:hover, .nav-link.active { color: var(--text); }
+.nav-link:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
 .scrolled .nav-link { min-height: 36px; padding-inline: 10px; }
 
 .header-actions { display: flex; align-items: center; justify-content: flex-end; gap: 6px; }
@@ -47,7 +48,7 @@ ul { display: flex; gap: 2px; margin: 0; padding: 0; list-style: none; }
 .account-name { overflow: hidden; padding: 8px 10px; border-bottom: 1px solid var(--border); margin-bottom: 4px; color: var(--text-secondary); font-size: var(--fs-small); text-overflow: ellipsis; white-space: nowrap; }
 .avatar { width: 36px; min-height: 36px; padding: 0; border: 0; border-radius: 999px; background: var(--button-bg); color: var(--button-text); font-size: var(--fs-caption); font-weight: 600; }
 .avatar:hover { background: var(--button-bg-hover); }
-.avatar:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
+.avatar:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
 
 /* Mobile: logo + Start free (or avatar) + menu; the menu is a full-width sheet. */
 .menu-button { display: none; color: var(--text); }

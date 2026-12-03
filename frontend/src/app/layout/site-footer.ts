@@ -77,7 +77,7 @@ interface FooterColumn {
     ul { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
     nav a { display: inline-flex; min-height: 32px; align-items: center; color: var(--text); font-size: var(--fs-body); text-decoration: none; transition: color .15s ease; }
     nav a:hover { color: var(--accent); }
-    nav a:focus-visible, .brand:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; border-radius: var(--radius-sm); }
+    nav a:focus-visible, .brand:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; border-radius: var(--radius-sm); }
     .bottom { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding-top: 24px; border-top: 1px solid var(--border); }
     .note { margin: 0; color: var(--text-secondary); font-size: var(--fs-small); }
     .beta { margin: 0; color: var(--text-secondary); font-size: var(--fs-caption); font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }

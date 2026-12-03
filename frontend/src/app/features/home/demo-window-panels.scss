@@ -12,7 +12,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 .btn.primary { border-color: transparent; background: var(--button-bg); color: var(--button-text); }
 .btn.ghost { border-color: transparent; color: var(--text-secondary); }
 .btn.pulse { animation: pulse 1.2s ease-out 2; }
-@keyframes pulse { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--primary-700) 50%, transparent); } 100% { box-shadow: 0 0 0 10px color-mix(in srgb, var(--primary-700) 0%, transparent); } }
+@keyframes pulse { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 50%, transparent); } 100% { box-shadow: 0 0 0 10px color-mix(in srgb, var(--accent) 0%, transparent); } }
 @keyframes pop { from { opacity: 0; transform: scale(.6); } to { opacity: 1; transform: none; } }
 
 /* CV Checker */
@@ -33,7 +33,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 .stats b { color: var(--text); }
 
 /* AI Fixes */
-.fix-card { display: grid; gap: 8px; margin-bottom: 14px; padding: 12px; border: 1px solid color-mix(in srgb, var(--primary-700) 30%, transparent); border-radius: 12px; background: var(--surface); box-shadow: 0 0 0 3px var(--accent-soft); }
+.fix-card { display: grid; gap: 8px; margin-bottom: 14px; padding: 12px; border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent); border-radius: 12px; background: var(--surface); box-shadow: 0 0 0 3px var(--accent-soft); }
 .issue-row { display: flex; align-items: center; gap: 6px; }
 .issue-title { font-size: 11px; font-weight: 600; }
 .sev { flex: none; padding: 1px 6px; border-radius: 5px; background: var(--danger-bg); color: var(--danger-text); font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
@@ -77,11 +77,11 @@ ul { margin: 0; padding: 0; list-style: none; }
 .cvs { display: grid; gap: 6px; }
 .cvs .ring { width: 36px; height: 36px; --ring-font: 11px; }
 .cvs li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 4px 10px; padding: 9px 10px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); }
-.cvs li:first-child { border-color: color-mix(in srgb, var(--primary-700) 30%, transparent); background: var(--bg); }
+.cvs li:first-child { border-color: color-mix(in srgb, var(--accent) 30%, transparent); background: var(--bg); }
 .cv-meta { display: grid; min-width: 0; font-size: 10px; }
 .cv-title { overflow: hidden; color: var(--text); font-size: 11px; font-weight: 600; white-space: nowrap; text-overflow: ellipsis; }
 .status { padding: 1px 7px; border-radius: 999px; background: var(--surface-muted); color: var(--text-secondary); font-size: 10px; font-weight: 700; }
-.status[data-status='Applied'] { background: var(--surface-raised); color: var(--primary-700); }
+.status[data-status='Applied'] { background: var(--surface-raised); color: var(--accent); }
 .status[data-status='Interviewing'] { background: var(--success-bg); color: var(--success-text); }
 .cv-actions { display: flex; grid-column: 2 / -1; gap: 5px; }
 .toast { position: absolute; right: 16px; bottom: 16px; left: 16px; display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 10px; background: var(--text); color: var(--surface); box-shadow: 0 16px 32px -12px color-mix(in srgb, var(--text) 50%, transparent); font-size: 11px; opacity: 0; transform: translateY(24px); transition: opacity .35s ease, transform .45s cubic-bezier(.2, 1.2, .4, 1); }

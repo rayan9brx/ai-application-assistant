@@ -25,7 +25,7 @@ mark[data-tone='ok'] { background: var(--border); box-shadow: 0 0 0 1px var(--bo
 
 /* The weak bullet the AI Fixes tab rewrites. */
 .fix-line > span:first-child { margin: 0 -3px; padding: 1px 3px; border-radius: 4px; transition: background-color .3s ease, box-shadow .3s ease; }
-.fix-line[data-state='target'] > span:first-child { background: var(--surface-raised); box-shadow: 0 0 0 1.5px var(--primary-400); }
+.fix-line[data-state='target'] > span:first-child { background: var(--surface-raised); box-shadow: 0 0 0 1.5px var(--accent); }
 .flash { animation: flash 1.4s ease-out both; }
 @keyframes flash {
   0% { background: var(--border); box-shadow: 0 0 0 2px var(--success); }
@@ -34,7 +34,7 @@ mark[data-tone='ok'] { background: var(--border); box-shadow: 0 0 0 1px var(--bo
 
 .cursor { position: absolute; top: 3px; left: 52px; z-index: 2; width: 15px; height: 15px; pointer-events: none; filter: drop-shadow(0 2px 3px color-mix(in srgb, var(--text) 35%, transparent)); }
 .cursor svg { display: block; width: 100%; height: 100%; fill: var(--text); stroke: var(--surface); stroke-width: 1.5; stroke-linejoin: round; }
-.cursor::after { content: ''; position: absolute; top: -6px; left: -6px; width: 14px; height: 14px; border-radius: 50%; background: color-mix(in srgb, var(--primary-700) 40%, transparent); opacity: 0; transform: scale(.4); }
+.cursor::after { content: ''; position: absolute; top: -6px; left: -6px; width: 14px; height: 14px; border-radius: 50%; background: color-mix(in srgb, var(--accent) 40%, transparent); opacity: 0; transform: scale(.4); }
 .cursor.clicking::after { animation: click .35s ease-out; }
 @keyframes click { 0% { opacity: 1; transform: scale(.4); } 100% { opacity: 0; transform: scale(2); } }
 

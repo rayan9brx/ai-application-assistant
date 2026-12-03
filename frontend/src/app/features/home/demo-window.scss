@@ -18,10 +18,10 @@
 .tab { position: relative; display: inline-flex; flex: none; align-items: center; gap: 6px; padding: 7px 14px 8px; border: 0; border-radius: 10px 10px 0 0; background: var(--tab-idle); color: var(--text-secondary); font: inherit; font-size: 12px; font-weight: 500; white-space: nowrap; cursor: pointer; transition: background .18s ease, color .18s ease; }
 .tab:hover { background: var(--tab-hover); color: var(--text); }
 .tab.active { background: var(--surface); color: var(--text); }
-.tab:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.tab:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
 .tab svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .tab.active svg { color: var(--accent); }
-.spinner { width: 12px; height: 12px; border: 2px solid color-mix(in srgb, var(--primary-700) 20%, transparent); border-top-color: var(--accent); border-radius: 50%; animation: spin .7s linear infinite; }
+.spinner { width: 12px; height: 12px; border: 2px solid color-mix(in srgb, var(--accent) 20%, transparent); border-top-color: var(--accent); border-radius: 50%; animation: spin .7s linear infinite; }
 .progress { position: absolute; left: 12px; right: 12px; bottom: 3px; height: 2px; border-radius: 2px; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: opacity .2s; }
 .paused .progress { opacity: .45; }
 .bar-actions { display: flex; flex: none; gap: 2px; align-self: center; padding-bottom: 4px; }
@@ -31,7 +31,7 @@
 
 /* ---------- Mini app ---------- */
 .app { display: grid; grid-template-columns: 52px minmax(0, 1fr); height: var(--app-height); background: var(--surface); }
-.sidebar { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 12px 0; background: var(--primary-600); }
+.sidebar { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 12px 0; background: var(--accent); }
 .logo { display: grid; place-items: center; width: 28px; height: 28px; margin-bottom: 8px; }
 .side-icon { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 9px; color: color-mix(in srgb, var(--surface) 65%, transparent); transition: background .25s ease, color .25s ease; }
 .side-icon.on { background: color-mix(in srgb, var(--surface) 17%, transparent); color: var(--surface); }
@@ -49,7 +49,7 @@
 .section.on { background: var(--accent-soft); color: var(--accent); }
 .tb-btn { display: inline-flex; align-items: center; gap: 5px; padding: 3px 8px; border: 1px solid var(--border); border-radius: 6px; background: var(--surface); color: var(--text); font-weight: 500; }
 .tb-btn svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
-.tb-btn.primary { border-color: transparent; background: var(--button-bg); color: var(--button-text); font-weight: 600; box-shadow: 0 4px 10px -4px color-mix(in srgb, var(--primary-700) 60%, transparent); }
+.tb-btn.primary { border-color: transparent; background: var(--button-bg); color: var(--button-text); font-weight: 600; box-shadow: 0 4px 10px -4px color-mix(in srgb, var(--accent) 60%, transparent); }
 .stepper { display: inline-flex; align-items: center; overflow: hidden; border: 1px solid var(--border); border-radius: 6px; background: var(--surface); }
 .stepper span { padding: 2px 7px; color: var(--text-secondary); }
 .stepper b { padding: 2px 6px; border-inline: 1px solid var(--border); font-weight: 600; }

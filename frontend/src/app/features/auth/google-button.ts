@@ -25,7 +25,7 @@ import { TranslocoPipe } from '@jsverse/transloco';
     }
     .google:hover:not(:disabled) { border-color: var(--border-strong); background: color-mix(in srgb, var(--text) 4%, transparent); }
     .google:disabled { opacity: .7; cursor: progress; }
-    .google:focus-visible { outline: none; border-color: var(--primary-400); box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary-400) 35%, transparent); }
+    .google:focus-visible { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 35%, transparent); }
     svg { width: 18px; height: 18px; }
   `,
 })

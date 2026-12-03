@@ -10,16 +10,16 @@ h2 { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; font-si
 
 /* Upload card: the page's one main element. */
 .input-card { position: relative; isolation: isolate; max-width: 680px; margin: 32px auto 0; padding: 20px; border: 1px solid var(--border); border-radius: 28px; background: var(--surface); box-shadow: var(--shadow-lg); }
-.input-card::before { content: ''; position: absolute; z-index: -1; inset: 10% 6% -6%; border-radius: 50%; background: var(--accent); filter: blur(64px); opacity: .18; pointer-events: none; }
+.input-card::before { content: ''; position: absolute; z-index: -1; inset: 10% 6% -6%; border-radius: 50%; background: var(--text); filter: blur(64px); opacity: .05; pointer-events: none; }
 
-.drop-zone { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; width: 100%; min-height: 280px; padding: 32px 20px; border: 2px dashed var(--primary-200); border-radius: 24px; background: linear-gradient(180deg, var(--accent-soft), var(--surface)); color: var(--text); font: inherit; cursor: pointer; transition: border-color .2s, background-color .2s, box-shadow .2s; }
-.drop-zone:hover { border-color: var(--primary-400); }
-.drop-zone:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 3px; }
+.drop-zone { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; width: 100%; min-height: 280px; padding: 32px 20px; border: 2px dashed var(--border-strong); border-radius: 24px; background: linear-gradient(180deg, var(--accent-soft), var(--surface)); color: var(--text); font: inherit; cursor: pointer; transition: border-color .2s, background-color .2s, box-shadow .2s; }
+.drop-zone:hover { border-color: var(--accent); }
+.drop-zone:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
 .drop-zone.dragging { border-style: solid; border-color: var(--accent); background: var(--accent-soft); box-shadow: 0 0 0 6px var(--accent-soft); }
 .drop-visual { position: relative; display: grid; place-items: center; width: 112px; height: 112px; margin-bottom: 14px; transition: transform .25s ease; }
 .dragging .drop-visual, .drop-zone:hover .drop-visual { transform: translateY(-6px); }
 .drop-ring { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); fill: none; stroke-width: 6; stroke-linecap: round; }
-.drop-ring .track { stroke: var(--primary-100); }
+.drop-ring .track { stroke: var(--border); }
 .drop-ring .value { stroke: var(--accent); stroke-dasharray: 339.3; stroke-dashoffset: 339.3; animation: ring-fill 3.2s ease-in-out infinite; }
 .drop-doc { width: 48px; height: 48px; fill: none; stroke: var(--accent); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .drop-title { font-size: 1.375rem; font-weight: 700; letter-spacing: -.02em; }
@@ -34,7 +34,7 @@ h2 { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; font-si
   .drop-visual, .drop-zone { transition: none; }
 }
 
-.file-card { display: flex; align-items: center; gap: 14px; padding: 16px; border: 1px solid var(--primary-200); border-radius: 18px; background: var(--accent-soft); }
+.file-card { display: flex; align-items: center; gap: 14px; padding: 16px; border: 1px solid var(--border-strong); border-radius: 18px; background: var(--accent-soft); }
 .file-icon { display: grid; flex-shrink: 0; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: var(--surface); }
 .file-icon svg { width: 24px; height: 24px; fill: none; stroke: var(--accent); stroke-width: 1.8; stroke-linejoin: round; }
 .file-meta { display: grid; flex: 1; min-width: 0; }
@@ -57,7 +57,7 @@ h2 { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; font-si
 .benefits svg { flex-shrink: 0; width: 18px; height: 18px; fill: none; stroke: var(--accent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .chips { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
 .chip { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-width: 0; padding: 10px 12px; border: 1px solid var(--border); border-radius: 14px; background: var(--surface); color: var(--text); font: inherit; text-align: left; cursor: pointer; transition: border-color .15s, background-color .15s; }
-.chip:hover:not(:disabled) { border-color: var(--primary-200); background: var(--accent-soft); }
+.chip:hover:not(:disabled) { border-color: var(--border-strong); background: var(--accent-soft); }
 .chip:disabled { opacity: .6; cursor: default; }
 .chip-title { overflow: hidden; font-size: var(--text-sm); font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
 .chip-ring { flex-shrink: 0; width: 36px; height: 36px; --ring-font: .6875rem; }
@@ -70,7 +70,7 @@ h2 { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; font-si
 .field-label { display: block; margin: 18px 0 6px; font-size: var(--text-sm); font-weight: 650; }
 .optional { color: var(--text-secondary); font-weight: 500; }
 textarea { display: block; width: 100%; padding: 12px 14px; border: 1px solid var(--border-strong); border-radius: 12px; background: var(--surface); color: var(--text); font: inherit; font-size: var(--text-base); line-height: 1.55; resize: vertical; }
-textarea:focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; }
+textarea:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
 .score-button { width: 100%; margin-top: 20px; }
 .error { margin-top: 16px; padding: 12px 14px; border: 1px solid color-mix(in srgb, var(--danger) 25%, transparent); border-radius: 12px; background: var(--danger-bg); color: var(--danger-text); font-size: var(--text-sm); }
 .retry-error { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }

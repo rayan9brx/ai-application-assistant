@@ -72,7 +72,7 @@ import { BuilderStore } from './builder-store';
     .picker { display: block; }
     .swatches { display: flex; flex-wrap: wrap; gap: 10px; background: transparent; }
     .swatch { width: 34px; min-height: 34px; padding: 0; border: 2px solid var(--surface); border-radius: 50%; background: var(--swatch); box-shadow: 0 0 0 1px var(--border-strong); }
-    .swatch.default { background: linear-gradient(135deg, var(--text) 50%, var(--primary-600) 50%); }
+    .swatch.default { background: linear-gradient(135deg, var(--text) 50%, var(--cv-blue) 50%); }
     .swatch[aria-checked='true'] { box-shadow: 0 0 0 2px var(--focus-ring); }
     .options { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
     .field { display: grid; gap: 4px; }

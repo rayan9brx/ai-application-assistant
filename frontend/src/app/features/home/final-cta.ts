@@ -90,16 +90,18 @@ const MATCH_SCORE = 89;
       position: relative; overflow: hidden;
       display: grid; grid-template-columns: minmax(0, 45fr) minmax(0, 55fr); gap: 48px;
       min-height: 560px; border-radius: var(--radius-box);
-      background: linear-gradient(135deg,
-        var(--primary-700) 0%, var(--primary-600) 55%, color-mix(in srgb, var(--primary-600) 70%, var(--white)) 100%);
+      border: 1px solid var(--border);
+      background: var(--stone-900);
     }
 
     .copy { align-self: center; padding: var(--section-pad) 0 var(--section-pad) max(var(--space-6), calc(var(--gutter) + var(--space-6))); color: var(--white); }
     h2 { max-width: 13ch; }
     .sub { max-width: 40ch; margin-top: var(--section-head-gap); color: var(--white); opacity: .9; }
     .actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-5); margin-top: var(--space-6); }
-    /* On the blue box the text link is white. */
+    /* On the black box: white text link, white button with black text. */
     .on-blue, .on-blue:hover { color: var(--white); }
+    .copy .cta-secondary { border-color: var(--white); background: var(--white); color: var(--stone-900); }
+    .copy .cta-secondary:hover { border-color: var(--stone-100); background: var(--stone-100); color: var(--stone-900); }
     .copy :focus-visible { outline-color: var(--white); }
 
     .visual { position: relative; min-height: 420px; }

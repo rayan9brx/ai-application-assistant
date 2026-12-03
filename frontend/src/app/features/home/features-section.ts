@@ -107,7 +107,7 @@ const IMPORT_CHECKS = [0, 1, 2, 3].map((i) => `home.features.import.checks.${i}`
         </li>
 
         <!-- 03 Keywords (highlighted) -->
-        <li class="card blue tall" appReveal (revealed)="play('keywords')" [class.play]="played().has('keywords')">
+        <li class="card ink tall" appReveal (revealed)="play('keywords')" [class.play]="played().has('keywords')">
           <p class="num">{{ 'home.features.keywords.num' | transloco }}</p>
           <h3>{{ 'home.features.keywords.title' | transloco }}</h3>
           <p class="desc">{{ 'home.features.keywords.desc' | transloco }}</p>
@@ -269,9 +269,9 @@ const IMPORT_CHECKS = [0, 1, 2, 3].map((i) => `home.features.import.checks.${i}`
     .note { margin-top: 20px; color: color-mix(in srgb, var(--text-secondary) 70%, var(--text)); font-size: var(--fs-caption); text-align: center; }
     svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
-    /* Highlighted blue card */
-    .blue { --border: var(--primary-600); background: var(--primary-600); color: var(--white); }
-    .blue .num, .blue .desc { color: var(--primary-50); }
+    /* Highlighted black card (Keywords) */
+    .ink { --border: var(--ink); background: var(--ink); color: var(--on-ink); }
+    .ink .num, .ink .desc { color: var(--on-ink-muted); }
 
     /* Shared mini parts */
     .line { display: block; height: 6px; margin-top: 8px; border-radius: 3px; background: var(--line); }
@@ -320,9 +320,9 @@ const IMPORT_CHECKS = [0, 1, 2, 3].map((i) => `home.features.import.checks.${i}`
     .keywords { justify-content: flex-start; }
     .keywords .kw { flex: 1; }
     .kw { display: grid; grid-auto-rows: minmax(30px, 1fr); gap: 8px; margin: 0; padding: 0; list-style: none; }
-    .kw li { display: flex; align-items: center; gap: 8px; padding: 4px 14px 4px 10px; border-radius: 10px; background: var(--primary-700); color: var(--white); font-size: var(--fs-small); font-weight: 600; }
-    .kw svg { width: 14px; height: 14px; padding: 2px; border-radius: 50%; background: var(--white); color: var(--primary-700); stroke-width: 3; }
-    .kw .missing { padding-left: 14px; border: 1px dashed var(--primary-200); background: transparent; color: var(--white); }
+    .kw li { display: flex; align-items: center; gap: 8px; padding: 4px 14px 4px 10px; border-radius: 10px; background: var(--on-ink-soft); color: var(--on-ink); font-size: var(--fs-small); font-weight: 600; }
+    .kw svg { width: 14px; height: 14px; padding: 2px; border-radius: 50%; background: var(--on-ink); color: var(--ink); stroke-width: 3; }
+    .kw .missing { padding-left: 14px; border: 1px dashed var(--on-ink-muted); background: transparent; color: var(--on-ink); }
 
     /* 04 Rewrite */
     .rewrite p { font-size: var(--fs-small); line-height: 1.5; }
@@ -374,7 +374,7 @@ const IMPORT_CHECKS = [0, 1, 2, 3].map((i) => `home.features.import.checks.${i}`
     @media (prefers-reduced-motion: no-preference) {
       .card { transition: border-color .2s, transform .2s, box-shadow .2s; }
       .card:hover { border-color: var(--border-strong); box-shadow: var(--shadow-md); transform: translateY(-2px); }
-      .blue:hover { border-color: var(--primary-700); }
+      .ink:hover { border-color: var(--ink); }
 
       .match b, .hl mark { transition: opacity .5s 1s, background-color .5s 1s; }
       .hl-2 mark { transition-delay: 1.3s; }

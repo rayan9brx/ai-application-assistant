@@ -25,7 +25,7 @@ const DISMISSED_KEY = 'rezumo.langBannerDismissed';
   styles: `
     .lang-banner { display: flex; align-items: center; justify-content: center; gap: var(--space-3); min-height: 40px; padding: 4px var(--gutter); background: var(--accent-soft); color: var(--accent-soft-text); font-size: var(--fs-small); font-weight: 500; }
     a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
-    a:focus-visible, .close:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; border-radius: var(--radius-sm); }
+    a:focus-visible, .close:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; border-radius: var(--radius-sm); }
     .close { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: var(--radius-sm); background: none; color: inherit; }
     .close:hover { background: color-mix(in srgb, currentColor 10%, transparent); }
     svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }

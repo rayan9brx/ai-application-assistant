@@ -27,17 +27,7 @@
  * 3. Semantic aliases built from 1 and 2 (--accent, --button-*, --pill-*, --score-*…).
  */
 :root {
-  /* 1. Palette (blue) */
-  --primary-50: #EFF4FF;
-  --primary-100: #DBE6FE;
-  --primary-200: #BFD3FE;
-  --primary-300: #93C5FD;
-  --primary-400: #3B82F6;
-  --primary-600: #2563EB;
-  --primary-700: #1D4ED8;
-  --primary-800: #1E40AF;
-  --primary-900: #1E3A8A;
-  /* Palette (warm neutrals) */
+  /* 1. Palette (warm neutrals; the site has no blue — accent is near-black) */
   --stone-50: #F7F6F3;
   --stone-100: #EFEDE8;
   --stone-200: #E4E1DA;
@@ -49,6 +39,9 @@
   /* CV accent swatches (user content, independent of the app theme). */
   --cv-indigo: #5B4FD6;
   --cv-navy: #282366;
+  /* The Modern/Creative CV templates' default accent and its light tint (CV content, not UI). */
+  --cv-blue: #2563EB;
+  --cv-blue-light: #DBE6FE;
   /* The Classic CV template's link colour (the usual hyperlink blue, as in the PDF). */
   --cv-link: #0563C1;
   /* The Classic CV template's font: self-hosted Carlito, metric-compatible with Calibri. */
@@ -125,17 +118,22 @@
   --surface-muted: var(--surface-subtle);
   --surface-raised: color-mix(in srgb, var(--text) 6%, var(--surface));
   --border-strong: color-mix(in srgb, var(--text) 20%, var(--surface));
-  --accent: var(--primary-600);
-  --accent-hover: var(--primary-700);
-  --accent-soft: var(--primary-50);
-  --accent-soft-text: var(--primary-800);
-  /* Primary buttons are near-black; blue (--accent) is only for links, focus rings, score highlights and the logo. */
+  /* Accent = near-black (links, focus rings, logo, selected states); tint = light warm gray. */
+  --accent: var(--stone-900);
+  --accent-hover: var(--black);
+  --accent-soft: var(--stone-100);
+  --accent-soft-text: var(--stone-900);
+  /* Dark "ink" surfaces (Keywords card, final CTA): the same in both themes, white text on top. */
+  --ink: var(--stone-900);
+  --on-ink: var(--white);
+  --on-ink-soft: color-mix(in srgb, var(--white) 10%, transparent);
+  --on-ink-muted: color-mix(in srgb, var(--white) 72%, transparent);
   --button-bg: var(--stone-900);
   --button-bg-hover: var(--black);
   --button-text: var(--white);
   --pill-bg: var(--accent-soft);
   --pill-text: var(--accent-soft-text);
-  --focus-ring: var(--primary-600);
+  --focus-ring: var(--stone-900);
   --overlay: color-mix(in srgb, var(--text) 45%, transparent);
   --shadow-color: color-mix(in srgb, var(--text) 8%, transparent);
   --shadow: 0 1px 3px color-mix(in srgb, var(--text) 6%, transparent);
@@ -144,10 +142,10 @@
   --shadow-md: 0 8px 24px color-mix(in srgb, var(--text) 8%, transparent);
   --shadow-float: 0 4px 20px color-mix(in srgb, var(--black) 6%, transparent);
   /* Homepage hero box: soft blue gradient built from the palette, border and glow behind the cards. */
-  --hero-from: var(--section-tint);
-  --hero-to: color-mix(in srgb, var(--section-tint) 50%, var(--surface));
+  --hero-from: var(--stone-100);
+  --hero-to: var(--stone-50);
   --hero-border: var(--border);
-  --hero-glow: color-mix(in srgb, var(--text) 4%, transparent);
+  --hero-glow: transparent;
   /* Scores: 0–39 low, 40–79 mid, 80–100 high (score-tone.ts decides which). */
   --score-low: var(--danger);
   --score-mid: var(--warning);
@@ -160,7 +158,7 @@
   color-scheme: dark;
   --bg: #0E1116;
   --surface: #161B22;
-  --section-tint: color-mix(in srgb, var(--primary-400) 6%, var(--bg));
+  --section-tint: color-mix(in srgb, var(--text) 4%, var(--bg));
   --border: #262C36;
   --text: #E6EDF3;
   --text-secondary: #8B949E;
@@ -169,16 +167,20 @@
   --surface-muted: color-mix(in srgb, var(--text) 4%, var(--surface));
   --surface-raised: color-mix(in srgb, var(--text) 8%, var(--surface));
   --border-strong: color-mix(in srgb, var(--text) 18%, var(--surface));
-  --accent: var(--primary-400);
-  --accent-hover: var(--primary-600);
-  --accent-soft: rgba(59, 130, 246, .15);
-  --accent-soft-text: var(--primary-300);
+  --accent: var(--text);
+  --accent-hover: var(--white);
+  --accent-soft: color-mix(in srgb, var(--text) 10%, transparent);
+  --accent-soft-text: var(--text);
+  --ink: var(--stone-900);
+  --on-ink: var(--white);
+  --on-ink-soft: color-mix(in srgb, var(--white) 10%, transparent);
+  --on-ink-muted: color-mix(in srgb, var(--white) 72%, transparent);
   --button-bg: var(--text);
   --button-bg-hover: var(--white);
   --button-text: var(--bg);
   --pill-bg: var(--accent-soft);
   --pill-text: var(--accent-soft-text);
-  --focus-ring: var(--primary-300);
+  --focus-ring: var(--text);
   --overlay: color-mix(in srgb, var(--black) 70%, transparent);
   --shadow-color: color-mix(in srgb, var(--black) 40%, transparent);
   --shadow: 0 4px 20px var(--shadow-color);
@@ -187,10 +189,10 @@
   --shadow-md: 0 8px 24px color-mix(in srgb, var(--black) 40%, transparent);
   --shadow-float: 0 4px 20px color-mix(in srgb, var(--black) 40%, transparent);
   --surface-subtle: var(--surface-raised);
-  --hero-from: color-mix(in srgb, var(--primary-400) 10%, var(--bg));
-  --hero-to: color-mix(in srgb, var(--primary-400) 4%, var(--bg));
+  --hero-from: color-mix(in srgb, var(--text) 6%, var(--bg));
+  --hero-to: var(--bg);
   --hero-border: var(--border);
-  --hero-glow: color-mix(in srgb, var(--primary-400) 12%, transparent);
+  --hero-glow: transparent;
   /* Status pills stay readable on dark surfaces: tinted backgrounds, light text. */
   --danger-bg: color-mix(in srgb, var(--danger) 18%, var(--surface));
   --danger-text: color-mix(in srgb, var(--danger) 45%, var(--text));
@@ -210,12 +212,12 @@ h1, h2, .display, .section-title { font-family: var(--font-display); font-weight
 h1 { font-size: clamp(1.6rem, 3vw, 2rem); }
 h2 { font-size: 1.25rem; }
 h3 { font-size: var(--text-base); }
-a { color: var(--accent); text-underline-offset: 4px; }
+a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
 a:hover { color: var(--accent-hover); }
 button, input { font: inherit; }
 button { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); min-height: 44px; padding: 10px 16px; border: 1px solid var(--border-strong); border-radius: var(--radius-sm); background: var(--surface); color: var(--text); font-size: var(--text-sm); font-weight: 600; cursor: pointer; text-align: center; line-height: 1.4; }
 button:disabled { background: var(--surface-muted); border-color: var(--border); color: var(--text-muted); cursor: not-allowed; }
-/* Buttons: .cta (primary: blue, white text) and .cta.cta-secondary (white, border, dark text). */
+/* Buttons: .cta (primary: near-black, white text) and .cta.cta-secondary (white, border, dark text). */
 .cta { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); min-height: 44px; padding: 10px 20px; border: 1px solid var(--button-bg); border-radius: var(--radius-sm); background: var(--button-bg); color: var(--button-text); font-size: var(--fs-body); font-weight: 600; line-height: 1.3; text-decoration: none; white-space: nowrap; transition: background-color .15s, border-color .15s; }
 .cta:hover:not(:disabled) { background: var(--button-bg-hover); border-color: var(--button-bg-hover); color: var(--button-text); }
 .cta:disabled { border-color: transparent; }
@@ -232,10 +234,10 @@ button:disabled { background: var(--surface-muted); border-color: var(--border);
 .section-title { max-width: 22ch; font-size: var(--fs-h2); line-height: 1.1; text-wrap: balance; }
 .card-title { font-size: var(--fs-h3); font-weight: 600; line-height: 1.3; letter-spacing: normal; }
 .section-lede { max-width: var(--section-lede-width); color: var(--text-secondary); font-size: var(--fs-body-lg); font-weight: 400; line-height: 1.6; text-wrap: pretty; }
-.eyebrow { margin: 0; color: var(--accent); font-size: var(--fs-caption); font-weight: 600; line-height: 1.4; letter-spacing: .08em; text-transform: uppercase; }
+.eyebrow { margin: 0; color: var(--text-secondary); font-size: var(--fs-caption); font-weight: 600; line-height: 1.4; letter-spacing: .08em; text-transform: uppercase; }
 .section-header { display: grid; justify-items: center; gap: var(--section-head-gap); text-align: center; }
-.text-link { display: inline-flex; align-items: center; gap: 6px; color: var(--accent); font-size: var(--fs-body); font-weight: 600; text-decoration: none; }
-.text-link:hover { color: var(--accent-hover); text-decoration: underline; }
+.text-link { display: inline-flex; align-items: center; gap: 6px; color: var(--accent); font-size: var(--fs-body); font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.text-link:hover { color: var(--accent-hover); }
 /* Public pages (home, pricing, SEO, legal): 16px body text. */
 .public-page { font-size: var(--fs-body); line-height: 1.6; }
 /* Mac-style window dots; size with --light-size. */
@@ -250,7 +252,7 @@ button:disabled { background: var(--surface-muted); border-color: var(--border);
 .example-badge { display: inline-flex; align-items: center; padding: 2px 8px; border: 1px solid color-mix(in srgb, currentColor 30%, transparent); border-radius: 999px; color: inherit; font-size: .6875rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; opacity: .75; }
 /* A call to action closing a section. */
 .section-cta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-4); font-size: var(--text-sm); }
-:where(a, button, [tabindex='-1']):focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 3px; }
+:where(a, button, [tabindex='-1']):focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
 [id] { scroll-margin-top: 96px; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
 /* The site container (see --container / --gutter). */

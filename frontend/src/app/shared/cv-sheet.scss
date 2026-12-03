@@ -15,9 +15,9 @@
 .sheet-shift { position: absolute; left: 0; width: 100%; }
 .sheet-mask { position: absolute; inset: auto 0 0 0; bottom: 0; background: var(--surface); }
 
-.page[data-template='modern'] { --name: 24px; --head: 11px; --lh: 1.48; --section: 12px; --name-color: var(--cv-accent, var(--primary-600)); --head-color: var(--cv-accent, var(--primary-600)); --bullet-color: var(--cv-accent, var(--primary-600)); --rule: .9px solid var(--cv-accent, var(--primary-600)); }
+.page[data-template='modern'] { --name: 24px; --head: 11px; --lh: 1.48; --section: 12px; --name-color: var(--cv-accent, var(--cv-blue)); --head-color: var(--cv-accent, var(--cv-blue)); --bullet-color: var(--cv-accent, var(--cv-blue)); --rule: .9px solid var(--cv-accent, var(--cv-blue)); }
 .page[data-template='compact'] { --m: 36px; --name: 17px; --body: 9.5px; --sub: 9px; --head: 10px; --lh: 1.35; --section: 6px; --after-head: 3px; --gap: 3px; --rule: .6px solid var(--border-strong); }
-.page[data-template='creative'] { --name: 24px; --head: 11px; --lh: 1.48; --section: 12px; --head-color: var(--cv-accent, var(--primary-600)); --bullet-color: var(--cv-accent, var(--primary-600)); --rule: 0; padding-top: 0; }
+.page[data-template='creative'] { --name: 24px; --head: 11px; --lh: 1.48; --section: 12px; --head-color: var(--cv-accent, var(--cv-blue)); --bullet-color: var(--cv-accent, var(--cv-blue)); --rule: 0; padding-top: 0; }
 
 p { margin: 0; }
 .head { margin-bottom: 4px; }
@@ -25,14 +25,14 @@ p { margin: 0; }
 .contact { color: var(--text-secondary); font-size: calc(var(--sub) * var(--fs, 1)); }
 .name + .contact { margin-top: 3px; }
 .page[data-template='compact'] .name + .contact { margin-top: 1px; }
-.page[data-template='creative'] .head { margin: 0 calc(-1 * var(--m)) 18px; padding: 24px var(--m) 24px; background: var(--cv-accent, var(--primary-600)); }
+.page[data-template='creative'] .head { margin: 0 calc(-1 * var(--m)) 18px; padding: 24px var(--m) 24px; background: var(--cv-accent, var(--cv-blue)); }
 .page[data-template='creative'] .name { color: var(--white); }
-.page[data-template='creative'] .contact { color: var(--primary-100); }
+.page[data-template='creative'] .contact { color: var(--cv-blue-light); }
 
 .heading { margin: calc(var(--section) * var(--sp, 1)) 0 calc(var(--after-head) * var(--sp, 1)); padding-bottom: 1px; border-bottom: var(--rule); color: var(--head-color); font-size: calc(var(--head) * var(--fs, 1)); font-weight: 650; letter-spacing: .02em; line-height: 1.42; }
 .body > .heading:first-child { margin-top: 0; }
 .page[data-template='creative'] .heading { display: flex; align-items: center; gap: 7px; }
-.page[data-template='creative'] .heading::before { content: ''; flex: none; width: 6px; height: 6px; background: var(--cv-accent, var(--primary-600)); }
+.page[data-template='creative'] .heading::before { content: ''; flex: none; width: 6px; height: 6px; background: var(--cv-accent, var(--cv-blue)); }
 .bullet { padding-left: 14px; margin-bottom: 1.5px; }
 /* The bullet hangs in the indent as inline text (no positioning), so PDF text stays in reading order. */
 .bullet::before { content: '•'; display: inline-block; width: 10px; margin-left: -10px; color: var(--bullet-color); }

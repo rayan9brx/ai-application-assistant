@@ -2,7 +2,7 @@
 .panel { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); border-radius: var(--radius-card); }
 .cards { grid-template-columns: 1fr 1fr; gap: 12px; padding-inline: 4px; }
 .card { display: block; overflow: hidden; border: 1px solid var(--border); border-radius: var(--radius-card); background: var(--surface); color: var(--text); text-decoration: none; transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease; }
-.card:hover { border-color: var(--primary-200); color: var(--text); box-shadow: var(--shadow-sm); transform: translateY(-2px); }
+.card:hover { border-color: var(--border-strong); color: var(--text); box-shadow: var(--shadow-sm); transform: translateY(-2px); }
 .thumb { border-bottom: 1px solid var(--border); pointer-events: none; }
 .card-foot { display: flex; align-items: center; gap: 8px; padding: 8px 10px; }
 .card-text { display: grid; min-width: 0; }

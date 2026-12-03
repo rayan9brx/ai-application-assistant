@@ -35,7 +35,7 @@ import { I18n, Lang } from '../core/i18n';
     a { display: inline-flex; align-items: center; justify-content: center; min-width: 32px; min-height: 32px; padding: 4px 6px; border-radius: var(--radius-sm); color: var(--text-secondary); text-decoration: none; }
     a:hover { color: var(--text); background: color-mix(in srgb, var(--text) 4%, transparent); }
     a.active { color: var(--text); }
-    a:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
+    a:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
     .sep { color: var(--border-strong); }
   `,
 })

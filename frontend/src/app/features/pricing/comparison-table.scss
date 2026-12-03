@@ -6,7 +6,7 @@ tbody tr:last-child > * { border-bottom: 0; }
 thead th { font-size: var(--fs-body); font-weight: 700; }
 tbody th { position: sticky; left: 0; z-index: 1; background: var(--surface); color: var(--text); font-weight: 500; text-align: left; }
 td { color: var(--text-secondary); font-weight: 500; }
-.highlighted { background: color-mix(in srgb, var(--primary-700) 4%, transparent); }
+.highlighted { background: color-mix(in srgb, var(--accent) 4%, transparent); }
 thead th.highlighted { color: var(--accent); }
 svg { display: inline-block; width: 20px; height: 20px; vertical-align: middle; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .yes { stroke: var(--accent); }

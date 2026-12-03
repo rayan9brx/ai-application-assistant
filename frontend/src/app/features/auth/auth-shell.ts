@@ -38,12 +38,12 @@ import { Logo } from '../../shared/logo';
       text-decoration: none; letter-spacing: -.2px;
     }
     .logo:hover { color: var(--text); }
-    .logo:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 4px; border-radius: 6px; }
+    .logo:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; border-radius: 6px; }
     .form-side { display: grid; grid-template-rows: 1fr auto; justify-items: center; align-items: center; gap: 32px; padding: 104px 32px 28px; }
     .legal { display: flex; gap: 8px; color: var(--text-muted); font-size: 12px; }
     .legal a { color: var(--text-muted); text-decoration: none; }
     .legal a:hover { color: var(--text); text-decoration: underline; }
-    .legal a:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 3px; border-radius: 4px; }
+    .legal a:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; border-radius: 4px; }
     .form-wrap { width: min(360px, 100%); }
     .preview-side { display: flex; align-items: center; padding: 64px 0 112px 48px; }
     @media (max-width: 960px) {

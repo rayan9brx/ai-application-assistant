@@ -250,8 +250,8 @@ export class AdminLive {
       if (this.destroyed) return;
       // Colours come from the theme tokens, resolved to real values for WebGL.
       const css = getComputedStyle(this.host.nativeElement);
-      const purple = css.getPropertyValue('--primary-600').trim();
-      const haze = css.getPropertyValue('--primary-100').trim();
+      const purple = css.getPropertyValue('--accent').trim();
+      const haze = css.getPropertyValue('--accent-soft').trim();
       const size = (p: object) => Math.sqrt((p as LivePlace).visitors);
       const globe = new Globe(this.globeEl().nativeElement, { animateIn: true })
         .globeImageUrl('/globe/earth-blue-marble.jpg')

@@ -32,9 +32,9 @@ let nextId = 0;
     :host { display: block; }
     fieldset { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 10px; margin: 0; padding: 0; border: 0; }
     .option { display: grid; gap: 6px; padding: 6px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); cursor: pointer; transition: border-color .15s, box-shadow .15s; }
-    .option:hover { border-color: var(--primary-200); }
+    .option:hover { border-color: var(--border-strong); }
     .option.selected { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
-    .option:has(input:focus-visible) { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
+    .option:has(input:focus-visible) { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
     .thumb { border: 1px solid var(--border); border-radius: 6px; pointer-events: none; }
     .option-name { font-size: var(--text-sm); font-weight: 600; text-align: center; }
     .selected .option-name { color: var(--accent); }

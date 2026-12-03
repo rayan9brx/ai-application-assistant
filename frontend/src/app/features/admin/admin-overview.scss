@@ -22,7 +22,7 @@ table td { padding: 8px 4px; }
 .flag { margin-right: 8px; font-size: 1.1rem; }
 .split { display: flex; height: 14px; border-radius: 999px; overflow: hidden; background: var(--surface-muted); }
 .split .mobile, .split-legend i.mobile { background: var(--accent); }
-.split .desktop, .split-legend i.desktop { background: var(--primary-400); }
+.split .desktop, .split-legend i.desktop { background: var(--accent); }
 .split-legend { display: flex; gap: var(--space-4); margin-top: var(--space-3); font-size: var(--text-sm); }
 .split-legend span { display: inline-flex; align-items: center; gap: 6px; }
 .split-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; }

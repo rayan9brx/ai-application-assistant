@@ -4,7 +4,7 @@
 .thumb { display: grid; align-content: start; gap: 4px; height: 150px; margin: 8px 8px 0; padding: 12px 10px; border-radius: 6px 6px 0 0; background: var(--text); }
 .thumb span { display: block; height: 3px; border-radius: 2px; background: var(--text-secondary); }
 .thumb .t-name { width: 55%; height: 6px; background: var(--surface-raised); }
-.thumb .t-role { width: 38%; height: 3px; margin-bottom: 4px; background: var(--primary-400); }
+.thumb .t-role { width: 38%; height: 3px; margin-bottom: 4px; background: var(--accent); }
 .thumb .t-rule { height: 2px; margin-block: 4px 2px; background: var(--text-secondary); width: 30%; }
 .thumb .short { width: 62%; }
 .thumb .mid { width: 80%; }
