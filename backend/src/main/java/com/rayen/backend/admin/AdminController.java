@@ -53,7 +53,14 @@ public class AdminController {
     /** Visitors, sign-ups and sign-up rate per traffic source, for the same ranges as /stats. */
     @GetMapping("/traffic-sources")
     public List<AdminService.TrafficSource> trafficSources(@RequestParam(defaultValue = "30d") String range) {
-        return admin.trafficSources(Range.parse(range));
+        try {
+            return admin.trafficSources(Range.parse(range));
+        } catch (org.springframework.dao.DataAccessException exception) {
+            // Logged with the database's reason (e.g. a missing column) so it shows in the server log.
+            org.slf4j.LoggerFactory.getLogger(AdminController.class).warn("Traffic sources failed: {}",
+                exception.getMostSpecificCause().getMessage());
+            throw new ResponseStatusException(HttpStatus.SERVICE_UNAVAILABLE, "Couldn't load traffic sources.");
+        }
     }
 
     /** Visitors seen in the last 2 minutes, from memory only. */

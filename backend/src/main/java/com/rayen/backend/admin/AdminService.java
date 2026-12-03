@@ -117,12 +117,13 @@ public class AdminService {
                 from auth.users u join public.profiles pr on pr.id = u.id
                 where u.created_at >= :from and pr.signup_source is not null and\s""" + ext("u.id") + """
                  group by pr.signup_source)
-            select coalesce(v.key, s.key) as key, coalesce(v.visitors, 0) as visitors, coalesce(s.signups, 0) as signups
+            select coalesce(v.key, s.key) as source, coalesce(v.visitors, 0) as visitor_count,
+                   coalesce(s.signups, 0) as signup_count
             from v full join s on s.key = v.key
-            order by visitors desc, signups desc, key limit 50""", p, (rs, i) -> {
-            long visitors = rs.getLong("visitors");
-            long signups = rs.getLong("signups");
-            return new TrafficSource(rs.getString("key"), visitors, signups,
+            order by 2 desc, 3 desc, 1 limit 50""", p, (rs, i) -> {
+            long visitors = rs.getLong("visitor_count");
+            long signups = rs.getLong("signup_count");
+            return new TrafficSource(rs.getString("source"), visitors, signups,
                 visitors == 0 ? null : Math.round(signups * 1000.0 / visitors) / 10.0);
         });
     }

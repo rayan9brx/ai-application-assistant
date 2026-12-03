@@ -66,7 +66,8 @@ const RANGES: { id: AdminRange; label: string }[] = [
 
       <section class="panel" aria-labelledby="sources-title">
         <h2 id="sources-title">Traffic sources <span class="muted">first page of each visit</span></h2>
-        @if (!sources().length) { <p class="muted">No visits yet.</p> }
+        @if (sourcesError()) { <p class="error" role="alert">Couldn't load traffic sources.</p> }
+        @else if (!sources().length) { <p class="muted">No visits yet.</p> }
         @else {
           <table>
             <thead>
@@ -160,6 +161,7 @@ export class AdminOverview {
   readonly range = signal<AdminRange>('30d');
   readonly stats = signal<AdminStats | null>(null);
   readonly sources = signal<TrafficSource[]>([]);
+  readonly sourcesError = signal(false);
   readonly loading = signal(false);
   readonly error = signal('');
   readonly flag = flag;
@@ -201,15 +203,27 @@ export class AdminOverview {
     this.error.set('');
     const id = ++this.request;
     try {
-      const [stats, sources] = await Promise.all([this.api.stats(range), this.api.trafficSources(range)]);
-      if (id === this.request) {
-        this.stats.set(stats);
-        this.sources.set(sources);
-      }
+      // Traffic sources load on their own, so their failure only affects their card.
+      void this.loadSources(range, id);
+      const stats = await this.api.stats(range);
+      if (id === this.request) this.stats.set(stats);
     } catch (error) {
       if (id === this.request) this.error.set(CvFlow.message(error, 'The statistics couldn’t be loaded.'));
     } finally {
       if (id === this.request) this.loading.set(false);
+    }
+  }
+
+  private async loadSources(range: AdminRange, id: number): Promise<void> {
+    this.sourcesError.set(false);
+    try {
+      const sources = await this.api.trafficSources(range);
+      if (id === this.request) this.sources.set(sources);
+    } catch {
+      if (id === this.request) {
+        this.sources.set([]);
+        this.sourcesError.set(true);
+      }
     }
   }
 
