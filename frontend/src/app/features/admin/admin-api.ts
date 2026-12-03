@@ -46,6 +46,13 @@ export interface KeyCount {
   key: string;
   count: number;
 }
+/** One traffic source; signupRate is a percentage, null without visitors. */
+export interface TrafficSource {
+  source: string;
+  visitors: number;
+  signups: number;
+  signupRate: number | null;
+}
 export interface AdminStats {
   range: string;
   from: string;
@@ -127,6 +134,9 @@ export class AdminApi {
 
   stats(range: AdminRange): Promise<AdminStats> {
     return this.get('/api/admin/stats', { range });
+  }
+  trafficSources(range: AdminRange): Promise<TrafficSource[]> {
+    return this.get('/api/admin/traffic-sources', { range });
   }
   onboarding(): Promise<AdminOnboardingStats> {
     return this.get('/api/admin/onboarding', {});

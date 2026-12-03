@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
-import { AdminApi, AdminRange, AdminStats, KeyCount, countryName, flag } from './admin-api';
+import { AdminApi, AdminRange, AdminStats, KeyCount, TrafficSource, countryName, flag } from './admin-api';
 import { AdminLineChart } from './admin-line-chart';
 import { CvFlow } from '../../core/cv-flow';
 
@@ -62,6 +62,29 @@ const RANGES: { id: AdminRange; label: string }[] = [
             </li>
           }
         </ol>
+      </section>
+
+      <section class="panel" aria-labelledby="sources-title">
+        <h2 id="sources-title">Traffic sources <span class="muted">first page of each visit</span></h2>
+        @if (!sources().length) { <p class="muted">No visits yet.</p> }
+        @else {
+          <table>
+            <thead>
+              <tr><th scope="col">Source</th><th scope="col" class="num">Visitors</th>
+                <th scope="col" class="num">Sign-ups</th><th scope="col" class="num">Sign-up rate</th></tr>
+            </thead>
+            <tbody>
+              @for (row of sources(); track row.source) {
+                <tr>
+                  <td><span class="ellipsis" [title]="row.source">{{ row.source }}</span></td>
+                  <td class="num">{{ n(row.visitors) }}</td>
+                  <td class="num">{{ n(row.signups) }}</td>
+                  <td class="num">{{ row.signupRate === null ? '–' : row.signupRate + '%' }}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        }
       </section>
 
       <div class="grid">
@@ -136,6 +159,7 @@ export class AdminOverview {
   readonly ranges = RANGES;
   readonly range = signal<AdminRange>('30d');
   readonly stats = signal<AdminStats | null>(null);
+  readonly sources = signal<TrafficSource[]>([]);
   readonly loading = signal(false);
   readonly error = signal('');
   readonly flag = flag;
@@ -177,8 +201,11 @@ export class AdminOverview {
     this.error.set('');
     const id = ++this.request;
     try {
-      const stats = await this.api.stats(range);
-      if (id === this.request) this.stats.set(stats);
+      const [stats, sources] = await Promise.all([this.api.stats(range), this.api.trafficSources(range)]);
+      if (id === this.request) {
+        this.stats.set(stats);
+        this.sources.set(sources);
+      }
     } catch (error) {
       if (id === this.request) this.error.set(CvFlow.message(error, 'The statistics couldn’t be loaded.'));
     } finally {

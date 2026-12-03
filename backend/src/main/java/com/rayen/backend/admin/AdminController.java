@@ -12,6 +12,7 @@ import java.time.Instant;
 import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
 import java.time.temporal.ChronoUnit;
+import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 import org.springframework.http.HttpHeaders;
@@ -47,6 +48,12 @@ public class AdminController {
     @GetMapping("/stats")
     public Stats stats(@RequestParam(defaultValue = "30d") String range) {
         return admin.stats(Range.parse(range));
+    }
+
+    /** Visitors, sign-ups and sign-up rate per traffic source, for the same ranges as /stats. */
+    @GetMapping("/traffic-sources")
+    public List<AdminService.TrafficSource> trafficSources(@RequestParam(defaultValue = "30d") String range) {
+        return admin.trafficSources(Range.parse(range));
     }
 
     /** Visitors seen in the last 2 minutes, from memory only. */

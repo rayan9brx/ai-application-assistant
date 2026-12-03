@@ -58,21 +58,47 @@ public class AnalyticsService {
         this.excludedIps = excludedIps.stream().map(String::strip).filter(ip -> !ip.isEmpty()).collect(java.util.stream.Collectors.toSet());
     }
 
-    /** Records one view; `userId` is set for signed-in visitors only to remember their country. */
-    public void record(String path, String referrer, String ip, String userAgent, String ownHost, UUID userId) {
+    /**
+     * Records one view; `userId` is set for signed-in visitors only, to remember their country and
+     * where they came from when they signed up. `entry` marks the first view of a visit, the only
+     * one that carries the referrer and UTM tags.
+     */
+    public void record(String path, boolean entry, String referrer, String utmSource, String utmCampaign,
+                       String ip, String userAgent, String ownHost, UUID userId) {
         String cleanPath = cleanPath(path);
         if (cleanPath == null || !counts(ip, userAgent)) return;
         GeoIp.Location location = geo.lookup(ip);
         String device = MOBILE.matcher(userAgent).find() ? "mobile" : "desktop";
         String hash = visitorHash(ip, userAgent);
+        String domain = entry ? referrerDomain(referrer, ownHost) : null;
+        String utm = entry ? TrafficSources.cleanTag(utmSource) : null;
+        String campaign = entry ? TrafficSources.cleanTag(utmCampaign) : null;
         jdbc.update("""
-            insert into public.page_views (path, country, city, referrer_domain, device_type, visitor_hash)
-            values (?, ?, ?, ?, ?, ?)""",
-            cleanPath, location.country(), location.city(), referrerDomain(referrer, ownHost), device, hash);
+            insert into public.page_views
+                (path, country, city, referrer_domain, device_type, visitor_hash, entry, utm_source, utm_campaign, source)
+            values (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+            cleanPath, location.country(), location.city(), domain, device, hash, entry, utm, campaign,
+            entry ? TrafficSources.group(utm, domain) : null);
         if (userId != null && location.country() != null) {
             jdbc.update("update public.profiles set country = ? where id = ? and country is distinct from ?",
                 location.country(), userId, location.country());
         }
+        if (userId != null) rememberSignupSource(userId, hash);
+    }
+
+    /**
+     * Once, for an account created in the last day: the source of this visitor's first visit in
+     * that day (same daily hash, so no lasting link to a person), else Direct.
+     */
+    private void rememberSignupSource(UUID userId, String hash) {
+        jdbc.update("""
+            update public.profiles p set signup_source = coalesce((
+                select v.source from public.page_views v
+                where v.visitor_hash = ? and v.entry and v.created_at >= now() - interval '1 day'
+                order by v.created_at limit 1), ?)
+            where p.id = ? and p.signup_source is null
+              and exists (select 1 from auth.users u where u.id = p.id and u.created_at >= now() - interval '1 day')""",
+            hash, TrafficSources.DIRECT, userId);
     }
 
     /** False for bots, requests without a user agent and excluded IPs; used by stats and the live view. */
@@ -156,13 +182,18 @@ public class AnalyticsService {
         return SAFE_PATH.matcher(path).matches() ? path : null;
     }
 
-    /** "news.ycombinator.com" from a referrer URL; null for our own site, typed URLs and junk. */
+    /**
+     * "news.ycombinator.com" from a referrer domain (or an older client's full URL); null for our
+     * own site (rezumo.eu and its subdomains, or the serving host), typed URLs and junk.
+     */
     static String referrerDomain(String referrer, String ownHost) {
         if (referrer == null || referrer.isBlank()) return null;
         try {
-            String host = URI.create(referrer.strip()).getHost();
+            String value = referrer.strip();
+            String host = URI.create(value.contains("://") ? value : "https://" + value).getHost();
             if (host == null) return null;
             host = stripWww(host.toLowerCase(Locale.ROOT));
+            if (TrafficSources.internal(host)) return null;
             if (ownHost != null && host.equals(stripWww(ownHost.toLowerCase(Locale.ROOT).replaceAll(":\\d+$", "")))) return null;
             return host.length() > 200 ? host.substring(0, 200) : host;
         } catch (IllegalArgumentException exception) {

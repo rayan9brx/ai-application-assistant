@@ -91,13 +91,45 @@ public class AdminService {
     public record OnboardingStats(long started, long completed, long skipped, List<Long> answered,
                                   List<Long> skippedAt, Map<String, List<Count>> answers) {}
 
-    public Stats stats(Range range) {
-        LocalDate today = LocalDate.now(zone);
+    /** Visitors are counted on entry views (first view of a visit); signupRate is a percentage, null without visitors. */
+    public record TrafficSource(String source, long visitors, long signups, Double signupRate) {}
+
+    /** The range's first instant, but never before the stats start. */
+    private Instant from(Range range, LocalDate today) {
         Instant start = scope.start();
         Instant rangeFrom = range == Range.ALL ? Instant.EPOCH
             : today.minusDays(range.days - 1L).atStartOfDay(zone).toInstant();
-        // Nothing before the stats start is ever counted.
-        Instant from = rangeFrom.isAfter(start) ? rangeFrom : start;
+        return rangeFrom.isAfter(start) ? rangeFrom : start;
+    }
+
+    /**
+     * Visitors and sign-ups per traffic source, most visitors first. Page views of admins, internal
+     * accounts and bots are never recorded; sign-ups by internal accounts are left out here.
+     */
+    public List<TrafficSource> trafficSources(Range range) {
+        var p = new MapSqlParameterSource("from", Timestamp.from(from(range, LocalDate.now(zone))));
+        return db.query("""
+            with v as (
+                select source as key, count(distinct visitor_hash) as visitors from public.page_views
+                where entry and source is not null and created_at >= :from group by source),
+            s as (
+                select pr.signup_source as key, count(*) as signups
+                from auth.users u join public.profiles pr on pr.id = u.id
+                where u.created_at >= :from and pr.signup_source is not null and\s""" + ext("u.id") + """
+                 group by pr.signup_source)
+            select coalesce(v.key, s.key) as key, coalesce(v.visitors, 0) as visitors, coalesce(s.signups, 0) as signups
+            from v full join s on s.key = v.key
+            order by visitors desc, signups desc, key limit 50""", p, (rs, i) -> {
+            long visitors = rs.getLong("visitors");
+            long signups = rs.getLong("signups");
+            return new TrafficSource(rs.getString("key"), visitors, signups,
+                visitors == 0 ? null : Math.round(signups * 1000.0 / visitors) / 10.0);
+        });
+    }
+
+    public Stats stats(Range range) {
+        LocalDate today = LocalDate.now(zone);
+        Instant from = from(range, today);
         var p = new MapSqlParameterSource("from", Timestamp.from(from)).addValue("tz", zone.getId());
 
         // Page views hold no user id: internal accounts' views are never recorded (TrackingController).

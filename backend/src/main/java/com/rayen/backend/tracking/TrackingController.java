@@ -36,7 +36,9 @@ public class TrackingController {
         this.jwtDecoder = jwtDecoder;
     }
 
-    public record PageView(@NotBlank @Size(max = 500) String path, @Size(max = 2000) String referrer) {}
+    /** `entry` is the first view of a visit; only it sends `referrer` (a domain) and the UTM tags. */
+    public record PageView(@NotBlank @Size(max = 500) String path, Boolean entry, @Size(max = 2000) String referrer,
+                           @Size(max = 200) String utmSource, @Size(max = 200) String utmCampaign) {}
 
     @PostMapping("/api/track")
     @ResponseStatus(HttpStatus.NO_CONTENT)
@@ -45,7 +47,10 @@ public class TrackingController {
             UUID user = userFromToken(jwtDecoder, request.getHeader(HttpHeaders.AUTHORIZATION));
             // Page views store no user id, so internal accounts (admins included) are dropped here.
             if (user != null && admins.isInternal(user)) return;
-            analytics.record(view.path(), view.referrer(), request.getRemoteAddr(),
+            // Older clients send no `entry` flag: a view with a referrer was their first.
+            boolean entry = view.entry() != null ? view.entry() : view.referrer() != null;
+            analytics.record(view.path(), entry, view.referrer(), view.utmSource(), view.utmCampaign(),
+                request.getRemoteAddr(),
                 request.getHeader(HttpHeaders.USER_AGENT), request.getServerName(), user);
         } catch (RuntimeException exception) {
             log.warn("Page view not recorded: {}", exception.getClass().getSimpleName());
