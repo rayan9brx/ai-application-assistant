@@ -202,19 +202,19 @@ const englishRoutes: Routes = [
 const germanRoutes: Routes = [
   {
     path: 'lebenslauf-an-stellenanzeige-anpassen',
-    title: 'Lebenslauf an Stellenanzeige anpassen — Rezumo',
+    title: 'Lebenslauf an Stellenanzeige anpassen · Rezumo',
     data: { contentPage: 'tailor-de' },
     loadComponent: contentPage,
   },
   {
     path: 'lebenslauf-ats-check',
-    title: 'Lebenslauf ATS-Check kostenlos — Rezumo',
+    title: 'Lebenslauf ATS-Check kostenlos · Rezumo',
     data: { contentPage: 'ats-de' },
     loadComponent: contentPage,
   },
   {
     path: 'lebenslauf-werkstudent',
-    title: 'Lebenslauf für Werkstudenten — Rezumo',
+    title: 'Lebenslauf für Werkstudenten · Rezumo',
     data: { contentPage: 'werkstudent-de' },
     loadComponent: contentPage,
   },
