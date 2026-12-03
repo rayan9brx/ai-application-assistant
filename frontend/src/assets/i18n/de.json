@@ -42,7 +42,12 @@
     "examples": "Beispiele",
     "accountMenu": "Kontomenü von {{name}}",
     "openMenu": "Menü öffnen",
-    "closeMenu": "Menü schließen"
+    "closeMenu": "Menü schließen",
+    "language": "Sprache: {{name}}",
+    "darkMode": "Zum dunklen Modus wechseln",
+    "lightMode": "Zum hellen Modus wechseln",
+    "theme": "Dunkler Modus",
+    "languageLabel": "Sprache"
   },
   "menu": {
     "columns": {

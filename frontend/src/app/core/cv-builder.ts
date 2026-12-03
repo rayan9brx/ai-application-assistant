@@ -134,7 +134,7 @@ export const ACCENTS: readonly { id: AccentId; label: string; token: string }[] 
   { id: 'amber', label: 'Amber', token: 'var(--warning-text)' },
 ];
 export const FONTS: readonly { id: FontId; label: string; stack: string }[] = [
-  { id: 'sans', label: 'Sans', stack: 'var(--font)' },
+  { id: 'sans', label: 'Sans', stack: 'var(--font-cv)' },
   { id: 'serif', label: 'Serif', stack: "Georgia, 'Times New Roman', serif" },
   { id: 'humanist', label: 'Humanist', stack: "Calibri, Candara, 'Segoe UI', Optima, Arial, sans-serif" },
 ];

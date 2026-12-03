@@ -1,7 +1,8 @@
-import { Component, ElementRef, computed, inject, input, signal, viewChild } from '@angular/core';
+import { Component, ElementRef, afterNextRender, computed, inject, input, signal, viewChild } from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { AdminRole } from '../core/admin-role';
-import { I18n, LocalizePath } from '../core/i18n';
+import { I18n, Lang, LocalizePath } from '../core/i18n';
+import { ThemeService } from '../core/theme';
 import { LangSwitch } from './lang-switch';
 import { Logo } from '../shared/logo';
 import { APP_NAME } from '../core/brand';
@@ -21,23 +22,63 @@ export interface NavLink {
   templateUrl: './navbar.html',
   styleUrl: './navbar.scss',
   host: {
-    '(keydown.escape)': 'closeMenu(true); closeAccount(true)',
+    '(keydown.escape)': 'closeMenu(true); closeAccount(true); closeLang(true)',
     '(document:click)': 'outsideClick($event)',
+    '(window:scroll)': 'onScroll()',
   },
 })
 export class Navbar {
   readonly links = input.required<readonly NavLink[]>();
   readonly menuOpen = signal(false);
   readonly accountOpen = signal(false);
+  readonly langOpen = signal(false);
+  /** Past ~40px of scrolling the bar turns into the floating pill. */
+  readonly scrolled = signal(false);
+  readonly theme = inject(ThemeService);
+  readonly i18n = inject(I18n);
+  readonly langOptions: readonly { lang: Lang; code: string; name: string }[] = [
+    { lang: 'en', code: 'EN', name: 'English' },
+    { lang: 'de', code: 'DE', name: 'Deutsch' },
+  ];
+  readonly currentLang = computed(() => this.langOptions.find((o) => o.lang === this.i18n.lang()) ?? this.langOptions[0]!);
   readonly auth = inject(AuthService);
   /** Shows the Admin link; the backend enforces the role itself. */
   readonly role = inject(AdminRole);
   readonly appName = APP_NAME;
   private readonly navigation = inject(Navigation);
-  private readonly i18n = inject(I18n);
   private readonly menuButton = viewChild.required<ElementRef<HTMLButtonElement>>('menuButton');
   private readonly accountButton = viewChild<ElementRef<HTMLButtonElement>>('accountButton');
   private readonly accountMenu = viewChild<ElementRef<HTMLElement>>('accountMenu');
+  private readonly langButton = viewChild<ElementRef<HTMLButtonElement>>('langButton');
+  private readonly langMenu = viewChild<ElementRef<HTMLElement>>('langMenu');
+
+  constructor() {
+    afterNextRender(() => this.onScroll());
+  }
+
+  onScroll(): void {
+    const scrolled = scrollY > 40;
+    if (scrolled !== this.scrolled()) this.scrolled.set(scrolled);
+  }
+
+  toggleTheme(): void {
+    this.theme.set(this.theme.dark() ? 'light' : 'dark');
+  }
+
+  toggleLang(): void {
+    this.langOpen.update((open) => !open);
+  }
+
+  closeLang(restoreFocus = false): void {
+    if (!this.langOpen()) return;
+    this.langOpen.set(false);
+    if (restoreFocus) this.langButton()?.nativeElement.focus();
+  }
+
+  pickLang(lang: Lang): void {
+    this.i18n.remember(lang);
+    this.langOpen.set(false);
+  }
 
   /** Up to two initials from the name, or the first letter of the email. */
   readonly initials = computed(() => {
@@ -78,6 +119,7 @@ export class Navbar {
 
   outsideClick(event: MouseEvent): void {
     const target = event.target as Node;
+    if (!this.langButton()?.nativeElement.contains(target) && !this.langMenu()?.nativeElement.contains(target)) this.closeLang();
     if (this.accountButton()?.nativeElement.contains(target)) return;
     if (this.accountMenu()?.nativeElement.contains(target) && !(target as Element).closest?.('a, button'))
       return;

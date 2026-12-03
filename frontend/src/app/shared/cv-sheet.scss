@@ -4,7 +4,7 @@
  */
 :host { position: relative; display: block; overflow: hidden; background: var(--surface); }
 .page { --m: 50px; --name: 20px; --body: 10.5px; --sub: 10px; --head: 11.5px; --lh: 1.45; --section: 10px; --after-head: 6px; --gap: 5px; --name-color: var(--text); --head-color: var(--text); --bullet-color: var(--text); --rule: .6px solid var(--text);
-  width: 595px; min-height: 842px; padding: var(--m); background: var(--surface); color: var(--text); font-family: var(--cv-font, var(--font)); font-size: calc(var(--body) * var(--fs, 1)); line-height: var(--lh); overflow-wrap: anywhere; transform: scale(var(--scale, 0)); transform-origin: top left; opacity: 0; transition: opacity .15s; }
+  width: 595px; min-height: 842px; padding: var(--m); background: var(--surface); color: var(--text); font-family: var(--cv-font, var(--font-cv)); font-size: calc(var(--body) * var(--fs, 1)); line-height: var(--lh); overflow-wrap: anywhere; transform: scale(var(--scale, 0)); transform-origin: top left; opacity: 0; transition: opacity .15s; }
 :host(.ready) .page { opacity: 1; }
 :host(.cropped) .page { position: absolute; inset: 0 auto auto 0; }
 

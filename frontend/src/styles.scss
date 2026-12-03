@@ -2,7 +2,15 @@
 @font-face { font-family: Carlito; src: url('/fonts/Carlito-Regular.ttf') format('truetype'); font-weight: 400; font-style: normal; font-display: swap; }
 @font-face { font-family: Carlito; src: url('/fonts/Carlito-Bold.ttf') format('truetype'); font-weight: 700; font-style: normal; font-display: swap; }
 @font-face { font-family: Carlito; src: url('/fonts/Carlito-Italic.ttf') format('truetype'); font-weight: 400; font-style: italic; font-display: swap; }
-/* Inter (SIL OFL 1.1, see public/fonts/Inter-OFL.txt), self-hosted for GDPR (no Google Fonts): the one UI font, 400/500/600/700 only. */
+/*
+ * UI fonts, self-hosted for GDPR (no Google Fonts), SIL OFL 1.1 (see public/fonts/*-OFL.txt):
+ * Figtree (variable, 400–600) for all text, Newsreader 500 for headlines (display, h1, h2).
+ */
+@font-face { font-family: Figtree; src: url('/fonts/Figtree-Latin.woff2') format('woff2'); font-weight: 400 600; font-style: normal; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: Figtree; src: url('/fonts/Figtree-LatinExt.woff2') format('woff2'); font-weight: 400 600; font-style: normal; font-display: swap; unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: Newsreader; src: url('/fonts/Newsreader-Medium-Latin.woff2') format('woff2'); font-weight: 500; font-style: normal; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: Newsreader; src: url('/fonts/Newsreader-Medium-LatinExt.woff2') format('woff2'); font-weight: 500; font-style: normal; font-display: swap; unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+/* Inter (SIL OFL 1.1, see public/fonts/Inter-OFL.txt): kept only for the CV templates' sans font, so CV previews don't change. */
 @font-face { font-family: Inter; src: url('/fonts/Inter-Regular.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
 @font-face { font-family: Inter; src: url('/fonts/Inter-Medium.woff2') format('woff2'); font-weight: 500; font-style: normal; font-display: swap; }
 @font-face { font-family: Inter; src: url('/fonts/Inter-SemiBold.woff2') format('woff2'); font-weight: 600; font-style: normal; font-display: swap; }
@@ -29,6 +37,13 @@
   --primary-700: #1D4ED8;
   --primary-800: #1E40AF;
   --primary-900: #1E3A8A;
+  /* Palette (warm neutrals) */
+  --stone-50: #F7F6F3;
+  --stone-100: #EFEDE8;
+  --stone-200: #E4E1DA;
+  --stone-500: #9A968E;
+  --stone-600: #5E5B55;
+  --stone-900: #1C1B19;
   --white: #FFFFFF;
   --black: #000000;
   /* CV accent swatches (user content, independent of the app theme). */
@@ -59,7 +74,13 @@
   /* Site container: one width for header, footer and every public section, so edges line up. */
   --container: 1280px;
   --gutter: 32px;
-  --font: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font: Figtree, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  /* Headlines (display, h1, h2). */
+  --font-display: Newsreader, Georgia, 'Times New Roman', serif;
+  --display-weight: 500;
+  --display-tracking: -.01em;
+  /* CV sheets keep their own fonts (Classic: Carlito, see --font-cv-classic). */
+  --font-cv: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --text-sm: .8125rem;
   --text-base: .9375rem;
   --text-lg: 1.125rem;
@@ -90,25 +111,27 @@
   --success-text: #15803D;
 
   /* 2. Light theme (default) */
-  --bg: #F8FAFC;
-  --surface: #FFFFFF;
-  --border: #E2E8F0;
+  --bg: var(--stone-50);
+  --surface: var(--white);
+  --surface-subtle: var(--stone-100);
+  --border: var(--stone-200);
   /* Soft blue tint for feature boxes on the light page (toolkit, pricing CTA). */
-  --section-tint: #EEF3FB;
-  --text: #0F172A;
-  --text-secondary: #475569;
-  --text-muted: #94A3B8;
+  --section-tint: var(--stone-100);
+  --text: var(--stone-900);
+  --text-secondary: var(--stone-600);
+  --text-muted: var(--stone-500);
 
   /* 3. Semantic aliases */
-  --surface-muted: color-mix(in srgb, var(--text) 3%, var(--surface));
+  --surface-muted: var(--surface-subtle);
   --surface-raised: color-mix(in srgb, var(--text) 6%, var(--surface));
   --border-strong: color-mix(in srgb, var(--text) 20%, var(--surface));
   --accent: var(--primary-600);
   --accent-hover: var(--primary-700);
   --accent-soft: var(--primary-50);
   --accent-soft-text: var(--primary-800);
-  --button-bg: var(--primary-600);
-  --button-bg-hover: var(--primary-700);
+  /* Primary buttons are near-black; blue (--accent) is only for links, focus rings, score highlights and the logo. */
+  --button-bg: var(--stone-900);
+  --button-bg-hover: var(--black);
   --button-text: var(--white);
   --pill-bg: var(--accent-soft);
   --pill-text: var(--accent-soft-text);
@@ -119,11 +142,12 @@
   --shadow-lg: 0 20px 48px color-mix(in srgb, var(--text) 12%, transparent);
   --shadow-sm: 0 1px 2px color-mix(in srgb, var(--text) 6%, transparent);
   --shadow-md: 0 8px 24px color-mix(in srgb, var(--text) 8%, transparent);
+  --shadow-float: 0 4px 20px color-mix(in srgb, var(--black) 6%, transparent);
   /* Homepage hero box: soft blue gradient built from the palette, border and glow behind the cards. */
-  --hero-from: color-mix(in srgb, var(--primary-600) 5%, var(--section-tint));
+  --hero-from: var(--section-tint);
   --hero-to: color-mix(in srgb, var(--section-tint) 50%, var(--surface));
-  --hero-border: color-mix(in srgb, var(--primary-600) 8%, var(--border));
-  --hero-glow: color-mix(in srgb, var(--primary-600) 10%, transparent);
+  --hero-border: var(--border);
+  --hero-glow: color-mix(in srgb, var(--text) 4%, transparent);
   /* Scores: 0–39 low, 40–79 mid, 80–100 high (score-tone.ts decides which). */
   --score-low: var(--danger);
   --score-mid: var(--warning);
@@ -149,9 +173,9 @@
   --accent-hover: var(--primary-600);
   --accent-soft: rgba(59, 130, 246, .15);
   --accent-soft-text: var(--primary-300);
-  --button-bg: var(--primary-400);
-  --button-bg-hover: var(--primary-600);
-  --button-text: var(--white);
+  --button-bg: var(--text);
+  --button-bg-hover: var(--white);
+  --button-text: var(--bg);
   --pill-bg: var(--accent-soft);
   --pill-text: var(--accent-soft-text);
   --focus-ring: var(--primary-300);
@@ -161,6 +185,8 @@
   --shadow-lg: 0 24px 60px color-mix(in srgb, var(--black) 45%, transparent);
   --shadow-sm: 0 1px 2px color-mix(in srgb, var(--black) 30%, transparent);
   --shadow-md: 0 8px 24px color-mix(in srgb, var(--black) 40%, transparent);
+  --shadow-float: 0 4px 20px color-mix(in srgb, var(--black) 40%, transparent);
+  --surface-subtle: var(--surface-raised);
   --hero-from: color-mix(in srgb, var(--primary-400) 10%, var(--bg));
   --hero-to: color-mix(in srgb, var(--primary-400) 4%, var(--bg));
   --hero-border: var(--border);
@@ -180,8 +206,9 @@ html { scroll-behavior: smooth; background: var(--bg); overflow-x: clip; }
 body { margin: 0; background: var(--bg); color: var(--text); font: var(--text-base)/1.65 var(--font); }
 p, h1, h2, h3 { margin: 0; }
 h1, h2, h3 { line-height: 1.3; font-weight: 600; }
-h1 { font-size: clamp(1.6rem, 3vw, 2rem); letter-spacing: -.8px; }
-h2 { font-size: 1.25rem; letter-spacing: -.4px; }
+h1, h2, .display, .section-title { font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: var(--display-tracking); }
+h1 { font-size: clamp(1.6rem, 3vw, 2rem); }
+h2 { font-size: 1.25rem; }
 h3 { font-size: var(--text-base); }
 a { color: var(--accent); text-underline-offset: 4px; }
 a:hover { color: var(--accent-hover); }
@@ -201,8 +228,8 @@ button:disabled { background: var(--surface-muted); border-color: var(--border);
  * (body-lg), .eyebrow (the label above every section headline), .text-link (blue link + →).
  * Section header pattern: .section-header > .eyebrow → .section-title → .section-lede, 16px gaps.
  */
-.display { font-size: var(--fs-display); font-weight: 700; line-height: 1.05; letter-spacing: -.02em; text-wrap: balance; }
-.section-title { max-width: 22ch; font-size: var(--fs-h2); font-weight: 700; line-height: 1.1; letter-spacing: -.015em; text-wrap: balance; }
+.display { font-size: var(--fs-display); line-height: 1.05; text-wrap: balance; }
+.section-title { max-width: 22ch; font-size: var(--fs-h2); line-height: 1.1; text-wrap: balance; }
 .card-title { font-size: var(--fs-h3); font-weight: 600; line-height: 1.3; letter-spacing: normal; }
 .section-lede { max-width: var(--section-lede-width); color: var(--text-secondary); font-size: var(--fs-body-lg); font-weight: 400; line-height: 1.6; text-wrap: pretty; }
 .eyebrow { margin: 0; color: var(--accent); font-size: var(--fs-caption); font-weight: 600; line-height: 1.4; letter-spacing: .08em; text-transform: uppercase; }

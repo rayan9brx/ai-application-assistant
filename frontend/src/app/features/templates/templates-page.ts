@@ -63,7 +63,7 @@ const COLORS = [
 ] as const;
 
 const FONTS = [
-  { id: 'sans', label: 'templatesPage.fonts.sans', value: 'var(--font)' },
+  { id: 'sans', label: 'templatesPage.fonts.sans', value: 'var(--font-cv)' },
   { id: 'serif', label: 'templatesPage.fonts.serif', value: "Georgia, 'Times New Roman', serif" },
   { id: 'arial', label: 'templatesPage.fonts.arial', value: 'Arial, Helvetica, sans-serif' },
 ] as const;

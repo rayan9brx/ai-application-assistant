@@ -1,5 +1,5 @@
 import { DOCUMENT } from '@angular/common';
-import { DestroyRef, Injectable, effect, inject, signal } from '@angular/core';
+import { DestroyRef, Injectable, computed, effect, inject, signal } from '@angular/core';
 
 export type ThemeChoice = 'light' | 'dark' | 'system';
 
@@ -15,6 +15,8 @@ const DARK_QUERY = '(prefers-color-scheme: dark)';
 export class ThemeService {
   readonly choice = signal<ThemeChoice>(readChoice());
   private readonly osDark = signal(false);
+  /** Whether the dark theme is showing (the choice, or the OS for System). */
+  readonly dark = computed(() => this.choice() === 'dark' || (this.choice() === 'system' && this.osDark()));
 
   constructor() {
     const root = inject(DOCUMENT).documentElement;
@@ -28,9 +30,7 @@ export class ThemeService {
     }
 
     effect(() => {
-      const choice = this.choice();
-      const dark = choice === 'dark' || (choice === 'system' && this.osDark());
-      root.classList.toggle('theme-dark', dark);
+      root.classList.toggle('theme-dark', this.dark());
     });
   }
 

@@ -32,7 +32,6 @@ export class App {
   private readonly path = computed(() => unprefixed(this.navigation.path()));
   readonly navLinks: NavLink[] = [
     { href: '/#features', label: 'nav.features' },
-    { href: '/#problem', label: 'nav.whyAts' },
     { href: '/pricing', label: 'nav.pricing' },
   ];
   /** Log-in and sign-up are full-screen pages without the site's navbar and footer. */
