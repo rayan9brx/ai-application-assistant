@@ -1,19 +1,19 @@
 :host { display: block; }
 .ats { position: relative; margin-top: 64px; }
 .ats-tab { position: absolute; z-index: 1; top: 0; left: 50%; padding: 7px 16px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface-raised); color: var(--text-secondary); font-size: .8125rem; font-weight: 600; white-space: nowrap; transform: translate(-50%, -50%); display: inline-flex; align-items: center; gap: 8px; }
-.ats-panel { padding: 40px 32px 32px; border: 1px solid var(--border); border-radius: 24px; background: var(--surface); }
+.ats-panel { padding: 40px 32px 32px; }
 
 .platforms ul { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 28px; margin: 0; padding: 0 12px; list-style: none; }
 .platforms li { display: flex; align-items: center; height: 24px; color: var(--text-secondary); font-size: 1.0625rem; font-weight: 700; letter-spacing: -.3px; white-space: nowrap; opacity: .6; }
 .platforms img { display: block; height: 24px; width: auto; filter: grayscale(1); }
 .platforms-caption { max-width: 60ch; margin: 14px auto 0; color: var(--text-secondary); font-size: .75rem; line-height: 1.5; text-align: center; }
 
-.ats-inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; margin-top: 28px; padding: 28px; border: 1px solid var(--border); border-radius: 18px; background: var(--bg); }
+.ats-inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; margin-top: 28px; padding: 28px; border: 1px solid var(--card-border); border-radius: 18px; background: var(--surface); }
 
 .cv-column { position: relative; min-width: 0; margin: 0; }
 /* A white A4-style page that fades out at the bottom. */
 .cv { position: relative; max-height: 720px; overflow: hidden; border-radius: 4px; box-shadow: 0 1px 3px color-mix(in srgb, var(--text) 10%, transparent), 0 12px 32px -8px color-mix(in srgb, var(--text) 16%, transparent); }
-.cv::after { content: ""; position: absolute; inset: auto 0 0; height: 80px; background: linear-gradient(transparent, var(--bg)); pointer-events: none; }
+.cv::after { content: ""; position: absolute; inset: auto 0 0; height: 80px; background: linear-gradient(transparent, var(--surface)); pointer-events: none; }
 .filtered-badge { position: absolute; z-index: 1; top: -12px; left: 16px; padding: 5px 12px; border-radius: 999px; background: var(--danger-bg); color: var(--danger-text); font-size: .75rem; font-weight: 700; box-shadow: 0 4px 12px color-mix(in srgb, var(--danger) 20%, transparent); }
 .page-tag { position: absolute; z-index: 1; top: 10px; right: 10px; padding: 1px 7px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); color: var(--text-secondary); font-size: .625rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; }
 
@@ -43,7 +43,7 @@
 .revealed .reveal { opacity: 1; transform: none; }
 
 @media (max-width: 900px) {
-  .ats-panel { padding: 36px 16px 16px; border-radius: 20px; }
+  .ats-panel { padding: 36px 16px 16px; }
   .platforms ul { justify-content: center; gap: 8px 22px; padding: 0; }
   .platforms li { font-size: 1rem; }
   .ats-inner { grid-template-columns: 1fr; gap: 28px; padding: 20px 16px; }

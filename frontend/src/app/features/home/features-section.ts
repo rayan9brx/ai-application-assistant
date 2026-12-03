@@ -23,7 +23,7 @@ const MISSING_KEYWORDS = ['Docker', 'GraphQL'];
 const IMPORT_CHECKS = [0, 1, 2, 3].map((i) => `home.features.import.checks.${i}`);
 
 /**
- * "The whole toolkit": a dark rounded box with a bento grid of feature cards. Each card's
+ * "The whole toolkit": a section (no box) with a bento grid of feature cards. Each card's
  * HTML/CSS visual plays once when it scrolls into view (final state at once for reduced motion).
  */
 @Component({
@@ -247,8 +247,6 @@ const IMPORT_CHECKS = [0, 1, 2, 3].map((i) => `home.features.import.checks.${i}`
       --line: color-mix(in srgb, var(--text) 8%, var(--surface));
       --line-strong: color-mix(in srgb, var(--text) 18%, var(--surface));
       padding: 64px;
-      border-radius: var(--radius-box);
-      background: var(--section-tint);
       color: var(--text);
     }
 

@@ -1,8 +1,8 @@
-/* A full-width rounded box, 12px from the screen edges (50cqw = half the app-shell width). */
+/* Full width, 12px from the screen edges (50cqw = half the app-shell width); no box, sits on the page. */
 :host { display: block; margin: var(--space-3) calc(50% - 50cqw + var(--space-3)) 0; }
-.hero-box { padding: var(--section-pad) 64px; border: 1px solid var(--hero-border); border-radius: var(--radius-box); background: radial-gradient(circle at 75% 40%, var(--hero-glow), transparent 60%), linear-gradient(135deg, var(--hero-from), var(--hero-to)); }
+.hero-box { padding: var(--section-pad) 64px; }
 /* Inside the box, content lines up with the site container (the box itself is 12px in). */
-.hero { display: grid; grid-template-columns: minmax(0, 11fr) minmax(0, 9fr); align-items: center; gap: 56px; max-width: calc(var(--container) - 24px); margin-inline: auto; padding-inline: max(20px, calc(var(--gutter) - 12px)); }
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 56px; max-width: calc(var(--container) - 24px); margin-inline: auto; padding-inline: max(20px, calc(var(--gutter) - 12px)); }
 .copy { display: flex; flex-direction: column; align-items: flex-start; }
 h1 { max-width: 16ch; color: var(--text); }
 .lede { margin-top: var(--space-5); }
@@ -10,13 +10,13 @@ h1 { max-width: 16ch; color: var(--text); }
 .trust { display: flex; flex-wrap: nowrap; gap: var(--space-2) 20px; margin: 28px 0 0; padding: 0; list-style: none; color: var(--text-secondary); font-size: var(--fs-small); }
 .trust li { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
 .trust svg { width: 16px; height: 16px; fill: none; stroke: var(--success-text); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-@media (max-width: 900px) {
+@media (max-width: 1100px) {
   .hero { grid-template-columns: minmax(0, 1fr); gap: var(--space-7); }
   .visual { max-width: 560px; width: 100%; margin-inline: auto; }
 }
 /* One line on desktop; wraps where the text column gets too narrow for it. */
 @media (max-width: 1180px) { .trust { flex-wrap: wrap; } }
 @media (max-width: 640px) {
-  .hero-box { padding: var(--section-pad) var(--space-5); border-radius: var(--radius-box); }
+  .hero-box { padding: var(--section-pad) var(--space-5); }
   .actions .cta { width: 100%; }
 }

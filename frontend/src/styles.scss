@@ -108,6 +108,8 @@
   --surface: var(--white);
   --surface-subtle: var(--stone-100);
   --border: var(--stone-200);
+  /* Homepage cards (hero, ATS example): white with the light border; see dark override. */
+  --card-border: var(--border);
   /* Soft blue tint for feature boxes on the light page (toolkit, pricing CTA). */
   --section-tint: var(--stone-100);
   --text: var(--stone-900);
@@ -157,9 +159,10 @@
 .theme-dark {
   color-scheme: dark;
   --bg: #0E1116;
-  --surface: #161B22;
+  --surface: #1A1A18;
   --section-tint: color-mix(in srgb, var(--text) 4%, var(--bg));
   --border: #262C36;
+  --card-border: color-mix(in srgb, var(--white) 8%, transparent);
   --text: #E6EDF3;
   --text-secondary: #8B949E;
   --text-muted: #7D8590;

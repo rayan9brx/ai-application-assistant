@@ -31,7 +31,7 @@ const ADDED = ['React', 'Scrum', 'CI/CD'];
           </ul>
         </div>
 
-        <div class="card cv theme-light">
+        <div class="card cv">
           <div class="cv-head">
             <div>
               <p class="cv-name">Taylor Brooks</p>
@@ -59,9 +59,9 @@ const ADDED = ['React', 'Scrum', 'CI/CD'];
   styles: `
     :host { display: block; }
     .visual { position: relative; margin: 0; }
-    .cards { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); align-items: center; gap: 0; }
-    .card { padding: 24px; border: 1px solid var(--border); border-radius: var(--radius-card); background: var(--surface); box-shadow: var(--shadow-md); }
-    .job { margin-right: -28px; transform: rotate(-2deg); }
+    .cards { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(320px, 1.4fr); align-items: center; gap: 0; }
+    .card { padding: 24px; border: 1px solid var(--card-border); border-radius: var(--radius-card); background: var(--surface); box-shadow: var(--shadow-md); }
+    .job { margin-right: -56px; transform: rotate(-2deg); }
     .cv { position: relative; z-index: 1; padding: 28px; color: var(--text); }
     .label { display: inline-flex; padding: 2px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent-soft-text); font-size: var(--fs-caption); font-weight: 700; text-transform: uppercase; letter-spacing: .05em; }
     .job-title { margin-top: 12px; font-size: var(--fs-body); font-weight: 600; line-height: 1.3; }
@@ -72,6 +72,8 @@ const ADDED = ['React', 'Scrum', 'CI/CD'];
     li b { color: var(--text); font-weight: 600; }
     .dot { flex: none; width: 5px; height: 5px; border-radius: 50%; background: var(--border-strong); }
     .cv-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 14px; margin-bottom: 14px; border-bottom: 1px solid var(--border); }
+    .cv-head > div { min-width: 0; }
+    .cv-name, .cv .meta { white-space: nowrap; }
     .cv-name { font-size: var(--fs-body-lg); font-weight: 700; letter-spacing: -.02em; }
     .ring { --ring-font: 19px; --ring-stroke: 3.4; flex: none; width: 76px; height: 76px; }
     .line { display: block; height: 8px; margin-top: 10px; border-radius: 4px; background: var(--surface-raised); }
@@ -85,7 +87,8 @@ const ADDED = ['React', 'Scrum', 'CI/CD'];
     @media (max-width: 560px) {
       .cards { grid-template-columns: minmax(0, 1fr); }
       .job { margin: 0 24px -24px 0; transform: rotate(-1.5deg); }
-      .cv { margin-left: 24px; }
+      .cv { min-width: 0; margin-left: 24px; padding: 22px; }
+      .cv-head { flex-wrap: wrap; }
     }
     @media (prefers-reduced-motion: reduce) { .chip.added { transition: none; } }
   `,
