@@ -68,6 +68,10 @@ export class AppShell {
   readonly mobile = signal(matchMedia(MOBILE).matches);
   /** On small screens the closed drawer is off-screen, so keep it out of the tab order. */
   readonly drawerHidden = computed(() => this.mobile() && !this.drawerOpen());
+  /** Desktop rail: opened (240px, over the content) while hovered or focused from the keyboard. */
+  readonly railOpen = signal(false);
+  private railTimer: ReturnType<typeof setTimeout> | undefined;
+  private railHovered = false;
   readonly initial = computed(() => (this.auth.displayName().trim()[0] ?? '?').toUpperCase());
 
   constructor() {
@@ -85,6 +89,7 @@ export class AppShell {
       this.navigation.search();
       this.drawerOpen.set(false);
       this.openMenu.set(null);
+      this.setRail(false, 0);
       void this.usage.refresh();
     });
     // Scoring, fixing and tailoring use AI: refresh once each finishes.
@@ -103,6 +108,32 @@ export class AppShell {
 
   active(item: AppNavItem): boolean {
     return isActive(item, this.path(), this.navigation.search());
+  }
+
+  /** Opens and closes the rail ~100ms after the pointer enters or leaves, so passing over it does nothing. */
+  hoverRail(inside: boolean): void {
+    this.railHovered = inside;
+    if (inside || !this.host.nativeElement.querySelector('.sidebar')?.matches(':focus-within')) this.setRail(inside, 100);
+  }
+
+  /** Keyboard focus opens the rail, so its labels and bottom links are reachable. */
+  focusRail(event: FocusEvent): void {
+    if ((event.target as Element).matches(':focus-visible')) this.setRail(true, 0);
+  }
+
+  blurRail(event: FocusEvent): void {
+    const next = event.relatedTarget as Node | null;
+    if (!this.railHovered && !(event.currentTarget as Element).contains(next)) this.setRail(false, 0);
+  }
+
+  private setRail(open: boolean, delay: number): void {
+    clearTimeout(this.railTimer);
+    if (this.mobile()) {
+      this.railOpen.set(false);
+      return;
+    }
+    if (delay) this.railTimer = setTimeout(() => this.railOpen.set(open), delay);
+    else this.railOpen.set(open);
   }
 
   openDrawer(): void {

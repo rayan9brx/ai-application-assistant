@@ -5,22 +5,28 @@
   @if (drawerOpen()) {
     <div class="scrim" aria-hidden="true" (click)="closeDrawer()"></div>
   }
-  <aside class="sidebar" id="app-sidebar" [attr.aria-label]="'shell.app' | transloco" [attr.inert]="drawerHidden() ? '' : null">
+  <!-- Desktop: a 64px icon rail that opens over the content on hover (or keyboard focus). Mobile: a drawer. -->
+  <aside class="sidebar" id="app-sidebar" [class.expanded]="railOpen()" [attr.aria-label]="'shell.app' | transloco"
+    [attr.inert]="drawerHidden() ? '' : null" (mouseenter)="hoverRail(true)" (mouseleave)="hoverRail(false)"
+    (focusin)="focusRail($event)" (focusout)="blurRail($event)">
     <div class="sidebar-top">
-      <a class="logo" [href]="'/dashboard' | lp" [attr.aria-label]="'shell.dashboardHome' | transloco: { name: appName }"><app-logo [size]="26" /></a>
+      <a class="logo" [href]="'/dashboard' | lp" [attr.aria-label]="'shell.dashboardHome' | transloco: { name: appName }"><app-logo [size]="26" [showName]="railOpen() || mobile()" /></a>
       <button type="button" class="icon-button close" [attr.aria-label]="'nav.closeMenu' | transloco" (click)="closeDrawer()">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
       </button>
     </div>
 
-    <a class="new-cv" [href]="'/builder/new' | lp"><span aria-hidden="true">+</span> {{ 'shell.newCv' | transloco }}</a>
+    <a class="new-cv" [href]="'/builder/new' | lp" [attr.data-tip]="'shell.newCv' | transloco">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+      <span class="nav-label">{{ 'shell.newCv' | transloco }}</span>
+    </a>
 
     <nav [attr.aria-label]="'shell.mainNav' | transloco">
       <ul role="list">
         @for (item of nav; track item.label) {
           <li>
             <a class="nav-item" [href]="item.href | lp" [class.active]="active(item)" [class.highlight]="item.highlight"
-              [attr.aria-current]="active(item) ? 'page' : null">
+              [attr.aria-current]="active(item) ? 'page' : null" [attr.data-tip]="item.label | transloco">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path [attr.d]="item.icon" /></svg>
               <span class="nav-label">{{ item.label | transloco }}</span>
             </a>
