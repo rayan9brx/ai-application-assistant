@@ -5,7 +5,6 @@ import java.io.Writer;
 import java.util.Map;
 import org.apache.pdfbox.Loader;
 import org.apache.pdfbox.pdmodel.encryption.InvalidPasswordException;
-import org.apache.pdfbox.text.PDFTextStripper;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.*;
@@ -38,19 +37,30 @@ public class CvExtractionController {
                 throw invalidPdf();
             }
             try (var document = Loader.loadPDF(bytes)) {
-                if (document.isEncrypted()) {
+                // Many CV tools encrypt with an owner password only (no password to open): those are
+                // read when they allow text extraction; a real password or a copy ban is refused.
+                if (document.isEncrypted() && !document.getCurrentAccessPermission().canExtractContent()) {
                     throw protectedPdf();
                 }
+                document.setAllSecurityToBeRemoved(true);
                 var output = new LimitedTextWriter();
-                new PDFTextStripper().writeText(document, output);
-                return new ExtractionResponse(usable(output.toString()));
+                PdfText.write(document, output);
+                String text = output.toString().lines().map(PdfText::bullets)
+                    .collect(java.util.stream.Collectors.joining("\n"));
+                return new ExtractionResponse(usable(text));
             }
         } catch (InvalidPasswordException exception) {
             throw protectedPdf();
-        } catch (IOException | IllegalArgumentException exception) {
+        } catch (ExtractionException exception) {
+            throw exception;
+        } catch (IOException | RuntimeException exception) {
+            // The real cause goes to the log (never the document's text); the user gets a clear message.
+            log.warn("PDF extraction failed ({} bytes): {}", file.getSize(), exception.toString(), exception);
             throw invalidPdf();
         }
     }
+
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(CvExtractionController.class);
 
     // Scanned (image-only) documents have no text layer to extract.
     private String usable(String text) {
@@ -62,8 +72,10 @@ public class CvExtractionController {
     }
 
     // PDFBox uses the platform line separator and pads lines with spaces; return plain \n lines.
+    // A Word tab (title ⇥ dates) becomes the same three spaces PdfText writes for a wide gap.
     static String normalize(String text) {
-        return text.lines().map(String::stripTrailing).collect(java.util.stream.Collectors.joining("\n")).strip();
+        return text.lines().map(line -> line.replace("\t", "   ").stripTrailing())
+            .collect(java.util.stream.Collectors.joining("\n")).strip();
     }
 
     private String docxText(byte[] bytes) {
@@ -72,6 +84,7 @@ public class CvExtractionController {
         } catch (DocxText.TooLongException exception) {
             throw tooLong();
         } catch (IOException | RuntimeException exception) {
+            log.warn("Word extraction failed: {}", exception.toString(), exception);
             throw new ExtractionException(HttpStatus.BAD_REQUEST, "INVALID_DOCX",
                 "This Word file couldn't be read. Save it again as .docx or PDF, or paste your CV text.");
         }

@@ -26,7 +26,7 @@
   @if (editingContact()) {
     <div class="grid">
       @for (field of contactFields; track field.key) {
-        <label [class.wide]="field.key === 'links'">
+        <label [class.wide]="field.key === 'website'">
           <span>{{ field.label | transloco }}</span>
           <input [type]="field.type" [placeholder]="field.placeholder | transloco" [value]="content.contact[field.key]"
             (input)="setContact(field.key, value($event))" />

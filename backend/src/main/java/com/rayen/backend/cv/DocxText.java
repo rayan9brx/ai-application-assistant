@@ -46,10 +46,22 @@ final class DocxText {
         try {
             XMLStreamReader reader = factory.createXMLStreamReader(xml);
             boolean inText = false;
+            // A list paragraph (bulleted or numbered: w:numPr, or a list style) becomes a "• " line.
+            int paragraphStart = 0;
+            boolean listItem = false;
             while (reader.hasNext()) {
                 int event = reader.next();
                 if (event == XMLStreamReader.START_ELEMENT && WORD_NS.equals(reader.getNamespaceURI())) {
                     switch (reader.getLocalName()) {
+                        case "p" -> {
+                            paragraphStart = text.length();
+                            listItem = false;
+                        }
+                        case "numPr" -> listItem = true;
+                        case "pStyle" -> {
+                            String style = reader.getAttributeValue(WORD_NS, "val");
+                            if (style != null && style.matches("(?i).*(list|aufz[aä]hlung|bullet).*")) listItem = true;
+                        }
                         case "t" -> inText = true;
                         case "tab" -> text.append('\t');
                         case "br", "cr" -> text.append('\n');
@@ -57,7 +69,11 @@ final class DocxText {
                     }
                 } else if (event == XMLStreamReader.END_ELEMENT && WORD_NS.equals(reader.getNamespaceURI())) {
                     if ("t".equals(reader.getLocalName())) inText = false;
-                    if ("p".equals(reader.getLocalName())) text.append('\n');
+                    if ("p".equals(reader.getLocalName())) {
+                        if (listItem) bullet(text, paragraphStart);
+                        listItem = false;
+                        text.append('\n');
+                    }
                 } else if (event == XMLStreamReader.CHARACTERS && inText) {
                     text.append(reader.getText());
                 }
@@ -67,6 +83,16 @@ final class DocxText {
             throw new IOException("Invalid document.xml", exception);
         }
         return text.toString();
+    }
+
+    /** Starts the paragraph from `start` with "• ", unless it is empty or already has a marker. */
+    private static void bullet(StringBuilder text, int start) {
+        String paragraph = text.substring(start);
+        String body = paragraph.stripLeading();
+        if (body.isEmpty()) return;
+        body = body.replaceFirst("^[-•*–▪●◦]\\s*", "");
+        text.setLength(start);
+        text.append("• ").append(body);
     }
 
     static class TooLongException extends RuntimeException {}

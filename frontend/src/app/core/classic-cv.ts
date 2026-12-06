@@ -38,15 +38,15 @@ export interface ClassicCv {
 }
 
 const SECTION =
-  /^(professional |work |career )?(summary|profile|about me|experience|employment|employment history|work history|education|skills|technical skills|key skills|skills & interests|projects|certifications|certificates|languages|interests|awards|awards & scholarships|volunteering|volunteering & leadership|publications|references|zusammenfassung|profil|kurzprofil|berufserfahrung|erfahrung|praxiserfahrung|ausbildung|bildung|kenntnisse|fähigkeiten|kompetenzen|projekte|sprachen|zertifikate|interessen)\s*:?$/i;
-export const SUMMARY = /^(professional |career )?(summary|profile|about me|zusammenfassung|profil|kurzprofil)$/i;
+  /^(professional |work |career )?(summary|profile|about me|experience|employment|employment history|work history|education|skills|technical skills|key skills|skills & interests|projects|certifications|certificates|languages|interests|awards|awards & scholarships|volunteering|volunteering & leadership|publications|references|zusammenfassung|profil|kurzprofil|über mich|bildungsweg|studium|praktika|praktikum|weiterbildungen|weiterbildung|fähigkeiten|berufserfahrung|erfahrung|praxiserfahrung|ausbildung|bildung|kenntnisse|fähigkeiten|kompetenzen|projekte|sprachen|zertifikate|interessen)\s*:?$/i;
+export const SUMMARY = /^(professional |career )?(summary|profile|about me|zusammenfassung|profil|kurzprofil|über mich)$/i;
 /**
  * Headings that aren't in SECTION or in capitals: up to two words before a section word, then
  * optionally "& …" ("Selected Projects", "Certificates & Further Training"). The section word may
  * end a German compound ("Hochschulprojekte", "Praxiserfahrung", "IT-Kenntnisse").
  */
 const LOOSE_SECTION =
-  /^(?:[\p{L}-]+ ){0,2}[\p{L}-]*?(summary|profile|experience|employment|education|studies|skills|competencies|expertise|projects|certifications|certificates|further training|trainings|courses|languages|interests|awards|scholarships|honou?rs|volunteering|leadership|publications|references|zusammenfassung|profil|kurzprofil|berufserfahrung|erfahrung|praxiserfahrung|ausbildung|bildung|studium|kenntnisse|fähigkeiten|kompetenzen|projekte|sprachen|zertifikate|weiterbildungen?|fortbildungen?|interessen|ehrenamt)(?: ?(?:&|and|und|\/) ?[^\d,@]{1,30})?:?$/iu;
+  /^(?:[\p{L}-]+ ){0,2}[\p{L}-]*?(summary|profile|experience|employment|education|studies|skills|competencies|expertise|projects|certifications|certificates|further training|trainings|courses|languages|interests|awards|scholarships|honou?rs|volunteering|leadership|publications|references|zusammenfassung|profil|kurzprofil|berufserfahrung|erfahrung|praxiserfahrung|ausbildung|bildungsweg|bildung|studium|praktika|praktikum|kenntnisse|fähigkeiten|kompetenzen|projekte|sprachen|zertifikate|weiterbildungen?|fortbildungen?|interessen|ehrenamt)(?: ?(?:&|and|und|\/) ?[^\d,@]{1,30})?:?$/iu;
 const SKILLS = /skill|kenntnisse|fähigkeit|kompetenz|languages|sprachen|interest|interessen/i;
 export const CERTIFICATES = /certif|zertifikat|training|weiterbildung|fortbildung|course|kurse/i;
 /** A bullet line: "- ", "• ", "–" … (no space needed after a bullet symbol, e.g. "•Text" from a PDF). */
@@ -61,11 +61,12 @@ const LABEL = /^([^:]{1,40}):\s+(\S.*)$/;
 /** A long sentence-like line: the summary, never part of the header. */
 export const isProse = (line: string) =>
   line.length > 60 && !/@|https?:|www\.|linkedin|github|\s[·|•]\s/i.test(line);
-const SEPARATOR = /\s+[·|•]\s+/;
+/** Between contact items: "·", "|" or "•" (with or without spaces), or a wide gap from a PDF. */
+export const SEPARATOR = /\s*[·|•]\s*|\s{3,}/;
 const EMAIL = /^[\w.+-]+@[\w-]+(\.[\w-]+)+$/;
 const PHONE = /^\+?[\d\s()/.-]{6,}$/;
 const URL = /(https?:\/\/\S+|www\.\S+|(linkedin\.com|github\.com|gitlab\.com|xing\.com)\/\S*|[\w.+-]+@[\w-]+(\.[\w-]+)+)/gi;
-const ORDER: ContactKind[] = ['location', 'email', 'phone', 'linkedin', 'github', 'link'];
+const ORDER: ContactKind[] = ['email', 'phone', 'location', 'linkedin', 'github', 'link'];
 
 export function isHeading(line: string): boolean {
   if (line.length > 40 || line.endsWith('.')) return false;
@@ -165,7 +166,8 @@ export function contactKind(item: string): ContactKind {
   if (EMAIL.test(item)) return 'email';
   if (lower.includes('linkedin.')) return 'linkedin';
   if (lower.includes('github.')) return 'github';
-  if (lower.startsWith('http') || lower.startsWith('www.') || /^[\w-]+(\.[\w-]+)+\/\S*$/.test(lower)) return 'link';
+  // A URL, or a bare domain such as "max-mustermann.de".
+  if (lower.startsWith('http') || lower.startsWith('www.') || /^[\w-]+(\.[\w-]+)*\.[a-z]{2,}(\/\S*)?$/.test(lower)) return 'link';
   if (PHONE.test(item) && (item.match(/\d/g)?.length ?? 0) >= 6) return 'phone';
   return 'location';
 }

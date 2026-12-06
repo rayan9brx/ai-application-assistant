@@ -1,4 +1,4 @@
-import { CERTIFICATES, PROJECTS, TRAILING_YEAR, isHeading, isProse } from './classic-cv';
+import { BULLET, CERTIFICATES, PROJECTS, TRAILING_YEAR, isHeading, isProse } from './classic-cv';
 
 /**
  * The CV templates, the sample CV used to show them, and the example CVs. The ids match the
@@ -229,7 +229,6 @@ export interface ParsedCv {
   blocks: CvBlock[];
 }
 
-const BULLET = /^\s*[-•*–▪●]\s+/;
 const ENTRY = /^(.*\S)\s{2,}(\S.{0,34})$/;
 
 /** Headings, header and certificate dates follow the Classic reading (classic-cv.ts). */

@@ -48,7 +48,9 @@ export class ContentEditor {
     { key: 'email', label: 'builder.editor.contact.email', type: 'email', placeholder: 'builder.editor.contactPlaceholders.email' },
     { key: 'phone', label: 'builder.editor.contact.phone', type: 'tel', placeholder: 'builder.editor.contactPlaceholders.phone' },
     { key: 'location', label: 'builder.editor.contact.location', type: 'text', placeholder: 'builder.editor.contactPlaceholders.location' },
-    { key: 'links', label: 'builder.editor.contact.links', type: 'text', placeholder: 'builder.editor.contactPlaceholders.links' },
+    { key: 'linkedin', label: 'builder.editor.contact.linkedin', type: 'text', placeholder: 'builder.editor.contactPlaceholders.linkedin' },
+    { key: 'github', label: 'builder.editor.contact.github', type: 'text', placeholder: 'builder.editor.contactPlaceholders.github' },
+    { key: 'website', label: 'builder.editor.contact.website', type: 'text', placeholder: 'builder.editor.contactPlaceholders.website' },
   ];
 
   constructor() {

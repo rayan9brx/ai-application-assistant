@@ -1414,14 +1414,18 @@
         "email": "E-Mail",
         "phone": "Telefon",
         "location": "Wohnort",
-        "links": "Links"
+        "linkedin": "LinkedIn",
+        "github": "GitHub",
+        "website": "Website"
       },
       "contactPlaceholders": {
         "location": "Hamburg",
         "name": "Jonas Weber",
         "email": "du@beispiel.de",
         "phone": "+49 40 5550 1234",
-        "links": "linkedin.com/in/…, github.com/…"
+        "linkedin": "linkedin.com/in/…",
+        "github": "github.com/…",
+        "website": "max-mustermann.de"
       },
       "moreLinks": "Weitere Links",
       "linkLabelPlaceholder": "Portfolio",

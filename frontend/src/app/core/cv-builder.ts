@@ -52,9 +52,12 @@ export interface BuilderContact {
   name: string;
   email: string;
   phone: string;
+  /** City (or city, country). */
   location: string;
-  links: string;
-  /** Extra links (portfolio, website, Xing…), at most MAX_EXTRA_LINKS. */
+  linkedin: string;
+  github: string;
+  website: string;
+  /** Extra links (portfolio, Xing…), at most MAX_EXTRA_LINKS. */
   extraLinks: ExtraLink[];
 }
 
@@ -180,7 +183,7 @@ function asProject(entry: BuilderEntry): BuilderEntry {
 export function emptyContent(template: CvTemplateId = DEFAULT_TEMPLATE): BuilderContent {
   return {
     version: 1,
-    contact: { name: '', email: '', phone: '', location: '', links: '', extraLinks: [] },
+    contact: { name: '', email: '', phone: '', location: '', linkedin: '', github: '', website: '', extraLinks: [] },
     sections: SECTIONS.map((s) => ({ kind: s.kind, hidden: false, text: '', entries: [] })),
     design: { ...DEFAULT_DESIGN, template },
   };
@@ -192,17 +195,21 @@ export function normalizeContent(raw: unknown, template: CvTemplateId): BuilderC
   const value = raw as Partial<BuilderContent>;
   const base = emptyContent(template);
   const str = (v: unknown) => (typeof v === 'string' ? v : '');
-  const contact = (value.contact ?? {}) as Partial<BuilderContact>;
+  const contact = (value.contact ?? {}) as Partial<BuilderContact> & { links?: unknown };
   base.contact = {
     name: str(contact.name),
     email: str(contact.email),
     phone: str(contact.phone),
     location: str(contact.location),
-    links: str(contact.links),
+    linkedin: str(contact.linkedin),
+    github: str(contact.github),
+    website: str(contact.website),
     extraLinks: (Array.isArray(contact.extraLinks) ? contact.extraLinks : [])
       .map((link) => ({ label: str(link?.label), url: str(link?.url) }))
       .slice(0, MAX_EXTRA_LINKS),
   };
+  // Migration: the old single "links" field is split into LinkedIn, GitHub, website and extra links.
+  for (const link of str(contact.links).split(/[,\n]/).map(clean).filter(Boolean)) addLink(base.contact, link);
   const saved = Array.isArray(value.sections) ? value.sections : [];
   const known = saved.filter((s) => SECTIONS.some((info) => info.kind === s?.kind));
   const order = [...known.map((s) => s.kind), ...SECTIONS.map((s) => s.kind)].filter(
@@ -321,7 +328,7 @@ export function toCvText(content: BuilderContent): string {
       const label = clean(link.label).replace(/:/g, '');
       return label ? `${label}: ${clean(link.url)}` : clean(link.url);
     });
-  const contactLine = [contact.email, contact.phone, contact.location, ...contact.links.split(/[,\n]/), ...extra]
+  const contactLine = [contact.email, contact.phone, contact.location, contact.linkedin, contact.github, contact.website, ...extra]
     .map(clean)
     .filter(Boolean)
     .join(' · ');
@@ -362,12 +369,13 @@ export function toCvText(content: BuilderContent): string {
 
 /* Text → structured, to prefill the builder from an uploaded (or checked) CV. */
 
+// Order matters: certificates before education ("Weiterbildungen" contains "bildung").
 const HEADING_KINDS: [RegExp, SectionKind][] = [
   [/volunteer|leadership|ehrenamt/i, 'volunteering'],
-  [/summary|profile|about|zusammenfassung|profil/i, 'summary'],
-  [/experience|employment|work|career|berufserfahrung|erfahrung/i, 'experience'],
-  [/education|ausbildung|bildung|studies/i, 'education'],
+  [/summary|profile|about|zusammenfassung|profil|über mich/i, 'summary'],
   [/certif|zertifikat|licen|training|weiterbildung|fortbildung|course|kurse/i, 'certifications'],
+  [/experience|employment|work|career|berufserfahrung|erfahrung|praktik/i, 'experience'],
+  [/education|ausbildung|bildung|studium|studies/i, 'education'],
   [/award|scholarship|honou?r|auszeichnung/i, 'awards'],
   [/project|projekt/i, 'projects'],
   [/publication|publikation/i, 'publications'],
@@ -382,7 +390,20 @@ export function kindForHeading(heading: string): SectionKind | null {
 
 const EMAIL = /[\w.+-]+@[\w-]+\.[\w.-]+/;
 const PHONE = /^\+?[\d\s()/.-]{7,}$/;
-const LINK = /(https?:\/\/|www\.|linkedin\.com|github\.com|\.\w{2,}\/)/i;
+/** A URL, or a bare domain such as "max-mustermann.de". */
+const LINK = /(https?:\/\/|www\.|linkedin\.com|github\.com|\.\w{2,}\/|^[\w-]+(\.[\w-]+)*\.[a-z]{2,}$)/i;
+
+/** "Tel.: ", "E-Mail: ", "LinkedIn: "… before a contact value. */
+const CONTACT_LABEL = /^(tel(efon)?|phone|mobil(e)?|handy|e-?mail|mail|adresse|address|wohnort|linkedin|github|web(site|seite)?|homepage)\s*\.?\s*:\s*/i;
+
+/** Puts a link into LinkedIn, GitHub or website, the first free one; the rest become extra links. */
+export function addLink(contact: BuilderContact, link: string): void {
+  const lower = link.toLowerCase();
+  if (lower.includes('linkedin.') && !contact.linkedin) contact.linkedin = link;
+  else if (lower.includes('github.') && !contact.github) contact.github = link;
+  else if (!lower.includes('linkedin.') && !lower.includes('github.') && !contact.website) contact.website = link;
+  else if (contact.extraLinks.length < MAX_EXTRA_LINKS) contact.extraLinks.push({ label: '', url: link });
+}
 
 function splitDates(dates: string): Pick<BuilderEntry, 'start' | 'end' | 'present'> {
   const [start, end = ''] = dates.split(/\s+[–—-]\s+|\s+to\s+|\s+bis\s+/i).map((part) => part.trim());
@@ -417,9 +438,8 @@ export function fromCvText(text: string, template: CvTemplateId): BuilderContent
   };
 
   content.contact.name = parsed.name;
-  const links: string[] = [];
   for (const line of parsed.contact) {
-    const parts = line.split(/\s+[·|•]\s+|\s{2,}|\s+\|\s+/).map((p) => p.trim()).filter(Boolean);
+    const parts = line.split(/\s*[·|•]\s*|\s{2,}/).map((p) => p.replace(CONTACT_LABEL, '').trim()).filter(Boolean);
     const isContact = parts.some((p) => EMAIL.test(p) || PHONE.test(p) || LINK.test(p));
     if (!isContact) {
       // A second non-contact line is text, not a title: keep it (it starts the summary).
@@ -427,15 +447,14 @@ export function fromCvText(text: string, template: CvTemplateId): BuilderContent
       else append('summary', line);
       continue;
     }
+    const contact = content.contact;
     for (const part of parts) {
-      if (EMAIL.test(part) && !content.contact.email) content.contact.email = part;
-      else if (PHONE.test(part) && !content.contact.phone) content.contact.phone = part;
-      else if (LINK.test(part)) links.push(part);
-      else if (!content.contact.location) content.contact.location = part;
-      else links.push(part);
+      if (EMAIL.test(part) && !contact.email) contact.email = part.match(EMAIL)![0];
+      else if (PHONE.test(part) && !contact.phone) contact.phone = part;
+      else if (LINK.test(part)) addLink(contact, part);
+      else contact.location = contact.location ? `${contact.location}, ${part}` : part;
     }
   }
-  content.contact.links = links.join(', ');
 
   let current: SectionKind = 'summary';
   let entry: BuilderEntry | null = null;

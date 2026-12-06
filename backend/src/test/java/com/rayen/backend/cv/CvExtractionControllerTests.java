@@ -39,6 +39,26 @@ class CvExtractionControllerTests {
         }
     }
 
+    /** Opens without a password but forbids copying text. */
+    static byte[] noCopyPdf() throws Exception {
+        try (var document = new PDDocument(); var output = new ByteArrayOutputStream()) {
+            document.addPage(new PDPage());
+            var permissions = new AccessPermission();
+            permissions.setCanExtractContent(false);
+            document.protect(new StandardProtectionPolicy("owner-secret", "", permissions));
+            document.save(output);
+            return output.toByteArray();
+        }
+    }
+
+    // Many CV tools encrypt with an owner password only; those PDFs open without one and are read.
+    @Test
+    void readsOwnerPasswordOnlyPdf() throws Exception {
+        mvc.perform(multipart("/api/cv/extract").file(new MockMultipartFile("file", "cv.pdf", "application/pdf", pdf("My CV skills", ""))))
+            .andExpect(status().isOk())
+            .andExpect(jsonPath("$.text").value("My CV skills"));
+    }
+
     // Validate PDF contents independently of extension and browser MIME declarations.
     @Test
     void extractsRealPdf() throws Exception {
@@ -60,7 +80,7 @@ class CvExtractionControllerTests {
     void rejectsInvalidUploadsWithSafeHelpfulMessages() throws Exception {
         byte[][] invalid = { new byte[0], "Not a PDF".getBytes(StandardCharsets.UTF_8),
             "%PDF-1.7\nbroken".getBytes(StandardCharsets.UTF_8), pdf("Private", "secret"),
-            pdf("Private", ""), pdf(null, null), pdf(" ", null), pdf("x".repeat(30001), null),
+            noCopyPdf(), pdf(null, null), pdf(" ", null), pdf("x".repeat(30001), null),
             new byte[(int) CvExtractionController.MAX_BYTES + 1] };
         int[] statuses = {400, 400, 400, 400, 400, 422, 422, 422, 413};
         String[] codes = {"INVALID_PDF", "INVALID_PDF", "INVALID_PDF", "PROTECTED_PDF", "PROTECTED_PDF", "NO_TEXT", "NO_TEXT", "TEXT_TOO_LONG", "FILE_TOO_LARGE"};
