@@ -171,24 +171,15 @@ function paginate(page: HTMLElement, scale: number, px: number): SheetPage[] {
         @if (c.title) { <p class="c-title">{{ c.title }}</p> }
         @if (c.contact.length) {
           <p class="c-contact">
+            <!-- Items separated by " · "; links (LinkedIn, GitHub…) are plain text that stays clickable. -->
             @for (item of c.contact; track $index) {
-              <span class="c-item">
-                <svg viewBox="0 0 16 16" aria-hidden="true">
-                  @switch (item.kind) {
-                    @case ('location') { <path class="fill" fill-rule="evenodd" d="M8 15.5C5 11.6 3.4 8.9 3.4 6.6a4.6 4.6 0 0 1 9.2 0c0 2.3-1.6 5-4.6 8.9zM8 8.4a1.8 1.8 0 1 0 0-3.6 1.8 1.8 0 0 0 0 3.6z" /> }
-                    @case ('email') { <rect x="1.5" y="3.5" width="13" height="9.5" /><path d="M1.5 3.5 8 9l6.5-5.5" /> }
-                    @case ('phone') { <rect x="4.5" y="1.5" width="7" height="13" rx="1.3" /><path d="M7 12.2h2" /> }
-                    @case ('linkedin') { <rect class="fill" x="1" y="1" width="14" height="14" rx="2" /><path class="knockout" d="M4.6 7v5M4.6 4.4v.1M7.6 12V7M7.6 9.2c0-1.4 3.8-2.4 3.8.3V12" /> }
-                    @case ('github') { <circle class="fill" cx="8" cy="8" r="7" /><path class="knockout" d="M6.6 5.4 4.4 8l2.2 2.6M9.4 5.4 11.6 8l-2.2 2.6" /> }
-                    @default { <circle cx="8" cy="8" r="6.5" /><path d="M1.5 8h13M8 1.5c-3.6 3.6-3.6 9.4 0 13M8 1.5c3.6 3.6 3.6 9.4 0 13" /> }
-                  }
-                </svg>
-                @if (item.href) {<a class="c-link" [attr.href]="item.href" target="_blank" rel="noopener">{{ item.short }}</a>} @else {<span>{{ item.short }}</span>}
-              </span>
+              @if (!$first) {<span class="c-sep" aria-hidden="true"> · </span>}
+              <span class="c-item">@if (item.href) {<a class="c-plain-link" [attr.href]="item.href" target="_blank" rel="noopener">{{ item.short }}</a>} @else {<span>{{ item.short }}</span>}</span>
             }
           </p>
         }
         @if (c.name || c.title || c.contact.length) { <span class="c-rule" aria-hidden="true"></span> }
+        @if (c.summaryHeading && c.summary.length) { <p class="c-heading">{{ c.summaryHeading }}</p> }
         @for (paragraph of c.summary; track $index) {
           <p class="c-summary"><ng-container *ngTemplateOutlet="rich; context: { $implicit: paragraph }" /></p>
         }

@@ -7,6 +7,7 @@ import { CvTemplateId } from '../../core/cv-templates';
 import { Navigation } from '../../core/navigation';
 import { JOB_LINK, PromptRouter } from '../../core/prompt-router';
 import { ScoreTone, scoreTone } from '../../core/score-tone';
+import { TailorStructure, applyTailoring, tailorStructure } from '../../core/tailor-structure';
 import { UsageStore } from '../../core/usage-store';
 import { CvSheet } from '../../shared/cv-sheet';
 import { ScoreRing } from '../../shared/score-ring';
@@ -126,11 +127,18 @@ export class TailorPage {
   readonly baseText = signal('');
   readonly decisions = signal<Decision[]>([]);
   /** The base text with every accepted change applied; conflicts are changes whose line is gone. */
+  /** The base CV's structure sent to the AI; its changes go into exactly their own lines. */
+  readonly structure = signal<TailorStructure | null>(null);
   readonly applied = computed(() => {
     let text = this.baseText();
     const conflicts = new Set<number>();
     const decisions = this.decisions();
-    this.result()?.changes.forEach((change, i) => {
+    const changes = this.result()?.changes ?? [];
+    const structure = this.structure();
+    if (structure && changes.length && changes.every((c) => c.path)) {
+      return { text: applyTailoring(text, structure, changes.filter((_, i) => decisions[i] === 'accepted')), conflicts };
+    }
+    changes.forEach((change, i) => {
       if (decisions[i] !== 'accepted') return;
       const at = text.indexOf(change.original);
       if (at < 0) conflicts.add(i);
@@ -361,8 +369,10 @@ export class TailorPage {
     scrollTo({ top: 0 });
     try {
       const text = await this.loadBase();
-      const result = await this.flow.tailorJob(text, this.jobText().trim());
+      const structure = tailorStructure(text);
+      const result = await this.flow.tailorJob(text, this.jobText().trim(), structure.cv);
       this.baseText.set(text);
+      this.structure.set(structure);
       if (!this.company().trim()) this.company.set(result.company);
       if (!this.jobTitle().trim()) this.jobTitle.set(result.jobTitle);
       this.result.set(result);

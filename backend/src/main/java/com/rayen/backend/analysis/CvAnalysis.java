@@ -24,7 +24,9 @@ public final class CvAnalysis {
     /** `found` says whether `original` occurs verbatim in the submitted CV text. */
     public record Fix(String original, String replacement, String explanation, boolean needsUserInput, boolean found) {}
 
-    public record Change(String section, String original, String replacement, String reason) {}
+    /** path: only in the structured /tailor flow, the CV value replaced, e.g. "sections/1/entries/0/bullets/2". */
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    public record Change(String section, String original, String replacement, String reason, String path) {}
 
     public record Tailoring(List<Change> changes, List<String> notes) {}
 

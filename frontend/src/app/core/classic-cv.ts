@@ -30,24 +30,28 @@ export interface ClassicCv {
   name: string;
   title: string;
   contact: ContactItem[];
-  /** Paragraphs of the summary, shown justified right below the header. */
+  /** Paragraphs of the summary, shown left-aligned right below the header. */
   summary: Run[][];
+  /** The summary's own heading ("Profil", "Summary"…), shown above it; empty when it had none. */
+  summaryHeading: string;
   blocks: ClassicBlock[];
 }
 
 const SECTION =
   /^(professional |work |career )?(summary|profile|about me|experience|employment|employment history|work history|education|skills|technical skills|key skills|skills & interests|projects|certifications|certificates|languages|interests|awards|awards & scholarships|volunteering|volunteering & leadership|publications|references|zusammenfassung|profil|kurzprofil|berufserfahrung|erfahrung|praxiserfahrung|ausbildung|bildung|kenntnisse|fähigkeiten|kompetenzen|projekte|sprachen|zertifikate|interessen)\s*:?$/i;
-const SUMMARY = /^(professional |career )?(summary|profile|about me|zusammenfassung|profil|kurzprofil)$/i;
+export const SUMMARY = /^(professional |career )?(summary|profile|about me|zusammenfassung|profil|kurzprofil)$/i;
 /**
  * Headings that aren't in SECTION or in capitals: up to two words before a section word, then
- * optionally "& …" ("Selected Projects", "Certificates & Further Training").
+ * optionally "& …" ("Selected Projects", "Certificates & Further Training"). The section word may
+ * end a German compound ("Hochschulprojekte", "Praxiserfahrung", "IT-Kenntnisse").
  */
 const LOOSE_SECTION =
-  /^(?:[\p{L}-]+ ){0,2}(summary|profile|experience|employment|education|studies|skills|competencies|expertise|projects|certifications|certificates|further training|trainings|courses|languages|interests|awards|scholarships|honou?rs|volunteering|leadership|publications|references|zusammenfassung|profil|kurzprofil|berufserfahrung|erfahrung|praxiserfahrung|ausbildung|bildung|studium|kenntnisse|fähigkeiten|kompetenzen|projekte|sprachen|zertifikate|weiterbildungen?|fortbildungen?|interessen|ehrenamt)(?: ?(?:&|and|und|\/) ?[^\d,@]{1,30})?:?$/iu;
+  /^(?:[\p{L}-]+ ){0,2}[\p{L}-]*?(summary|profile|experience|employment|education|studies|skills|competencies|expertise|projects|certifications|certificates|further training|trainings|courses|languages|interests|awards|scholarships|honou?rs|volunteering|leadership|publications|references|zusammenfassung|profil|kurzprofil|berufserfahrung|erfahrung|praxiserfahrung|ausbildung|bildung|studium|kenntnisse|fähigkeiten|kompetenzen|projekte|sprachen|zertifikate|weiterbildungen?|fortbildungen?|interessen|ehrenamt)(?: ?(?:&|and|und|\/) ?[^\d,@]{1,30})?:?$/iu;
 const SKILLS = /skill|kenntnisse|fähigkeit|kompetenz|languages|sprachen|interest|interessen/i;
 export const CERTIFICATES = /certif|zertifikat|training|weiterbildung|fortbildung|course|kurse/i;
-const BULLET = /^\s*[-•*–▪●]\s+/;
-const ENTRY = /^(.*\S)\s{2,}(\S.{0,34})$/;
+/** A bullet line: "- ", "• ", "–" … (no space needed after a bullet symbol, e.g. "•Text" from a PDF). */
+export const BULLET = /^\s*(?:[-*–]\s+|[•▪●◦‣■►➢✓]\s*(?=\S))/;
+export const ENTRY = /^(.*\S)\s{2,}(\S.{0,34})$/;
 /** Projects sections: a year after a single space is read as the right-aligned year too. */
 export const PROJECTS = /project|projekt/i;
 /** A certificate (or project) line whose year (or date range) ends it with a single space before it. */
@@ -185,7 +189,7 @@ export function contactItem(item: string): ContactItem {
 export const shortLink = (link: string) =>
   link.replace(/^https?:\/\//i, '').replace(/^www\./i, '').replace(/\/+$/, '');
 
-const isContactLine = (line: string) => line.split(SEPARATOR).some((item) => contactItem(item.trim()).kind !== 'location');
+export const isContactLine = (line: string) => line.split(SEPARATOR).some((item) => contactItem(item.trim()).kind !== 'location');
 
 export function href(link: string): string {
   const value = link.replace(/[.,;:)]+$/, '');
@@ -209,7 +213,7 @@ export function runs(text: string, bold = false): Run[] {
 }
 
 export function parseClassic(text: string): ClassicCv {
-  const lines = mergeSkillSections(text.replace(/\t/g, '    ').split(/\r\n?|\n/));
+  const lines = mergeSkillSections(joinLoneBullets(text.replace(/\t/g, '    ').split(/\r\n?|\n/)));
   let i = 0;
   while (i < lines.length && !lines[i].trim()) i++;
   const name = i < lines.length ? lines[i++].trim() : '';
@@ -226,13 +230,17 @@ export function parseClassic(text: string): ClassicCv {
     .sort((a, b) => ORDER.indexOf(a.kind) - ORDER.indexOf(b.kind));
 
   // A summary (with its heading, or the text before the first heading) goes right below the
-  // header, without a heading; its wrapped lines are joined so it is justified as one paragraph.
+  // header, under its own heading when it has one; its wrapped lines are joined into one paragraph.
   while (i < lines.length && !lines[i].trim()) i++;
   const summaryLines: string[] = [];
+  let summaryHeading = '';
   if (i < lines.length) {
     const first = lines[i].trim();
-    if (SUMMARY.test(first.replace(/:$/, ''))) i++;
-    if (SUMMARY.test(first.replace(/:$/, '')) || !isHeading(first)) {
+    if (SUMMARY.test(first.replace(/:$/, ''))) {
+      summaryHeading = first.replace(/:$/, '');
+      i++;
+    }
+    if (summaryHeading || !isHeading(first)) {
       for (; i < lines.length && !isHeading(lines[i].trim()); i++) summaryLines.push(lines[i]);
     }
   }
@@ -262,7 +270,7 @@ export function parseClassic(text: string): ClassicCv {
     } else if (entry && /\d/.test(entry[2])) {
       blocks.push({
         kind: 'entry',
-        title: runs(entry[1], !certificates),
+        title: runs(pipes(entry[1]), !certificates),
         dates: entry[2],
         plain: certificates,
         spaced: !afterHeading && !certificates,
@@ -270,9 +278,23 @@ export function parseClassic(text: string): ClassicCv {
     } else if (SKILLS.test(section) && label) {
       blocks.push({ kind: 'text', runs: [{ text: `${label[1]}:`, bold: true }, { text: ' ' }, ...runs(label[2])] });
     } else {
-      blocks.push({ kind: 'text', runs: runs(line) });
+      blocks.push({ kind: 'text', runs: runs(pipes(line)) });
     }
     afterHeading = false;
   }
-  return { name, title, contact, summary, blocks };
+  return { name, title, contact, summary, summaryHeading, blocks };
+}
+
+/** "Title|Company" → "Title | Company": always one space on each side of "|". */
+const pipes = (line: string) => line.replace(/\s*\|\s*/g, ' | ');
+
+/** A bullet symbol alone on its line (common in PDF text) belongs to the next line. */
+const LONE_BULLET = /^\s*[•▪●◦‣■►➢✓]\s*$/;
+function joinLoneBullets(lines: string[]): string[] {
+  const out: string[] = [];
+  for (let i = 0; i < lines.length; i++) {
+    if (LONE_BULLET.test(lines[i]) && lines[i + 1]?.trim()) out.push(`• ${lines[++i].trim()}`);
+    else out.push(lines[i]);
+  }
+  return out;
 }

@@ -3,6 +3,7 @@ import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { firstValueFrom } from 'rxjs';
 import { CvTemplateId, DEFAULT_TEMPLATE, isTemplateId } from './cv-templates';
 import { BuilderDesign } from './cv-builder';
+import { TailorCv } from './tailor-structure';
 import { CvPrint } from '../shared/cv-print';
 
 /** Mirrors the backend's CvAnalysis records. */
@@ -42,6 +43,8 @@ export interface CvChange {
   original: string;
   replacement: string;
   reason: string;
+  /** Structured /tailor only: the value replaced, e.g. "sections/1/entries/0/bullets/2" (see tailor-structure). */
+  path?: string;
 }
 export interface CvTailoring {
   changes: CvChange[];
@@ -212,8 +215,9 @@ export class CvFlow {
   }
 
   /** One AI use; answers 429 when a Free user has none left this month. */
-  tailorJob(cvText: string, jobDescription: string): Promise<JobTailoring> {
-    return this.post<JobTailoring>('/api/cv/tailor-job', { cvText, jobDescription });
+  /** With `cv` (tailorStructure), the AI rewords only values of that structure and keeps it as it is. */
+  tailorJob(cvText: string, jobDescription: string, cv?: TailorCv): Promise<JobTailoring> {
+    return this.post<JobTailoring>('/api/cv/tailor-job', { cvText, jobDescription, cv });
   }
 
   /** Reads a job ad from a link; fails with "paste it instead" when the site blocks it. */

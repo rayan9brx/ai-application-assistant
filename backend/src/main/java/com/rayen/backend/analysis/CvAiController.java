@@ -63,7 +63,8 @@ public class CvAiController {
     }
 
     public record TailorJobRequest(@NotBlank @Size(max = MAX_CV) String cvText,
-                                   @NotBlank @Size(min = 50, max = MAX_JOB) String jobDescription) {}
+                                   @NotBlank @Size(min = 50, max = MAX_JOB) String jobDescription,
+                                   tools.jackson.databind.JsonNode cv) {}
 
     public record JobAdRequest(@NotBlank @Size(max = 2000) String url) {}
 
@@ -71,7 +72,7 @@ public class CvAiController {
     @PostMapping("/tailor-job")
     public CvAnalysis.JobTailoring tailorJob(@AuthenticationPrincipal Jwt jwt, @Valid @RequestBody TailorJobRequest request) {
         quota.check(UUID.fromString(jwt.getSubject()));
-        return ai.tailorJob(request.cvText(), request.jobDescription());
+        return ai.tailorJob(request.cvText(), request.jobDescription(), request.cv());
     }
 
     /** The text of a job ad behind a link; 422 with "paste it instead" when the page can't be read. */
