@@ -113,6 +113,8 @@ export class ApplicationsTable {
       this.rows.set(rows);
       this.cvs.set(cvs);
     } catch (error) {
+      // The status and response (e.g. 404 from a backend started before this endpoint existed).
+      console.error('GET /api/applications failed', error);
       this.error.set(CvFlow.message(error, 'dashboard.apps.errors.load'));
       this.rows.set(this.rows() ?? []);
     }

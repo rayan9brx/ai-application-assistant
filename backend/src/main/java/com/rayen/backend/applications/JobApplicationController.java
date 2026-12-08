@@ -20,6 +20,8 @@ import org.springframework.web.server.ResponseStatusException;
 @RestController
 @RequestMapping("/api/applications")
 public class JobApplicationController {
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(JobApplicationController.class);
+
     private final JobApplicationService applications;
 
     public JobApplicationController(JobApplicationService applications) {
@@ -63,8 +65,18 @@ public class JobApplicationController {
         applications.delete(userId(jwt), id);
     }
 
+    /** Anything unexpected (database, schema, mapping): the full error goes to the log, a plain message to the user. */
+    @ExceptionHandler(RuntimeException.class)
+    @ResponseStatus(HttpStatus.INTERNAL_SERVER_ERROR)
+    public Map<String, String> unexpected(RuntimeException exception) {
+        log.error("Applications request failed", exception);
+        return Map.of("message", "Your applications could not be loaded. Please try again.");
+    }
+
     @ExceptionHandler(ResponseStatusException.class)
     public ResponseEntity<Map<String, String>> failed(ResponseStatusException exception) {
+        if (exception.getStatusCode().is5xxServerError()) log.error("Applications request failed", exception);
+        else log.info("Applications request rejected: {} {}", exception.getStatusCode().value(), exception.getReason());
         return ResponseEntity.status(exception.getStatusCode())
             .body(Map.of("message", exception.getReason() == null ? "Request failed." : exception.getReason()));
     }
@@ -73,7 +85,9 @@ public class JobApplicationController {
         org.springframework.http.converter.HttpMessageNotReadableException.class,
         org.springframework.web.method.annotation.MethodArgumentTypeMismatchException.class})
     @ResponseStatus(HttpStatus.BAD_REQUEST)
-    public Map<String, String> invalidRequest() {
+    public Map<String, String> invalidRequest(Exception exception) {
+        // Only the type: the message could echo submitted values.
+        log.info("Invalid applications request: {}", exception.getClass().getSimpleName());
         return Map.of("message", "That request is not valid.");
     }
 
