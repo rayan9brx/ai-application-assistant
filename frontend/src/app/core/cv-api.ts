@@ -77,6 +77,8 @@ export interface CvInput {
   template?: CvTemplateId;
   /** Only read on create; updates keep what the CV has. */
   tailoring?: CvTailorTag;
+  /** Only read on create with tailoring: fills the new row in the applications table. */
+  job?: { location: string | null; workMode: string | null; jobType: string | null; jobUrl: string | null };
 }
 
 /** Account and saved-CV endpoints; the auth interceptor adds the access token. */

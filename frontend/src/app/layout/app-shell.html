@@ -1,14 +1,13 @@
-<div class="shell" [class.drawer-open]="drawerOpen()" [class.admin-layout]="adminLayout()">
+<div class="shell" [class.drawer-open]="drawerOpen()" [class.admin-layout]="adminLayout()" [class.rail-expanded]="railOpen()">
   <a class="skip-link" href="#main">{{ 'common.skipToContent' | transloco }}</a>
 
   @if (!adminLayout()) {
   @if (drawerOpen()) {
     <div class="scrim" aria-hidden="true" (click)="closeDrawer()"></div>
   }
-  <!-- Desktop: a 64px icon rail that opens over the content on hover (or keyboard focus). Mobile: a drawer. -->
+  <!-- Desktop: 240px with labels, or a 64px icon rail (toggle at the bottom, remembered). Mobile: a drawer. -->
   <aside class="sidebar" id="app-sidebar" [class.expanded]="railOpen()" [attr.aria-label]="'shell.app' | transloco"
-    [attr.inert]="drawerHidden() ? '' : null" (mouseenter)="hoverRail(true)" (mouseleave)="hoverRail(false)"
-    (focusin)="focusRail($event)" (focusout)="blurRail($event)">
+    [attr.inert]="drawerHidden() ? '' : null">
     <div class="sidebar-top">
       <a class="logo" [href]="'/dashboard' | lp" [attr.aria-label]="'shell.dashboardHome' | transloco: { name: appName }"><app-logo [size]="26" [showName]="railOpen() || mobile()" /></a>
       <button type="button" class="icon-button close" [attr.aria-label]="'nav.closeMenu' | transloco" (click)="closeDrawer()">
@@ -65,6 +64,12 @@
         ><a [href]="'/terms' | lp">{{ 'footer.terms' | transloco }}</a>
       </nav>
       <app-lang-switch />
+      <button type="button" class="rail-toggle" [attr.aria-expanded]="railOpen()" aria-controls="app-sidebar"
+        [attr.data-tip]="(railOpen() ? 'shell.collapseSidebar' : 'shell.expandSidebar') | transloco"
+        [attr.aria-label]="(railOpen() ? 'shell.collapseSidebar' : 'shell.expandSidebar') | transloco" (click)="toggleRail()">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5" /><path d="M9 4.5v15" /><path [attr.d]="railOpen() ? 'M15.5 10 13.5 12l2 2' : 'M13.5 10l2 2-2 2'" /></svg>
+        <span class="nav-label">{{ 'shell.collapseSidebar' | transloco }}</span>
+      </button>
     </div>
   </aside>
   }

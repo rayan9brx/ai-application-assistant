@@ -1,0 +1,192 @@
+@let s = stats();
+<ul class="stats" role="list" [attr.aria-label]="'dashboard.apps.statsLabel' | transloco">
+  <li><span class="stat-value">{{ s.total }}</span><span class="stat-label">{{ 'dashboard.apps.stats.total' | transloco }}</span></li>
+  <li><span class="stat-value">{{ s.sent }}</span><span class="stat-label">{{ 'dashboard.apps.stats.applied' | transloco }}</span></li>
+  <li><span class="stat-value">{{ s.interviews }}</span><span class="stat-label">{{ 'dashboard.apps.stats.interviews' | transloco }}</span></li>
+  <li><span class="stat-value">{{ s.rate === null ? '–' : s.rate + '%' }}</span><span class="stat-label">{{ 'dashboard.apps.stats.rate' | transloco }}</span></li>
+</ul>
+
+<section class="panel" aria-labelledby="apps-title">
+  <header class="panel-head">
+    <h2 id="apps-title">{{ 'dashboard.apps.title' | transloco }}</h2>
+    <div class="tools">
+      <label class="search">
+        <span class="sr-only">{{ 'dashboard.apps.search' | transloco }}</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="m20 20-4.2-4.2" /></svg>
+        <input type="search" [placeholder]="'dashboard.apps.search' | transloco" [value]="query()" (input)="query.set(value($event))" />
+      </label>
+      <label class="sr-only" for="apps-filter">{{ 'dashboard.apps.filter' | transloco }}</label>
+      <select id="apps-filter" class="filter" [value]="statusFilter()" (change)="setFilter(value($event))">
+        <option value="">{{ 'dashboard.apps.allStatuses' | transloco }}</option>
+        @for (status of statuses; track status) {
+          <option [value]="status">{{ 'dashboard.apps.status.' + key(status) | transloco }}</option>
+        }
+      </select>
+      <button type="button" class="plain-button" [disabled]="!visible().length" (click)="exportCsv()">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" /></svg>
+        {{ 'dashboard.apps.export' | transloco }}
+      </button>
+      <button type="button" class="cta cta-small" [disabled]="busy()" (click)="add()">+ {{ 'dashboard.apps.add' | transloco }}</button>
+    </div>
+  </header>
+
+  @if (error()) {
+    <p class="error" role="alert">{{ error() | transloco }}</p>
+  }
+
+  @let list = visible();
+  @if (rows() === null) {
+    <p class="muted" role="status">{{ 'dashboard.apps.loading' | transloco }}</p>
+  } @else if (rows()!.length === 0) {
+    <div class="empty">
+      <span class="empty-icon" aria-hidden="true">📋</span>
+      <p>{{ 'dashboard.apps.empty' | transloco }}</p>
+      <a class="cta cta-small" [href]="'/tailor' | lp">{{ 'dashboard.tailorGo' | transloco }}</a>
+    </div>
+  } @else if (list.length === 0) {
+    <p class="muted none">{{ 'dashboard.apps.noMatch' | transloco }}</p>
+  } @else {
+    <div class="table-wrap">
+      <table class="sheet">
+        <thead>
+          <tr>
+            @for (column of columns; track column) {
+              <th scope="col" [attr.aria-sort]="ariaSort(column)">
+                <button type="button" class="sort" (click)="sort(column)">
+                  {{ 'dashboard.apps.cols.' + column | transloco }}
+                  <span class="arrow" aria-hidden="true" [class.on]="sortBy() === column">{{ sortBy() === column && sortDir() === 1 ? '↑' : '↓' }}</span>
+                </button>
+              </th>
+            }
+            <th scope="col"><span class="sr-only">{{ 'dashboard.apps.cols.actions' | transloco }}</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (row of list; track row.id) {
+            <tr>
+              @for (column of columns; track column) {
+                <td [attr.data-label]="'dashboard.apps.cols.' + column | transloco" [class]="'col-' + column">
+                  @switch (column) {
+                    @case ('status') {
+                      <select class="pill" [attr.data-status]="key(row.status)" [value]="row.status"
+                        [attr.aria-label]="'dashboard.apps.cols.status' | transloco" (change)="setStatus(row, value($event))">
+                        @for (status of statuses; track status) {
+                          <option [value]="status">{{ 'dashboard.apps.status.' + key(status) | transloco }}</option>
+                        }
+                      </select>
+                    }
+                    @default {
+                      @if (isEditing(row, column)) {
+                        @switch (column) {
+                          @case ('date') {
+                            <input data-editing type="date" required [value]="row.date"
+                              (blur)="commit(row, column, value($event))" (keydown)="keydown($event, row, column)" />
+                          }
+                          @case ('workMode') {
+                            <select data-editing [value]="row.workMode ?? ''"
+                              (change)="commit(row, column, value($event))" (blur)="commit(row, column, value($event))" (keydown)="keydown($event, row, column)">
+                              <option value="">–</option>
+                              @for (mode of workModes; track mode) {
+                                <option [value]="mode">{{ 'dashboard.apps.workMode.' + key(mode) | transloco }}</option>
+                              }
+                            </select>
+                          }
+                          @case ('jobType') {
+                            <select data-editing [value]="row.jobType ?? ''"
+                              (change)="commit(row, column, value($event))" (blur)="commit(row, column, value($event))" (keydown)="keydown($event, row, column)">
+                              <option value="">–</option>
+                              @for (type of jobTypes; track type) {
+                                <option [value]="type">{{ 'dashboard.apps.jobType.' + key(type) | transloco }}</option>
+                              }
+                            </select>
+                          }
+                          @case ('cvId') {
+                            <select data-editing [value]="row.cvId ?? ''"
+                              (change)="commit(row, column, value($event))" (blur)="commit(row, column, value($event))" (keydown)="keydown($event, row, column)">
+                              <option value="">–</option>
+                              @for (cv of cvs(); track cv.id) {
+                                <option [value]="cv.id">{{ cv.title }}</option>
+                              }
+                            </select>
+                          }
+                          @default {
+                            <input data-editing type="text" [maxLength]="column === 'position' ? 160 : 120" [value]="$any(row)[column] ?? ''"
+                              (blur)="commit(row, column, value($event))" (keydown)="keydown($event, row, column)" />
+                          }
+                        }
+                      } @else {
+                        <button type="button" class="cell" [title]="'dashboard.apps.clickToEdit' | transloco" (click)="edit(row, column)">
+                          @switch (column) {
+                            @case ('date') { {{ row.date | date: 'mediumDate' : 'UTC' : i18n.locale() }} }
+                            @case ('workMode') {
+                              @if (row.workMode) { {{ 'dashboard.apps.workMode.' + key(row.workMode) | transloco }} } @else { <span class="blank">–</span> }
+                            }
+                            @case ('jobType') {
+                              @if (row.jobType) { {{ 'dashboard.apps.jobType.' + key(row.jobType) | transloco }} } @else { <span class="blank">–</span> }
+                            }
+                            @case ('cvId') {
+                              @if (row.cvId && cvTitles().get(row.cvId)) { <span class="cv-name">{{ cvTitles().get(row.cvId) }}</span> } @else { <span class="blank">–</span> }
+                            }
+                            @default {
+                              @if ($any(row)[column]) { {{ $any(row)[column] }} } @else { <span class="blank">–</span> }
+                            }
+                          }
+                        </button>
+                      }
+                    }
+                  }
+                </td>
+              }
+              <td class="col-menu">
+                <div class="row-menu">
+                  <button type="button" class="dots" aria-haspopup="menu" [attr.aria-expanded]="menuFor() === row.id"
+                    [attr.aria-label]="'dashboard.apps.actionsFor' | transloco: { name: row.company || row.position || '' }" (click)="toggleMenu(row, $event)">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="1.6" /><circle cx="12" cy="12" r="1.6" /><circle cx="12" cy="19" r="1.6" /></svg>
+                  </button>
+                  @if (menuFor() === row.id) {
+                    <div class="menu" role="menu">
+                      <button type="button" role="menuitem" [disabled]="!row.jobUrl" (click)="openLink(row)">{{ 'dashboard.apps.menu.link' | transloco }}</button>
+                      <button type="button" role="menuitem" [disabled]="!row.cvId" (click)="openCv(row)">{{ 'dashboard.apps.menu.cv' | transloco }}</button>
+                      <button type="button" role="menuitem" (click)="askDetails(row)">{{ 'dashboard.apps.menu.details' | transloco }}</button>
+                      <button type="button" role="menuitem" class="danger-item" (click)="askDelete(row)">{{ 'dashboard.apps.menu.delete' | transloco }}</button>
+                    </div>
+                  }
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</section>
+
+<dialog #detailsDialog class="dialog" aria-labelledby="details-title">
+  <form (submit)="saveDetails($event)">
+    <h2 id="details-title">{{ 'dashboard.apps.detailsTitle' | transloco }}</h2>
+    <label class="field">
+      <span>{{ 'dashboard.apps.jobLink' | transloco }}</span>
+      <input type="url" maxlength="1000" placeholder="https://" autocomplete="off" [value]="draftUrl()" (input)="draftUrl.set(value($event))" />
+    </label>
+    @if (urlInvalid()) {
+      <p class="error small">{{ 'dashboard.apps.errors.url' | transloco }}</p>
+    }
+    <label class="field">
+      <span>{{ 'dashboard.apps.notes' | transloco }}</span>
+      <textarea rows="4" maxlength="5000" [value]="draftNotes()" (input)="draftNotes.set(value($event))"></textarea>
+    </label>
+    <div class="dialog-actions">
+      <button type="button" class="plain" (click)="closeDialog(detailsDialog)">{{ 'common.cancel' | transloco }}</button>
+      <button type="submit" class="cta cta-small" [disabled]="urlInvalid()">{{ 'common.save' | transloco }}</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog #deleteDialog class="dialog" aria-labelledby="apps-delete-title">
+  <h2 id="apps-delete-title">{{ 'dashboard.apps.deleteTitle' | transloco }}</h2>
+  <p class="muted">{{ 'dashboard.apps.deleteText' | transloco }}</p>
+  <div class="dialog-actions">
+    <button type="button" class="plain" (click)="closeDialog(deleteDialog)">{{ 'common.cancel' | transloco }}</button>
+    <button type="button" class="danger" [disabled]="busy()" (click)="remove()">{{ 'common.delete' | transloco }}</button>
+  </div>
+</dialog>

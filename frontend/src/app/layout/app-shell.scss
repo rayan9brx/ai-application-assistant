@@ -1,5 +1,5 @@
 // Logged-in app layout. Colours are the theme tokens from styles.scss (ThemeService switches them).
-// --rail: the collapsed icon rail the content starts after; --sidebar: the rail opened (and the mobile drawer).
+// --rail: the collapsed icon sidebar; --sidebar: the expanded sidebar (and the mobile drawer).
 :host { display: block; --rail: 64px; --sidebar: 240px; }
 
 .shell { min-height: 100vh; min-height: 100dvh; background: var(--bg); color: var(--text); }
@@ -57,23 +57,33 @@ nav ul { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; }
 .legal a { color: var(--text-muted); text-decoration: none; }
 .legal a:hover { color: var(--text); text-decoration: underline; }
 
+// Collapse/expand button at the very bottom; desktop only.
+.rail-toggle {
+  display: none; align-items: center; justify-content: flex-start; gap: 12px; width: 100%; min-height: 40px; padding: 8px 10.5px;
+  border: 0; border-radius: 10px; background: none; color: var(--text-secondary); font-size: 13px; font-weight: 600;
+}
+.rail-toggle:hover { background: color-mix(in srgb, var(--text) 5%, transparent); color: var(--text); }
+.rail-toggle:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.rail-toggle svg { flex: none; width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+
 /*
- * Desktop icon rail: 64px with icons only; opened (hover, ~100ms delay in AppShell, or keyboard
- * focus) it is 240px wide over the content with a soft shadow, so the page never moves.
+ * Desktop: expanded (240px with labels) or collapsed (64px, icons only, labels as tooltips),
+ * switched with the button at the bottom and remembered. The content starts after it.
  */
 @media (min-width: 961px) {
   .sidebar {
     width: var(--rail); padding: 22px 12px 16px; overflow: visible;
-    transition: width .15s ease, box-shadow .15s ease;
+    transition: width .15s ease;
   }
-  .sidebar.expanded { width: var(--sidebar); overflow-y: auto; box-shadow: var(--shadow-md); }
+  .sidebar.expanded { width: var(--sidebar); overflow-y: auto; }
+  .rail-toggle { display: flex; }
+  .sidebar:not(.expanded) .rail-toggle { gap: 0; }
   .sidebar-top { padding-inline: 5px; }
   .nav-label { transition: opacity .15s ease; }
   .sidebar:not(.expanded) .nav-label { width: 0; flex: 0 0 0; opacity: 0; }
   .sidebar:not(.expanded) :is(.new-cv, .nav-item) { gap: 0; }
-  // Usage, legal links and EN/DE only in the opened rail.
-  .sidebar-bottom { transition: opacity .15s ease; }
-  .sidebar:not(.expanded) .sidebar-bottom { visibility: hidden; opacity: 0; }
+  // Usage, legal links and EN/DE only when expanded; the toggle always shows.
+  .sidebar:not(.expanded) .sidebar-bottom > :not(.rail-toggle) { display: none; }
 
   // Tooltip with the label next to each icon of the closed rail.
   .sidebar:not(.expanded) [data-tip] { position: relative; }
@@ -84,8 +94,10 @@ nav ul { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; }
   }
 }
 
-// Main area: starts after the rail and uses the rest of the width.
-.main-area { min-width: 0; margin-left: var(--rail); }
+// Main area: starts after the sidebar and uses the rest of the width.
+.main-area { min-width: 0; margin-left: var(--rail); transition: margin-left .15s ease; }
+@media (min-width: 961px) { .rail-expanded .main-area { margin-left: var(--sidebar); } }
+@media (prefers-reduced-motion: reduce) { .sidebar, .main-area { transition: none; } }
 .topbar {
   position: sticky; top: 0; z-index: 30; display: flex; align-items: center; gap: 16px; min-height: 64px;
   padding: 10px 32px; border-bottom: 1px solid var(--border); background: color-mix(in srgb, var(--bg) 90%, transparent); backdrop-filter: blur(10px);

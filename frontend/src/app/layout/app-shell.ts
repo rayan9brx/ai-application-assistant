@@ -24,6 +24,16 @@ import { UsageStore } from '../core/usage-store';
 import { ThemeChoice, ThemeService } from '../core/theme';
 
 const MOBILE = '(max-width: 960px)';
+const RAIL_KEY = 'sidebar';
+
+/** Expanded unless the user collapsed the sidebar before. */
+function readRail(): boolean {
+  try {
+    return localStorage.getItem(RAIL_KEY) !== 'collapsed';
+  } catch {
+    return true;
+  }
+}
 
 type Menu = 'bell' | 'account' | 'services';
 
@@ -68,10 +78,8 @@ export class AppShell {
   readonly mobile = signal(matchMedia(MOBILE).matches);
   /** On small screens the closed drawer is off-screen, so keep it out of the tab order. */
   readonly drawerHidden = computed(() => this.mobile() && !this.drawerOpen());
-  /** Desktop rail: opened (240px, over the content) while hovered or focused from the keyboard. */
-  readonly railOpen = signal(false);
-  private railTimer: ReturnType<typeof setTimeout> | undefined;
-  private railHovered = false;
+  /** Desktop sidebar: expanded (240px with labels) or collapsed (64px icons); the choice is kept in localStorage. */
+  readonly railOpen = signal(readRail());
   readonly initial = computed(() => (this.auth.displayName().trim()[0] ?? '?').toUpperCase());
 
   constructor() {
@@ -89,7 +97,6 @@ export class AppShell {
       this.navigation.search();
       this.drawerOpen.set(false);
       this.openMenu.set(null);
-      this.setRail(false, 0);
       void this.usage.refresh();
     });
     // Scoring, fixing and tailoring use AI: refresh once each finishes.
@@ -110,30 +117,15 @@ export class AppShell {
     return isActive(item, this.path(), this.navigation.search());
   }
 
-  /** Opens and closes the rail ~100ms after the pointer enters or leaves, so passing over it does nothing. */
-  hoverRail(inside: boolean): void {
-    this.railHovered = inside;
-    if (inside || !this.host.nativeElement.querySelector('.sidebar')?.matches(':focus-within')) this.setRail(inside, 100);
-  }
-
-  /** Keyboard focus opens the rail, so its labels and bottom links are reachable. */
-  focusRail(event: FocusEvent): void {
-    if ((event.target as Element).matches(':focus-visible')) this.setRail(true, 0);
-  }
-
-  blurRail(event: FocusEvent): void {
-    const next = event.relatedTarget as Node | null;
-    if (!this.railHovered && !(event.currentTarget as Element).contains(next)) this.setRail(false, 0);
-  }
-
-  private setRail(open: boolean, delay: number): void {
-    clearTimeout(this.railTimer);
-    if (this.mobile()) {
-      this.railOpen.set(false);
-      return;
+  /** The button at the bottom of the sidebar: collapse to icons or expand with labels. */
+  toggleRail(): void {
+    const open = !this.railOpen();
+    this.railOpen.set(open);
+    try {
+      localStorage.setItem(RAIL_KEY, open ? 'expanded' : 'collapsed');
+    } catch {
+      // A per-browser convenience only.
     }
-    if (delay) this.railTimer = setTimeout(() => this.railOpen.set(open), delay);
-    else this.railOpen.set(open);
   }
 
   openDrawer(): void {

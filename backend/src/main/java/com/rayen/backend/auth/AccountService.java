@@ -3,6 +3,7 @@ package com.rayen.backend.auth;
 import com.rayen.backend.admin.AdminAccess;
 import com.rayen.backend.analysis.Analysis;
 import com.rayen.backend.analysis.AnalysisRepository;
+import com.rayen.backend.applications.JobApplicationRepository;
 import com.rayen.backend.cv.Cv;
 import com.rayen.backend.cv.CvRepository;
 import java.time.Instant;
@@ -36,16 +37,19 @@ public class AccountService {
     private final SupabaseAdminClient admin;
     private final OnboardingRepository onboarding;
     private final AdminAccess admins;
+    private final JobApplicationRepository applications;
     private final JsonMapper json = JsonMapper.builder().build();
 
     public AccountService(ProfileRepository profiles, CvRepository cvs, AnalysisRepository analyses,
-                          SupabaseAdminClient admin, OnboardingRepository onboarding, AdminAccess admins) {
+                          SupabaseAdminClient admin, OnboardingRepository onboarding, AdminAccess admins,
+                          JobApplicationRepository applications) {
         this.profiles = profiles;
         this.cvs = cvs;
         this.analyses = analyses;
         this.admin = admin;
         this.onboarding = onboarding;
         this.admins = admins;
+        this.applications = applications;
     }
 
     /**
@@ -85,6 +89,7 @@ public class AccountService {
         admin.deleteUser(userId);
         onboarding.deleteFor(userId);
         analyses.deleteAllOwnedBy(userId);
+        applications.deleteAllOwnedBy(userId);
         cvs.deleteAllOwnedBy(userId);
         profiles.deleteAllByIdInBatch(List.of(userId));
     }
@@ -149,6 +154,8 @@ public class AccountService {
     public void deleteCv(UUID userId, UUID cvId) {
         Cv cv = cv(userId, cvId);
         analyses.deleteAllForCv(cv.getId(), userId);
+        // The application stays in the table, without its CV.
+        applications.unlinkCv(cv.getId(), userId);
         cvs.delete(cv);
     }
 

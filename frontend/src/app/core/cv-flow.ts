@@ -54,6 +54,10 @@ export interface CvTailoring {
 export interface JobTailoring {
   company: string;
   jobTitle: string;
+  /** "" when the ad does not say. */
+  location: string;
+  workMode: string;
+  jobType: string;
   matchBefore: number;
   matchAfter: number;
   matchedKeywords: string[];

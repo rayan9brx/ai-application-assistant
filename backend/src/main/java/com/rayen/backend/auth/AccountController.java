@@ -1,6 +1,7 @@
 package com.rayen.backend.auth;
 
 import com.rayen.backend.analysis.Analysis;
+import com.rayen.backend.applications.JobApplicationService;
 import com.rayen.backend.cv.Cv;
 import com.rayen.backend.cv.CvTemplate;
 import jakarta.validation.Valid;
@@ -27,10 +28,14 @@ import tools.jackson.databind.JsonNode;
 @RestController
 @RequestMapping("/api")
 public class AccountController {
-    private final AccountService accounts;
+    private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(AccountController.class);
 
-    public AccountController(AccountService accounts) {
+    private final AccountService accounts;
+    private final JobApplicationService applications;
+
+    public AccountController(AccountService accounts, JobApplicationService applications) {
         this.accounts = accounts;
+        this.applications = applications;
     }
 
     public record ProfileView(UUID id, String email, String fullName, String plan, String role, Instant createdAt) {}
@@ -42,7 +47,13 @@ public class AccountController {
                             // Optional: null creates the CV with "classic" and keeps the current one on update.
                             @Pattern(regexp = CvTemplate.IDS) String template,
                             // Only read on create (from /tailor); updates keep what the CV has.
-                            @Valid Tailoring tailoring) {}
+                            @Valid Tailoring tailoring,
+                            // Only read on create with tailoring: fills the new row in the applications table.
+                            @Valid JobDetails job) {}
+
+    /** More about the job a CV was tailored for; values outside the allowed lists are dropped. */
+    public record JobDetails(@Size(max = 120) String location, @Size(max = 20) String workMode,
+                             @Size(max = 20) String jobType, @Size(max = 1000) String jobUrl) {}
 
     /** The job a CV was tailored for on /tailor, and the estimated match after tailoring. */
     public record Tailoring(@Size(max = 120) String company, @Size(max = 160) String jobTitle,
@@ -97,9 +108,22 @@ public class AccountController {
         // Saving is often a new user's first request: create the profile with their sign-up name.
         accounts.profile(userId(jwt), signupName(jwt));
         var t = request.tailoring();
-        return view(accounts.createCv(userId(jwt), request.title(), request.content(), request.jobDescription(),
+        Cv cv = accounts.createCv(userId(jwt), request.title(), request.content(), request.jobDescription(),
             request.template(), t == null ? null : t.company(), t == null ? null : t.jobTitle(),
-            t == null ? null : t.matchScore()));
+            t == null ? null : t.matchScore());
+        // A tailored CV starts a row in the applications table, with status "Tailored".
+        if (t != null) {
+            var job = request.job();
+            try {
+                applications.createForTailoredCv(userId(jwt), cv.getId(), t.company(), t.jobTitle(),
+                    job == null ? null : job.location(), job == null ? null : job.workMode(),
+                    job == null ? null : job.jobType(), job == null ? null : job.jobUrl());
+            } catch (RuntimeException e) {
+                // The CV is saved either way; the user can still add the application by hand.
+                log.warn("Could not create the application for a tailored CV: {}", e.getClass().getSimpleName());
+            }
+        }
+        return view(cv);
     }
 
     @GetMapping("/cvs/{id}")
@@ -153,7 +177,7 @@ public class AccountController {
         return Map.of("message", "That request is not valid.");
     }
 
-    static UUID userId(Jwt jwt) {
+    public static UUID userId(Jwt jwt) {
         try {
             return UUID.fromString(jwt.getSubject());
         } catch (IllegalArgumentException | NullPointerException e) {

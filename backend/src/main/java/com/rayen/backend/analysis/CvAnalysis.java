@@ -31,7 +31,8 @@ public final class CvAnalysis {
     public record Tailoring(List<Change> changes, List<String> notes) {}
 
     /** missingKeywords are shown as "Missing, add only if true"; they are never added to the CV. */
-    public record JobTailoring(String company, String jobTitle, int matchBefore, int matchAfter,
+    public record JobTailoring(String company, String jobTitle, String location, String workMode, String jobType,
+                               int matchBefore, int matchAfter,
                                List<String> matchedKeywords, List<String> missingKeywords,
                                List<Change> changes, List<String> notes) {}
 

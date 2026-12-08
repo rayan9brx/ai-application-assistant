@@ -191,7 +191,9 @@
     "meters": {
       "cvs": "CVs",
       "aiUses": "AI uses this month"
-    }
+    },
+    "collapseSidebar": "Collapse sidebar",
+    "expandSidebar": "Expand sidebar"
   },
   "home": {
     "hero": {
@@ -1061,6 +1063,75 @@
       "ats": "Let’s get your CV past ATS filters.",
       "tailor": "Let’s tailor your CV to the job you want.",
       "job_search": "Let’s get your CV ready for your job search."
+    },
+    "apps": {
+      "statsLabel": "Application stats",
+      "stats": {
+        "total": "Total",
+        "applied": "Applied",
+        "interviews": "Interviews",
+        "rate": "Response rate"
+      },
+      "title": "Your applications",
+      "search": "Search applications",
+      "filter": "Filter by status",
+      "allStatuses": "All statuses",
+      "export": "Export CSV",
+      "add": "Add application",
+      "loading": "Loading your applications…",
+      "empty": "Tailor your first CV to start tracking your applications.",
+      "noMatch": "No applications match your search.",
+      "clickToEdit": "Click to edit",
+      "actionsFor": "Actions for {{name}}",
+      "jobLink": "Job link",
+      "notes": "Notes",
+      "detailsTitle": "Job link and notes",
+      "deleteTitle": "Delete this application?",
+      "deleteText": "It is removed from your table. The CV stays in My documents.",
+      "cols": {
+        "date": "Date",
+        "company": "Company",
+        "position": "Position",
+        "location": "Location",
+        "workMode": "Work mode",
+        "jobType": "Job type",
+        "status": "Status",
+        "cvId": "CV",
+        "actions": "Actions"
+      },
+      "status": {
+        "tailored": "Tailored",
+        "applied": "Applied",
+        "interview": "Interview",
+        "offer": "Offer",
+        "rejected": "Rejected",
+        "noResponse": "No response"
+      },
+      "workMode": {
+        "onSite": "On-site",
+        "hybrid": "Hybrid",
+        "remote": "Remote"
+      },
+      "jobType": {
+        "fullTime": "Full-time",
+        "partTime": "Part-time",
+        "werkstudent": "Werkstudent",
+        "internship": "Internship",
+        "miniJob": "Mini-job"
+      },
+      "menu": {
+        "link": "Open job link",
+        "cv": "Open CV",
+        "details": "Edit link and notes",
+        "delete": "Delete"
+      },
+      "errors": {
+        "load": "Your applications could not be loaded. Please try again.",
+        "save": "That change could not be saved. Please try again.",
+        "add": "The application could not be added. Please try again.",
+        "delete": "The application could not be deleted. Please try again.",
+        "url": "Enter a link starting with https://"
+      }
     }
   },
   "documents": {

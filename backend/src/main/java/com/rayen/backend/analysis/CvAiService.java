@@ -98,8 +98,14 @@ public class CvAiService {
         matchAfter down; never raise it for skills the person doesn't have.
         matchedKeywords: the job ad's important keywords that the CV truthfully shows.
         missingKeywords: the job ad's important requirements the CV doesn't show.
-        company and jobTitle: as written in the job ad, or "" if it doesn't say.
+        company, jobTitle and location: short clean values from the job ad, never sentences, e.g.
+        "Siemens", "Werkstudent AI Engineering", "Munich"; "" if the ad doesn't say.
+        workMode: "On-site", "Hybrid" or "Remote"; jobType: "Full-time", "Part-time", "Werkstudent",
+        "Internship" or "Mini-job"; "" for either when the ad doesn't say.
         notes: up to 4 short hints, for example where the user should add a real number.""";
+
+    static final List<String> WORK_MODES = List.of("", "On-site", "Hybrid", "Remote");
+    static final List<String> JOB_TYPES = List.of("", "Full-time", "Part-time", "Werkstudent", "Internship", "Mini-job");
 
     private static final Set<String> TAILOR_SECTIONS = Set.of("title", "summary", "bullets", "skills");
     private static final Set<String> SEVERITIES = Set.of("high", "medium", "low");
@@ -250,7 +256,9 @@ public class CvAiService {
         int before = percent(node, "matchBefore");
         // Rewording can't lower the match; a lower "after" would only confuse.
         int after = changes.isEmpty() ? before : Math.max(before, percent(node, "matchAfter"));
-        return new JobTailoring(text(node, "company", 120), text(node, "jobTitle", 160), before, after,
+        return new JobTailoring(text(node, "company", 120), text(node, "jobTitle", 160),
+            optional(node, "location", 120), oneOf(node, "workMode", WORK_MODES), oneOf(node, "jobType", JOB_TYPES),
+            before, after,
             List.copyOf(matched).subList(0, Math.min(15, matched.size())),
             List.copyOf(missing).subList(0, Math.min(15, missing.size())),
             changes, list(node.path("notes"), 4, n -> limit(n.asString(""), 300)));
@@ -292,6 +300,17 @@ public class CvAiService {
         JsonNode value = node.path(name);
         if (!value.path("detected").isBoolean()) throw new ClaudeClient.InvalidAiResponseException();
         return new Field(value.path("detected").asBoolean(), limit(value.path("detail").asString(""), 120));
+    }
+
+    /** A string the AI may leave out; "" when missing. */
+    private static String optional(JsonNode node, String name, int max) {
+        JsonNode value = node.path(name);
+        return value.isString() ? limit(value.asString().strip(), max) : "";
+    }
+
+    private static String oneOf(JsonNode node, String name, List<String> allowed) {
+        String value = optional(node, name, 40);
+        return allowed.contains(value) ? value : "";
     }
 
     private static String text(JsonNode node, String name, int max) {
@@ -390,6 +409,9 @@ public class CvAiService {
     static final Map<String, Object> TAILOR_JOB_SCHEMA = object(ordered(
         "company", string("Company from the job ad, or empty"),
         "jobTitle", string("Job title from the job ad, or empty"),
+        "location", string("City from the job ad, or empty"),
+        "workMode", Map.of("type", "string", "enum", WORK_MODES),
+        "jobType", Map.of("type", "string", "enum", JOB_TYPES),
         "matchBefore", integer("0-100, the CV as it is"),
         "matchAfter", integer("0-100, with all changes applied"),
         "matchedKeywords", array(string("Job keyword the CV truthfully shows")),

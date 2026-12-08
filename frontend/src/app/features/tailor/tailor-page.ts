@@ -181,7 +181,8 @@ export class TailorPage {
 
   // Step 3
   readonly saveTitle = computed(() => {
-    const name = `${this.company().trim()} ${this.jobTitle().trim()}`.trim();
+    // "CV – Position, Company"
+    const name = [this.jobTitle().trim(), this.company().trim()].filter(Boolean).join(", ");
     return (name ? this.transloco.translate('tailor.titleNamed', { name }) : this.transloco.translate('tailor.titleDefault')).slice(0, 200);
   });
   readonly saving = signal(false);
@@ -429,6 +430,12 @@ export class TailorPage {
           company: this.company().trim().slice(0, 120) || null,
           jobTitle: this.jobTitle().trim().slice(0, 160) || null,
           matchScore: this.matchNow(),
+        },
+        job: {
+          location: this.result()?.location || null,
+          workMode: this.result()?.workMode || null,
+          jobType: this.result()?.jobType || null,
+          jobUrl: /^https?:\/\//i.test(this.jobLink().trim()) ? this.jobLink().trim().slice(0, 1000) : null,
         },
       });
       this.savedId.set(saved.id);

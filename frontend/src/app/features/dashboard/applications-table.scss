@@ -1,0 +1,101 @@
+// The application tracker; colours come from the theme tokens.
+:host { display: grid; gap: 20px; }
+
+// Stats row
+.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+.stats li { display: grid; gap: 2px; padding: 14px 16px; border: 1px solid var(--border); border-radius: 14px; background: var(--surface); }
+.stat-value { color: var(--text); font-size: 1.4rem; font-weight: 700; letter-spacing: -.4px; font-variant-numeric: tabular-nums; }
+.stat-label { color: var(--text-secondary); font-size: 12.5px; font-weight: 500; }
+
+// Toolbar
+.tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.search { position: relative; display: flex; align-items: center; }
+.search svg { position: absolute; left: 10px; width: 16px; height: 16px; fill: none; stroke: var(--text-muted); stroke-width: 2; stroke-linecap: round; pointer-events: none; }
+.search input { width: 220px; min-height: 38px; padding: 6px 12px 6px 32px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); color: var(--text); font-size: var(--text-sm); }
+.search input:focus-visible, .filter:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.plain-button { min-height: 38px; padding: 6px 12px; border-color: var(--border); border-radius: 10px; }
+.plain-button svg, .dots svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.tools .cta-small { min-height: 38px; }
+
+// Empty state
+.empty { display: grid; justify-items: center; gap: 12px; padding: 40px 16px; border: 1.5px dashed var(--border-strong); border-radius: 14px; text-align: center; }
+.empty p { max-width: 34ch; color: var(--text-secondary); font-size: .95rem; }
+.empty-icon { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 14px; background: var(--accent-soft); font-size: 1.4rem; }
+.none { padding: 16px 0; text-align: center; }
+
+// Sheet
+.sheet { table-layout: auto; }
+.sheet th { padding: 0; white-space: nowrap; }
+.sort { gap: 4px; width: 100%; min-height: 36px; justify-content: flex-start; padding: 8px 10px; border: 0; border-radius: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; text-transform: inherit; }
+.sort:hover { color: var(--text); }
+.arrow { opacity: 0; font-size: 11px; }
+.sort:hover .arrow { opacity: .5; }
+.arrow.on { opacity: 1; color: var(--text); }
+.sheet td { padding: 2px 4px; border-right: 1px solid var(--border); }
+.sheet td:last-child { border-right: 0; }
+.cell {
+  display: block; width: 100%; min-height: 36px; padding: 8px 6px; overflow: hidden; border: 1px solid transparent; border-radius: 6px;
+  background: none; color: var(--text); font-weight: 450; text-align: left; text-overflow: ellipsis; white-space: nowrap;
+}
+.cell:hover { border-color: var(--border); background: var(--surface); }
+.cell:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: -2px; }
+.col-company .cell { font-weight: 600; }
+.col-position { min-width: 180px; }
+.col-position .cell, .col-company .cell { max-width: 260px; }
+.col-cvId .cell { max-width: 200px; }
+.col-date .cell { color: var(--text-secondary); }
+.cv-name { color: var(--accent-soft-text); }
+.blank { color: var(--text-muted); }
+.sheet td input, .sheet td select:not(.pill) {
+  width: 100%; min-width: 120px; min-height: 36px; padding: 6px; border: 1px solid var(--accent); border-radius: 6px;
+  background: var(--surface); color: var(--text); font: inherit; font-size: var(--text-sm);
+}
+.sheet td input:focus, .sheet td select:not(.pill):focus { outline: 2px solid var(--focus-ring); outline-offset: 0; }
+.col-menu { width: 44px; text-align: right; }
+.row-menu { position: relative; }
+
+// Status pill: small text uses the *-text colour on its *-bg.
+.pill {
+  min-height: 28px; padding: 3px 26px 3px 10px; border: 0; border-radius: 999px; font-size: 12.5px; font-weight: 600;
+  background-color: var(--surface-muted); color: var(--text-secondary); cursor: pointer; appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%);
+  background-position: calc(100% - 13px) 50%, calc(100% - 9px) 50%; background-size: 4px 4px; background-repeat: no-repeat;
+}
+.pill:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.pill option { background: var(--surface); color: var(--text); }
+.pill[data-status='tailored'] { background-color: var(--accent-soft); color: var(--accent-soft-text); }
+.pill[data-status='applied'] { background-color: var(--pill-bg); color: var(--pill-text); }
+.pill[data-status='interview'] { background-color: var(--warning-bg); color: var(--warning-text); }
+.pill[data-status='offer'] { background-color: var(--success-bg); color: var(--success-text); }
+.pill[data-status='rejected'] { background-color: var(--danger-bg); color: var(--danger-text); }
+
+// Details dialog
+.field { display: grid; gap: 4px; margin-top: 12px; color: var(--text-secondary); font-size: var(--text-sm); font-weight: 600; }
+.field input { margin-top: 0; }
+.field textarea { width: 100%; padding: 10px 12px; border: 1px solid var(--border-strong); border-radius: 10px; background: var(--bg); color: var(--text); font: inherit; resize: vertical; }
+.field textarea:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.error.small { margin-top: 8px; font-size: 12.5px; }
+
+@media (max-width: 900px) {
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+// Phones: every row becomes a stacked card with labelled fields.
+@media (max-width: 760px) {
+  .tools { width: 100%; }
+  .search { flex: 1 1 100%; }
+  .search input { width: 100%; }
+  .filter { flex: 1; }
+  .table-wrap { overflow: visible; }
+  .sheet thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .sheet, .sheet tbody, .sheet tr, .sheet td { display: block; width: 100%; }
+  .sheet tr { position: relative; margin-bottom: 12px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 14px; background: var(--surface); }
+  .sheet tbody tr:hover { background: var(--surface); }
+  .sheet td { display: grid; grid-template-columns: 7rem minmax(0, 1fr); align-items: center; gap: 8px; padding: 2px 0; border: 0; }
+  .sheet td::before { content: attr(data-label); color: var(--text-secondary); font-size: 12px; font-weight: 600; }
+  .sheet td.col-status { justify-items: start; }
+  .col-position .cell, .col-company .cell, .col-cvId .cell { max-width: none; }
+  .sheet td.col-menu { position: absolute; top: 8px; right: 8px; display: block; width: auto; }
+  .sheet td.col-menu::before { content: none; }
+  .sheet td.col-company { padding-right: 36px; }
+}

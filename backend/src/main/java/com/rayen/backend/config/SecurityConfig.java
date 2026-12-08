@@ -37,7 +37,8 @@ import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 public class SecurityConfig {
     static boolean isAccountPath(String path) {
         return path.equals("/api/me") || path.startsWith("/api/me/")
-            || path.equals("/api/cvs") || path.startsWith("/api/cvs/");
+            || path.equals("/api/cvs") || path.startsWith("/api/cvs/")
+            || path.equals("/api/applications") || path.startsWith("/api/applications/");
     }
 
     /** Everything under /api needs a signed-in user, except the health check, page views, live pings and smart prompts. */

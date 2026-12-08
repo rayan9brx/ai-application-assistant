@@ -191,7 +191,9 @@
     "meters": {
       "cvs": "Lebensläufe",
       "aiUses": "KI-Nutzungen diesen Monat"
-    }
+    },
+    "collapseSidebar": "Seitenleiste einklappen",
+    "expandSidebar": "Seitenleiste ausklappen"
   },
   "home": {
     "hero": {
@@ -1061,6 +1063,75 @@
       "ats": "Lass uns deinen Lebenslauf durch die ATS-Filter bringen.",
       "tailor": "Lass uns deinen Lebenslauf an deinen Wunschjob anpassen.",
       "job_search": "Lass uns deinen Lebenslauf fit für deine Jobsuche machen."
+    },
+    "apps": {
+      "statsLabel": "Bewerbungsstatistik",
+      "stats": {
+        "total": "Gesamt",
+        "applied": "Beworben",
+        "interviews": "Interviews",
+        "rate": "Antwortquote"
+      },
+      "title": "Deine Bewerbungen",
+      "search": "Bewerbungen durchsuchen",
+      "filter": "Nach Status filtern",
+      "allStatuses": "Alle Status",
+      "export": "CSV exportieren",
+      "add": "Bewerbung hinzufügen",
+      "loading": "Deine Bewerbungen werden geladen…",
+      "empty": "Passe deinen ersten Lebenslauf an, um deine Bewerbungen zu verfolgen.",
+      "noMatch": "Keine Bewerbung passt zu deiner Suche.",
+      "clickToEdit": "Zum Bearbeiten klicken",
+      "actionsFor": "Aktionen für {{name}}",
+      "jobLink": "Link zur Stelle",
+      "notes": "Notizen",
+      "detailsTitle": "Link und Notizen",
+      "deleteTitle": "Diese Bewerbung löschen?",
+      "deleteText": "Sie wird aus deiner Tabelle entfernt. Der Lebenslauf bleibt in Meine Dokumente.",
+      "cols": {
+        "date": "Datum",
+        "company": "Unternehmen",
+        "position": "Position",
+        "location": "Ort",
+        "workMode": "Arbeitsmodell",
+        "jobType": "Anstellung",
+        "status": "Status",
+        "cvId": "Lebenslauf",
+        "actions": "Aktionen"
+      },
+      "status": {
+        "tailored": "Angepasst",
+        "applied": "Beworben",
+        "interview": "Interview",
+        "offer": "Angebot",
+        "rejected": "Absage",
+        "noResponse": "Keine Antwort"
+      },
+      "workMode": {
+        "onSite": "Vor Ort",
+        "hybrid": "Hybrid",
+        "remote": "Remote"
+      },
+      "jobType": {
+        "fullTime": "Vollzeit",
+        "partTime": "Teilzeit",
+        "werkstudent": "Werkstudent",
+        "internship": "Praktikum",
+        "miniJob": "Minijob"
+      },
+      "menu": {
+        "link": "Stellenanzeige öffnen",
+        "cv": "Lebenslauf öffnen",
+        "details": "Link und Notizen bearbeiten",
+        "delete": "Löschen"
+      },
+      "errors": {
+        "load": "Deine Bewerbungen konnten nicht geladen werden. Bitte versuche es erneut.",
+        "save": "Die Änderung konnte nicht gespeichert werden. Bitte versuche es erneut.",
+        "add": "Die Bewerbung konnte nicht hinzugefügt werden. Bitte versuche es erneut.",
+        "delete": "Die Bewerbung konnte nicht gelöscht werden. Bitte versuche es erneut.",
+        "url": "Gib einen Link ein, der mit https:// beginnt"
+      }
     }
   },
   "documents": {

@@ -66,7 +66,10 @@ final class StructuredTailoring {
         the same estimate with your changes. Requirements the CV doesn't show keep matchAfter down.
         matchedKeywords: the job ad's important keywords that the CV truthfully shows.
         missingKeywords: the job ad's important requirements the CV doesn't show.
-        company and jobTitle: as written in the job ad, or "" if it doesn't say.
+        company, jobTitle and location: short clean values from the job ad, never sentences, e.g.
+        "Siemens", "Werkstudent AI Engineering", "Munich"; "" if the ad doesn't say.
+        workMode: "On-site", "Hybrid" or "Remote"; jobType: "Full-time", "Part-time", "Werkstudent",
+        "Internship" or "Mini-job"; "" for either when the ad doesn't say.
         notes: up to 4 short hints, for example where the user should add a real number.""";
 
     private static final Map<String, Object> STRINGS = array(string("Text, unchanged unless allowed"));
@@ -74,6 +77,9 @@ final class StructuredTailoring {
     static final Map<String, Object> SCHEMA = object(ordered(
         "company", string("Company from the job ad, or empty"),
         "jobTitle", string("Job title from the job ad, or empty"),
+        "location", string("City from the job ad, or empty"),
+        "workMode", Map.of("type", "string", "enum", CvAiService.WORK_MODES),
+        "jobType", Map.of("type", "string", "enum", CvAiService.JOB_TYPES),
         "matchBefore", integer("0-100, the CV as it is"),
         "matchAfter", integer("0-100, with all changes applied"),
         "matchedKeywords", array(string("Job keyword the CV truthfully shows")),
