@@ -10,6 +10,12 @@
     [attr.inert]="drawerHidden() ? '' : null">
     <div class="sidebar-top">
       <a class="logo" [href]="'/dashboard' | lp" [attr.aria-label]="'shell.dashboardHome' | transloco: { name: appName }"><app-logo [size]="26" [showName]="railOpen() || mobile()" /></a>
+      <!-- Desktop: collapse to icons / expand with labels; remembered. -->
+      <button type="button" class="rail-toggle" aria-controls="app-sidebar" [attr.aria-expanded]="railOpen()"
+        [attr.data-tip]="(railOpen() ? 'shell.collapseSidebar' : 'shell.expandSidebar') | transloco"
+        [attr.aria-label]="(railOpen() ? 'shell.collapseSidebar' : 'shell.expandSidebar') | transloco" (click)="toggleRail()">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5" /><path d="M9.5 4.5v15" /></svg>
+      </button>
       <button type="button" class="icon-button close" [attr.aria-label]="'nav.closeMenu' | transloco" (click)="closeDrawer()">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
       </button>
@@ -34,43 +40,12 @@
       </ul>
     </nav>
 
-    <div class="sidebar-bottom">
-      <!-- Admins have no limits, so no usage card or upgrade prompt. -->
-      @if (!role.isAdmin() && usage.meters().length) {
-        <section class="usage" [attr.aria-label]="'shell.usage' | transloco">
-          @for (m of usage.meters(); track m.label) {
-            <div class="meter">
-              <p>
-                <span>{{ m.label | transloco }}</span>
-                <strong>{{ m.used }} / {{ m.limit ?? '∞' }}</strong>
-              </p>
-              @if (m.limit) {
-                <span class="track" role="progressbar" [attr.aria-label]="m.label | transloco"
-                  [attr.aria-valuenow]="m.used" aria-valuemin="0" [attr.aria-valuemax]="m.limit">
-                  <span [style.width.%]="m.percent" [class.full]="m.percent >= 100"></span>
-                </span>
-              }
-            </div>
-          }
-          @if (usage.plan() === 'free') {
-            <a class="upgrade" [href]="'/pricing' | lp">{{ 'shell.upgrade' | transloco }}</a>
-          }
-        </section>
-      }
-      <!-- German law wants these one click away from every page. -->
-      <nav class="legal" [attr.aria-label]="'shell.legal' | transloco">
-        <a [href]="'/imprint' | lp">{{ 'footer.imprint' | transloco }}</a><span aria-hidden="true">·</span
-        ><a [href]="'/privacy' | lp">{{ 'footer.privacy' | transloco }}</a><span aria-hidden="true">·</span
-        ><a [href]="'/terms' | lp">{{ 'footer.terms' | transloco }}</a>
-      </nav>
-      <app-lang-switch />
-      <button type="button" class="rail-toggle" [attr.aria-expanded]="railOpen()" aria-controls="app-sidebar"
-        [attr.data-tip]="(railOpen() ? 'shell.collapseSidebar' : 'shell.expandSidebar') | transloco"
-        [attr.aria-label]="(railOpen() ? 'shell.collapseSidebar' : 'shell.expandSidebar') | transloco" (click)="toggleRail()">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5" /><path d="M9 4.5v15" /><path [attr.d]="railOpen() ? 'M15.5 10 13.5 12l2 2' : 'M13.5 10l2 2-2 2'" /></svg>
-        <span class="nav-label">{{ 'shell.collapseSidebar' | transloco }}</span>
-      </button>
-    </div>
+    <!-- German law wants these one click away from every page. Hidden in the collapsed rail. -->
+    <nav class="sidebar-bottom legal" [attr.aria-label]="'shell.legal' | transloco">
+      <a [href]="'/imprint' | lp">{{ 'footer.imprint' | transloco }}</a><span aria-hidden="true">·</span
+      ><a [href]="'/privacy' | lp">{{ 'footer.privacy' | transloco }}</a><span aria-hidden="true">·</span
+      ><a [href]="'/terms' | lp">{{ 'footer.terms' | transloco }}</a>
+    </nav>
   </aside>
   }
 
@@ -105,6 +80,28 @@
         } @else if (usage.plan() === 'free') {
           <a class="upgrade small" [href]="'/pricing' | lp">{{ 'shell.upgrade' | transloco }}</a>
         }
+
+        <div class="menu-wrap">
+          <button #langButton type="button" class="icon-button" [attr.aria-label]="'lang.label' | transloco"
+            aria-haspopup="menu" aria-controls="lang-menu" [attr.aria-expanded]="openMenu() === 'lang'" (click)="toggle('lang')">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="8.5" /><path d="M3.5 12h17M12 3.5c2.3 2.4 3.5 5.2 3.5 8.5s-1.2 6.1-3.5 8.5c-2.3-2.4-3.5-5.2-3.5-8.5s1.2-6.1 3.5-8.5z" />
+            </svg>
+          </button>
+          @if (openMenu() === 'lang') {
+            <div class="menu lang-menu" id="lang-menu" role="menu" [attr.aria-label]="'lang.label' | transloco">
+              @for (option of languages; track option.lang) {
+                <a role="menuitemradio" [href]="i18n.alternate(option.lang).url" [attr.hreflang]="option.lang" [attr.lang]="option.lang"
+                  [attr.aria-checked]="i18n.lang() === option.lang" (click)="i18n.remember(option.lang)">
+                  <span>{{ option.name }}</span>
+                  @if (i18n.lang() === option.lang) {
+                    <svg class="check" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+                  }
+                </a>
+              }
+            </div>
+          }
+        </div>
 
         <div class="menu-wrap">
           <button #bellButton type="button" class="icon-button" [attr.aria-label]="'shell.notifications' | transloco"

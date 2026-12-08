@@ -11,9 +11,8 @@ import {
 } from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { AdminRole } from '../core/admin-role';
-import { LocalizePath } from '../core/i18n';
-import { unprefixed } from '../core/i18n-paths';
-import { LangSwitch } from './lang-switch';
+import { I18n, LocalizePath } from '../core/i18n';
+import { Lang, unprefixed } from '../core/i18n-paths';
 import { APP_NAV, AppNavItem, isActive } from './app-shell-config';
 import { AuthService } from '../core/auth.service';
 import { APP_NAME } from '../core/brand';
@@ -35,7 +34,7 @@ function readRail(): boolean {
   }
 }
 
-type Menu = 'bell' | 'account' | 'services';
+type Menu = 'lang' | 'bell' | 'account' | 'services';
 
 /**
  * Layout of the logged-in app: a fixed sidebar (a slide-in drawer on small screens) and a top
@@ -43,7 +42,7 @@ type Menu = 'bell' | 'account' | 'services';
  */
 @Component({
   selector: 'app-shell',
-  imports: [LangSwitch, LocalizePath, Logo, TranslocoPipe],
+  imports: [LocalizePath, Logo, TranslocoPipe],
   templateUrl: './app-shell.html',
   styleUrl: './app-shell.scss',
 })
@@ -52,6 +51,7 @@ export class AppShell {
   readonly role = inject(AdminRole);
   readonly usage = inject(UsageStore);
   readonly theme = inject(ThemeService);
+  readonly i18n = inject(I18n);
   readonly themes: { id: ThemeChoice; label: string }[] = [
     { id: 'light', label: 'shell.themes.light' },
     { id: 'dark', label: 'shell.themes.dark' },
@@ -61,11 +61,17 @@ export class AppShell {
   private readonly flow = inject(CvFlow);
   private readonly host: ElementRef<HTMLElement> = inject(ElementRef);
   private readonly menuButton = viewChild<ElementRef<HTMLButtonElement>>('menuButton');
+  private readonly langButton = viewChild<ElementRef<HTMLButtonElement>>('langButton');
   private readonly bellButton = viewChild<ElementRef<HTMLButtonElement>>('bellButton');
   private readonly avatarButton = viewChild<ElementRef<HTMLButtonElement>>('avatarButton');
   private readonly servicesButton = viewChild<ElementRef<HTMLButtonElement>>('servicesButton');
 
   readonly nav = APP_NAV;
+  /** The language menu in the top bar: same page in the other language; the choice is remembered. */
+  readonly languages: readonly { lang: Lang; name: string }[] = [
+    { lang: 'en', name: 'English' },
+    { lang: 'de', name: 'Deutsch' },
+  ];
   readonly appName = APP_NAME;
   /** Without the /de prefix, so both languages share the checks below. */
   readonly path = computed(() => unprefixed(this.navigation.path()));
@@ -155,7 +161,7 @@ export class AppShell {
     const menu = this.openMenu();
     if (menu) {
       this.openMenu.set(null);
-      const button = { bell: this.bellButton, account: this.avatarButton, services: this.servicesButton }[menu];
+      const button = { lang: this.langButton, bell: this.bellButton, account: this.avatarButton, services: this.servicesButton }[menu];
       button()?.nativeElement.focus();
     } else {
       this.closeDrawer();
